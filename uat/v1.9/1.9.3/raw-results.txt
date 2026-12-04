@@ -1,0 +1,8 @@
+
+// time|s193-short-1440|0.0 min|PASS
+// time|s193-late-1440|0.0 min|PASS
+// time|s193-all-1440|0.0 min|PASS
+// time|s193-sku-drawer-1440|0.0 min|PASS
+// time|s193-all-390|0.0 min|PASS
+// time|s193-caged-mgr-1440|0.0 min|PASS
+// total|0.2 min

@@ -1,0 +1,41 @@
+{
+ "level": "T0",
+ "cr": "07f",
+ "build": "1.7.6",
+ "dir": "uat/headless/20261203-223752-T0-07f",
+ "at": "2026-12-03T22:38:15",
+ "minutes": 0.9,
+ "workers": 4,
+ "passed": 28,
+ "checks": 30,
+ "allPass": false,
+ "stalled": false,
+ "consoleErrors": 8,
+ "changed": [],
+ "suites": {
+  "cr07f-1440": {
+   "status": "FAIL",
+   "pass": 8,
+   "of": 9,
+   "sec": 11.5,
+   "ready": 3.5,
+   "consoleErrors": 4
+  },
+  "cr07f-390": {
+   "status": "FAIL",
+   "pass": 8,
+   "of": 9,
+   "sec": 11.5,
+   "ready": 3.5,
+   "consoleErrors": 4
+  },
+  "smoke": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 22.0,
+   "ready": 3.5,
+   "consoleErrors": 0
+  }
+ }
+}

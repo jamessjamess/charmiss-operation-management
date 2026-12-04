@@ -1,0 +1,21 @@
+#cr07j-1440|1440|2026-11-26T03:00:37.560Z|1.7.10
+CRASH|F|{"info":"TypeError: Cannot set properties of null (setting 'onchange')\n    at bindStockGovernance (http://127.0.0.1:60348/stock-governance.js?v=1.7.10:58:171)\n    at bind (http://127.0.0.1:60348/stock-governance.js?v=1.7.10:62:72)\n    at bind (http://127.0.0.1:60348/operations-ui.js?v=1.7.10:42:42)\n    at bind (http://127.0.0.1:60348/organization.js?v=1.7.10:30:42)\n    at bind (http://127.0.0.1:60348/quota-policy.js?v=1.7.10:55:44)\n    at bind (http://127.0.0.1:60348/workspace-access.js?v=1.7.10:85:43)\n    at bind (http://127.0.0.1:60348/so-sla.js?v=1.7.10:30:41)\n    at bind (http://12
+#cr07j-390|390|2026-11-26T03:00:37.466Z|1.7.10
+CRASH|F|{"info":"TypeError: Cannot set properties of null (setting 'onchange')\n    at bindStockGovernance (http://127.0.0.1:60348/stock-governance.js?v=1.7.10:58:171)\n    at bind (http://127.0.0.1:60348/stock-governance.js?v=1.7.10:62:72)\n    at bind (http://127.0.0.1:60348/operations-ui.js?v=1.7.10:42:42)\n    at bind (http://127.0.0.1:60348/organization.js?v=1.7.10:30:42)\n    at bind (http://127.0.0.1:60348/quota-policy.js?v=1.7.10:55:44)\n    at bind (http://127.0.0.1:60348/workspace-access.js?v=1.7.10:85:43)\n    at bind (http://127.0.0.1:60348/so-sla.js?v=1.7.10:30:41)\n    at bind (http://12
+#smoke|1440|2026-11-26T03:00:50.863Z|1.7.10
+SUP-ANCHOR|P|{"selfCheck":"refs:PASS outright:PASS negative:PASS reconcile:PASS lots:PASS wh_flow:PASS abc:PASS wms:PASS delivered:PASS quota_ops:PASS so_keys:PASS","diff":[],"got":{"stockValue":50091183,"whV":39518371,"consV":10572812,"units":"514864/136418/651282","doc":73,"sellThrough":17.8,"status":"7/2/9/98/4/+7","risk3M":"547597/4489","recall":"519974/11/7194","quotaFit":"92/107/116","mape":13.5,"bias":-4.2,"fill":93.1,"achMTD":94.1}}
+OPS-GATE-director|P|{"denied":"","broken":[]}
+OPS-GATE-mgr-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-sa-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-admin|P|{"denied":"","broken":[]}
+OPS-GATE-finance|P|{"denied":"ecommerce,customers","broken":[]}
+OPS-GATE-warehouse|P|{"denied":"ecommerce,customers,soRequests,reports","broken":[]}
+OPS-GATE-planner|P|{"denied":"ecommerce,customers,stockoverview,soRequests","broken":[]}
+// time|cr07j-1440|0.1 min|FAIL
+// time|cr07j-390|0.1 min|FAIL
+// time|smoke|0.4 min|PASS
+// total|0.9 min

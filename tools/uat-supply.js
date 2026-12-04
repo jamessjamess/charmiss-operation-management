@@ -40,13 +40,22 @@
   const esc = s => s.replace(/[.*+?^${}()|[\]\\']/g, '\\$&');
   const word = s => new RegExp('(^|[^A-Za-z])' + esc(s) + '($|[^A-Za-z])');
 
+  /* CR-07-0 R0-10: EXPECT says WHICH Supply pages a profile sees; the ORDER comes from the central menu table (CR4_NAV, set by cr06-core.js) */
+  /* v1.9.1: Consign · Expiry · Replen · Quota open from การวิเคราะห์ (supAnalysis) — shown when the profile has any analysis page */
+  const HUB4 = ['Consign', 'Expiry', 'Replen', 'Quota'], HUBV = ['Stock', 'Consign', 'Expiry', 'Calendar', 'Replen', 'Quota'];
+  const menuOf = k => { const L = (EXPECT[k] || '').split(',').filter(Boolean); return L.filter(x => !HUB4.includes(x)).concat(L.some(x => HUBV.includes(x)) ? ['Analysis'] : []); };
+  const expectedMenu = k => { const at = CR4_NAV.flatMap(g => g[2]); return menuOf(k).filter(x => !(global.hubIsTab && global.hubIsTab('sup' + x))).sort((a, b) => at.indexOf('sup' + a) - at.indexOf('sup' + b)).join(','); };
+  /* CR-07-0 R0-10: rows per page / "show more" step / pager threshold / size options come from UI_PAGE (version.js) like the app */
+  const PG = () => UI_PAGE.rows;
+
   async function menu() {
     const res = [];
     for (const [r, u] of PROFILES) {
       await login(r, u);
       const sup = [...document.querySelectorAll('aside nav button[data-view]')].map(b => b.dataset.view).filter(v => v.startsWith('sup')).map(v => v.slice(3)).join(',');
-      const refused = SUP.filter(v => !sup.split(',').includes(v.slice(3)) && !(v === 'supProposals' && sup.split(',').includes('Sop'))).every(v => global.navigate(v) === false);   // CR-06 M2: supProposals opens the S&OP tab
-      res.push({ id: 'SUP-MENU-' + (u || r), pass: sup === EXPECT[u || r] && refused, menu: sup, refused });
+      const want = (EXPECT[u || r] || '').split(',');   // v1.9.1: a page the profile may open but that sits in the analysis hub is not refused
+      const refused = SUP.filter(v => !want.includes(v.slice(3)) && !(v === 'supProposals' && want.includes('Sop'))).every(v => global.navigate(v) === false);   // CR-06 M2: supProposals opens the S&OP tab
+      res.push({ id: 'SUP-MENU-' + (u || r), pass: sup === expectedMenu(u || r) && refused, menu: sup, refused });
     }
     return res;
   }
@@ -114,7 +123,7 @@
 
   /* OPS-GATE-{role}: every Ops page opens or is refused exactly as in Ops 7.0 (matrix taken from the original public build),
      with no error and no "undefined / NaN" on the page. The Planner row is new (CR-01). */
-  const OPS = ['overview', 'orders', 'payments', 'shipping', 'ecommerce', 'customers', 'catalog', 'allocation', 'stockoverview', 'partners', 'soRequests', 'workQueue', 'documents', 'erp', 'reports', 'access', 'audit', 'returns'];
+  const OPS = ['overview', 'orders', 'payments', 'shipping', 'ecommerce', 'customers', 'catalog', 'allocation', 'stockoverview', 'partners', 'soRequests', 'workQueue', 'erp', 'reports', 'access', 'audit', 'returns'];   // v1.9.9: no document page
   const OPS_DENIED = { director: '', 'mgr-mt': 'ecommerce,stockoverview', 'mgr-tt': 'ecommerce,stockoverview', 'mgr-ecom': 'stockoverview,soRequests',
     'sa-mt': 'ecommerce,stockoverview', 'sa-tt': 'ecommerce,stockoverview', 'sa-ecom': 'stockoverview,soRequests', admin: '', finance: 'ecommerce,customers',
     warehouse: 'ecommerce,customers,soRequests,reports', planner: 'ecommerce,customers,stockoverview,soRequests' };
@@ -173,18 +182,16 @@
     const sku = db.productMaster.map(m => m.sku).find(s => global.opsMaster(s)?.active && global.quotaFor(acc, s) - global.consumedFor(acc, s) >= 80 && free(s) >= 80 && global.workPhysicalAvailable(s) >= 80);
     const base = await supplyAt(), b = rowOf(base, sku), j = App.DB.accIdx.get(acc), anchorAs = Calc.dn('2026-11-23');
     const wh0 = b.wh, cons0 = b.cons[j], tot0 = b.totalAll, wms0 = global.wmsRow(sku).onHand;
-    // 1) order → confirm → quota check → SO request (Sales Admin MT)
-    const now = Date.now(), id = 'OR-UAT-' + String(now).slice(-6);
-    db.orders.unshift({ id, customer: 'UAT Supply flow', phone: '080-000-0000', address: 'Demo', billingAddress: 'Demo', partner: acc, channel: 'originManual', payment: 'cod', pay: 'unpaid',
-      lines: [{ sku, qty, price: 199 }], sku, qty, price: 199, vat: 7, confirmed: false, status: 'orderPending', ship: 'toShip', tracking: '', salesOwner: partner(acc).sales,
-      externalId: 'UAT-' + id, tags: ['MT'], internalNote: '', events: [], packed: {}, time: now });
+    // 1) CR-07d D10: PO Ticket (7-Eleven, 40, outright) → Approve PO → Draft IV → Submit (Admin MT) · no SO request
+    const tk = global.cr7PoTickets().find(k => k.partner === acc && k.status === 'new');
+    if (!tk) return [{ id: 'SUP-FLOW', pass: false, info: 'no PO Ticket for ' + acc }];
+    tk.lines = [{ sku, qty, price: 199 }];
+    const id = okr(global.cr7PoApprove(tk.id, { mode: 'outright' }), 'approvePO').order.id;
     const o = () => db.orders.find(x => x.id === id);
-    global.orderEvent(o(), 'eventCreated'); global.persist();
-    okr(global.orderTransition(o(), 'confirm'), 'confirm'); okr(global.orderTransition(o(), 'quota'), 'quota');
-    const prev = okr(global.soPrepare(id), 'soPrepare'); okr(global.soSubmit(prev), 'soSubmit');
-    // 2) SLA acknowledges SO and IV (ERP)
+    okr(global.cr7DraftSave(o(), global.cr7DraftNew(o())), 'draft'); const sr = okr(global.cr7SubmitDomain(o()), 'submit'); if (sr.result !== 'pass') throw new Error('submit ' + sr.result);
+    // 2) Account passes → TRCLOUD issues the IV (Finance)
     await login('finance');
-    const so = global.soActiveForOrder(id); okr(global.soReadResult(so.id, 'SO'), 'ackSO'); okr(global.soReadResult(so.id, 'IV'), 'ackIV');
+    okr(global.cr7RqApprove([id], 'acct'), 'acctIV'); if (!global.orderDoc(o())?.invoice) throw new Error('no IV');
     // 3) WMS ready → handover → WMS read (Warehouse)
     await login('warehouse');
     okr(global.fuMockWMS(id, 'ready'), 'wmsReady'); const pm = okr(global.fuPrepareManifest([id]), 'prepManifest'); const m = okr(global.fuCreateManifest(pm), 'manifest').manifest;
@@ -361,7 +368,7 @@
       App.setF(Object.assign({}, F0, { brand: ['Charmiss'] })); await wait(1000);   // a different row set (every consignment account is MT, so a channel filter would not change it)
       const M2 = App.model(), C2 = Calc.consignmentOf(DB, M2.rows, M2.asDn, M2.period, M2.mask, M2.S), cf = cards(), total = new Set(C2.pairs.map(p => p.i)).size;
       App.setF(F0); await wait(900);
-      step('SUP-F3' + tag, c20.length === 25 && !!more && c40.length === 50 && c40.slice(0, 25).join('|') === c20.join('|') && cf.length === Math.min(25, total), { first: c20.length, afterMore: c40.length, filtered: cf.length });
+      step('SUP-F3' + tag, c20.length === PG() && !!more && c40.length === 2 * PG() && c40.slice(0, PG()).join('|') === c20.join('|') && cf.length === Math.min(PG(), total),{ first: c20.length, afterMore: c40.length, filtered: cf.length });
     } else {
       const rows = mx().querySelectorAll('tbody tr').length;
       step('SUP-F3' + tag, rows > 0 && !mx().querySelector('[data-more]') && !!mx().querySelector('.pager'), { rows });
@@ -373,7 +380,7 @@
     const lotsSum = cc.reduce((x, r) => x + DB.lots[DB.skuIdx.get(r.sku)].filter(L => L.j === DB.accIdx.get(r.account_id)).reduce((y, L) => y + L.qty, 0), 0);
     const shownN = cntCard ? (mob ? cntCard.querySelectorAll('.ccard').length : cntCard.querySelectorAll('tbody tr').length) : 0;
     const sumTxt = cntCard ? cntCard.querySelector('.cnt-sum').innerText : '';
-    step('SUP-F8-SHOW', cc.length === 52 && calcOk && !!cntCard && sumTxt.includes(U.n(cc.length)) && shownN === Math.min(cc.length, 25)   /* CR-05 D1: 25 rows by default on every screen (was 20 phone / 50 desktop) */, { counts: cc.length, shown: shownN, summary: sumTxt });
+    step('SUP-F8-SHOW', cc.length === 52 && calcOk && !!cntCard && sumTxt.includes(U.n(cc.length)) && shownN === Math.min(cc.length, PG())   /* CR-05 D1: 25 rows by default on every screen (was 20 phone / 50 desktop) */, { counts: cc.length, shown: shownN, summary: sumTxt });
     const exp = cc.reduce((x, r, k) => x + (Number(r.qty) - pairCalc[k]), 0);
     step('SUP-F8-DIFF (= counted − calculated; calculation untouched)', sumTxt.includes((exp > 0 ? '+' : '') + U.n(exp)) && (DB.snapDn !== Calc.dn('2026-11-23') || Math.abs(lotsSum - pairCalc.reduce((x, y) => x + y, 0)) < 0.5), { diff: exp, calcAtCount: pairCalc.reduce((x, y) => x + y, 0), lots: Math.round(lotsSum) });
     App.setF(Object.assign({}, F0, { asDn: Calc.dn('2026-11-16') })); await wait(1000);
@@ -723,7 +730,8 @@
     // 2) automatic actions: one open item per condition key · a second sync adds nothing · A7 owners
     await login('planner'); global.navigate('supSop'); await wait(1500);
     const D = App.DB, S = App.S, as = global.Supply.defaultAsOf(), M = Calc.computeModel(D, { asDn: as, view: 'W', ch: [], acc: [], brand: [], cat: [], q: '', rr: S.rrBasis || 'L4W', h: 3 }, S, {}), E = Calc.earlyWarnOf(D, M.rows, as, M.mask, S);
-    const open = acts().filter(isOpen), keys = open.filter(a => a.key).map(a => a.key), uniq = new Set(keys).size === keys.length;
+    const V191 = ['excess', 'review', 'poLate', 'poNoEta', 'count', 'quota', 'rma'];   // v1.9.1 work-queue conditions (counted by their own queues)
+    const open = acts().filter(isOpen).filter(a => !V191.includes(a.type)), keys = open.filter(a => a.key).map(a => a.key), uniq = new Set(keys).size === keys.length;
     const want = E.alerts.length + M.rows.filter(r => r.status === 'stockout' || r.status === 'reorder').length + M.rows.filter(r => r.expiry).length
       + D.skus.filter((x, i) => { const T = Calc.skuTrend(D, i, as, null); return T.ok && T.down && T.level > 0; }).length;   // CR-04 R9: + one "ขาลงต่อเนื่อง" action per declining SKU
     const n0 = acts().length; sopSync(true); const n1 = acts().length;
@@ -895,7 +903,7 @@
 
     // CR4-FLOW-STRIP — each Order → Cash box = the order tab it opens · Supply PO 14 days = the calendar function
     await login('director'); await homeReady(); const fl = [];
-    for (const k of ['confirm', 'pay', 'docs', 'pick']) {
+    for (const k of ['s1', 's2', 's3', 's4', 's5', 's6', 'flag']) {   // CR-07b B9: stage 1–6 + ⚑ (was confirm · pay · docs · pick)
       await login('director'); await homeReady(); const b = document.querySelector(`[data-flow="order"] [data-flow-step="${k}"]`), v = num(b?.querySelector('b')?.innerText); b?.click(); await wait(150);
       const sel = document.querySelector('[data-cr4-tab].selected'); fl.push({ k, home: v, tab: sel?.dataset.cr4Tab, page: num(sel?.querySelector('b')?.innerText), ok: view === 'orders' && sel?.dataset.cr4Tab === k && num(sel?.querySelector('b')?.innerText) === v });
     }
@@ -963,16 +971,16 @@
     await login('director'); global.navigate('orders'); await wait(150); global.ofbState('orders').d = 'all'; global.ofbApply('orders'); await wait(100);
     const tabs = [...document.querySelectorAll('[data-cr4-tab]')], cnt = Object.fromEntries(tabs.map(b => [b.dataset.cr4Tab, num(b.querySelector('b').innerText)]));
     const sumOk = CR4_STAGES.reduce((x, k) => x + cnt[k], 0) === cnt.all, ot = [];
-    for (const k of CR4_TABS) { document.querySelector(`[data-cr4-tab="${k}"]`).click(); await wait(80); ot.push({ k, ok: document.querySelector('#cr4StageHead')?.innerText === t('st_' + k) && global.filteredDetailedOrders().every(o => k === 'all' || global.cr4OrderStage(o) === k) && global.filteredDetailedOrders().length === cnt[k] }); }
+    for (const k of CR4_TABS) { document.querySelector(`[data-cr4-tab="${k}"]`).click(); await wait(80); ot.push({ k, ok: document.querySelector('#cr4StageHead')?.innerText === t('st_' + k) && global.filteredDetailedOrders().every(o => k === 'all' || (k === 'flag' ? global.cr7Flags(o).length > 0 : global.cr4OrderStage(o) === k)) && global.filteredDetailedOrders().length === cnt[k] }); }   // CR-07b B6: + ⚑ tab
     global.navigate('payments'); await wait(80); const payTab = document.querySelector('[data-cr4-tab].selected')?.dataset.cr4Tab;
     global.navigate('shipping'); await wait(80); const shipTab = document.querySelector('[data-cr4-tab].selected')?.dataset.cr4Tab;
     await login('finance'); global.navigate('orders'); await wait(80); const erpTab = document.querySelector('[data-cr4-tab].selected')?.dataset.cr4Tab;
     await login('warehouse'); global.navigate('orders'); await wait(80); const whTab = document.querySelector('[data-cr4-tab].selected')?.dataset.cr4Tab;
-    step('CR4-ORDER-TABS', tabs.length === 8 && sumOk && ot.every(x => x.ok) && payTab === 'pay' && shipTab === 'pick' && erpTab === 'pay' && whTab === 'pick' && !document.querySelector('.work-family-tabs'), { n: tabs.length, sumOk, bad: ot.filter(x => !x.ok).map(x => x.k), payTab, shipTab, erpTab, whTab });
+    step('CR4-ORDER-TABS', tabs.length === 9 && sumOk && ot.every(x => x.ok) && payTab === 'all' && shipTab === 's4' && erpTab === 's2' && whTab === 's4' && !document.querySelector('.work-family-tabs'), { n: tabs.length, sumOk, bad: ot.filter(x => !x.ok).map(x => x.k), payTab, shipTab, erpTab, whTab });
 
     // CR4-FILTER — one bar on 7 pages · presets · chips · column sort · URL · bottom sheet on a phone · options only in scope
     await login('director'); const bars = [];
-    for (const v of ['orders', 'customers', 'documents', 'workQueue', 'returns', 'reports', 'audit']) { if (v === 'workQueue') fuTab = 'queue'; global.navigate(v); await wait(120); bars.push(v + ':' + document.querySelectorAll('#page .ofb').length); }
+    for (const v of ['orders', 'customers', 'workQueue', 'returns', 'reports', 'audit']) { if (v === 'workQueue') fuTab = 'queue'; global.navigate(v); await wait(120); bars.push(v + ':' + document.querySelectorAll('#page .ofb').length); }
     const ad = (d, k) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + k); return x.toISOString().slice(0, 10); }, me = ym => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0, 12)).toISOString().slice(0, 10);
     const ym = today.slice(0, 7), pm = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 2, 1, 12)).toISOString().slice(0, 7), pp = global.cr4PlanPeriod();
     const presetsOk = JSON.stringify(['today', '7d', '30d', 'month', 'lastMonth', 'plan'].map(global.cr4Preset)) === JSON.stringify([[today, today], [ad(today, -6), today], [ad(today, -29), today], [ym + '-01', me(ym)], [pm + '-01', me(pm)], [pp + '-01', me(pp)]]);
@@ -1242,17 +1250,17 @@
     await login('director'); global.navigate('allocation'); await wait(400);
     const pgr = document.querySelector('#page .c5-pager'), tb = pgr ? global.c5PagerTable(pgr) : null, allR = tb ? [...tb.tBodies[0].rows].filter(r => !r.classList.contains('c5-sub') && !r.hasAttribute('data-c5-out')) : [];
     const shown = () => allR.filter(r => !r.hidden), s1 = shown(), ofTxt1 = pgr ? pgr.querySelector('.c5-of').innerText : '';
-    pgr?.querySelector('[data-c5-pg="1"]')?.click(); await wait(150); const s2 = shown(), disjoint = s2.length === 25 && s2.every(r => !s1.includes(r));
-    const pg2 = document.querySelector('#page .c5-pager'), sz = pg2?.querySelector('[data-c5-size]'); if (sz) { sz.value = '50'; sz.dispatchEvent(new Event('change', { bubbles: true })); await wait(150); }
-    const s50 = shown().length, sz2 = document.querySelector('#page .c5-pager [data-c5-size]'); if (sz2) { sz2.value = '25'; sz2.dispatchEvent(new Event('change', { bubbles: true })); await wait(100); }
-    const ops = { N: allR.length, first: s1.length, text: ofTxt1, textOk: ofTxt1.includes('1–25') && num(ofTxt1.split(/จาก|of/)[1]) === allR.length, disjoint, s50, domKeepsAll: tb ? tb.tBodies[0].rows.length >= allR.length : false };
+    pgr?.querySelector('[data-c5-pg="1"]')?.click(); await wait(150); const s2 = shown(), disjoint = s2.length === PG() && s2.every(r => !s1.includes(r));
+    const pg2 = document.querySelector('#page .c5-pager'), sz = pg2?.querySelector('[data-c5-size]'); if (sz) { sz.value = String(UI_PAGE.sizes[1]); sz.dispatchEvent(new Event('change', { bubbles: true })); await wait(150); }
+    const s50 = shown().length, sz2 = document.querySelector('#page .c5-pager [data-c5-size]'); if (sz2) { sz2.value = String(PG()); sz2.dispatchEvent(new Event('change', { bubbles: true })); await wait(100); }
+    const ops = { N: allR.length, first: s1.length, text: ofTxt1, textOk: ofTxt1.includes('1–' + PG()) && num(ofTxt1.split(/จาก|of/)[1]) === allR.length, disjoint, s50, domKeepsAll: tb ? tb.tBodies[0].rows.length >= allR.length : false };
     await supReady('supStock'); const sp = document.querySelector('#main .pager'), spTxt = sp ? sp.innerText : '', spN = num(spTxt.split(/จาก|of/)[1]);
     const stRows = () => [...document.querySelectorAll('#main table tbody tr, #main .clist > *')].map(r => r.innerText.replace(/\s+/g, ' ').trim());   // the whole row (two SKUs can share a name)
     const p1 = stRows(); document.querySelector('#main [data-pg="1"]')?.click(); await wait(800); const p2 = stRows(); document.querySelector('#main [data-pg="-1"]')?.click(); await wait(600);
     const keepX = global.U.xlsx; let got = null; global.U.xlsx = (f, sheets) => { got = sheets; }; document.querySelector('#tXlsx')?.click(); global.U.xlsx = keepX;
-    const sup = { N: spN, first: p1.length, text: spTxt.split('\n')[0], textOk: spTxt.includes('1–25'), disjoint: p2.length > 0 && p2.every(x => !p1.includes(x)), exported: got ? got[0].rows.length - 1 : null };
+    const sup = { N: spN, first: p1.length, text: spTxt.split('\n')[0], textOk: spTxt.includes('1–' + PG()), disjoint: p2.length > 0 && p2.every(x => !p1.includes(x)), exported: got ? got[0].rows.length - 1 : null };
     await supReady('supQuota'); const qp = document.querySelector('#main .pager'), qTxt = qp ? qp.innerText : '', qN = num(qTxt.split(/จาก|of/)[1]);
-    step('CR5-PAGINATE', ops.N > 50 && ops.first === 25 && ops.textOk && ops.disjoint && ops.s50 === 50 && ops.domKeepsAll && sup.N > 50 && sup.first === 25 && sup.textOk && sup.disjoint && sup.exported === sup.N && qN > 50 && (phone ? /\b25\b/.test(qTxt) : qTxt.includes('1–25')),   // phone: the card list shows 25 + "show more"
+    step('CR5-PAGINATE', ops.N > UI_PAGE.pagerOver && ops.first === PG() && ops.textOk && ops.disjoint && ops.s50 === UI_PAGE.sizes[1] && ops.domKeepsAll && sup.N > UI_PAGE.pagerOver && sup.first === PG() && sup.textOk && sup.disjoint && sup.exported === sup.N && qN > UI_PAGE.pagerOver && (phone ? new RegExp('\\b' + PG() + '\\b').test(qTxt) : qTxt.includes('1–' + PG())),   // phone: the card list shows 25 + "show more"
       { ops, supStock: sup, supQuota: qTxt.split('\n')[0] });
 
     // CR5-ACT-ID — ACT-YYMM-#### · the same number for the same action after a reset (compared with the previous fresh demo) · old numbers migrate with their history
@@ -1368,9 +1376,10 @@
       const groups = [...document.querySelectorAll('aside .navgroup')].map(g => ({ id: g.dataset.group, views: [...g.querySelectorAll('nav button[data-view]')].map(b => b.dataset.view), head: !!g.querySelector('.navhead'), closed: g.classList.contains('collapsed') }));
       const flat = groups.flatMap(g => g.views), inOrder = flat.every((v, k) => k === 0 || ORDER.indexOf(flat[k - 1]) < ORDER.indexOf(v)) && flat.every(v => ORDER.includes(v));
       const gOrder = groups.every((g, k) => k === 0 || GROUPS.indexOf(groups[k - 1].id) < GROUPS.indexOf(g.id)), noEmpty = groups.every(g => g.views.length > 0);
-      const folded = ['data', 'admin'].every(id => { const g = groups.find(x => x.id === id); return !g || g.closed; }), gone = !flat.includes('supProposals') && !flat.includes('stockoverview');
+      const folded = ['data', 'admin'].every(id => { const g = groups.find(x => x.id === id); return !g || g.closed; }), gone = !flat.includes('supProposals') && !flat.includes('soRequests');   // CR-07k: WMS stock has its own item in Supply chain · the old SO page is a tab of the review queue
       let drawer = null;
-      if (phone) { document.querySelector('.c5-burger')?.click(); for (let k = 0; k < 30 && document.querySelector('.shell > aside').getBoundingClientRect().right < 200; k++) await wait(100); drawer = document.querySelector('.shell > aside').getBoundingClientRect().right >= 200; document.querySelector('.c5-shade')?.click(); await wait(250); }
+      if (phone) { document.querySelector('.c5-burger')?.click(); await wait(50); document.querySelector('.shell > aside').getAnimations?.().forEach(a => a.finish());   // a hidden pane never advances the slide-in — measure its end state
+        for (let k = 0; k < 30 && document.querySelector('.shell > aside').getBoundingClientRect().right < 200; k++) await wait(100); drawer = document.querySelector('.shell > aside').getBoundingClientRect().right >= 200; document.querySelector('.c5-shade')?.click(); await wait(250); }
       mo.push({ who: u || r, ok: inOrder && gOrder && noEmpty && folded && gone && (!phone || drawer), menu: groups.map(g => g.id + ':' + g.views.length).join(' '), drawer });
     }
     step('CR6-MENU-ORDER', mo.every(x => x.ok), { bad: mo.filter(x => !x.ok), sample: mo.find(x => x.who === 'director')?.menu });
@@ -1379,10 +1388,10 @@
     const acc = [], table = [];
     for (const [r, u] of PROFILES) {
       await login(r, u); global.navigate('overview'); await wait(80);
-      const menu = new Set([...document.querySelectorAll('aside nav button[data-view]')].map(b => b.dataset.view)), oldGate = cr6VisitBefore, diff = [], denied = [];
+      const menu = new Set([...document.querySelectorAll('aside nav button[data-view]')].map(b => b.dataset.view)), oldGate = typeof cr6VisitV15 === 'function' ? cr6VisitV15 : cr6VisitBefore, diff = [], denied = [];   // v1.5 gate incl. Admin before DC-18
       for (const v of CR6_ALL_VIEWS()) {
         const was = oldGate(v), now = global.workCanVisit(v);
-        const reach = menu.has(v) || (['payments', 'shipping'].includes(v) && menu.has('orders')) || (v === 'stockoverview' && menu.has('allocation') && now) || (v === 'supProposals' && menu.has('supSop') && was) || (v === 'erp' && menu.has('erp'));
+        const reach = menu.has(v) || (['payments', 'shipping'].includes(v) && menu.has('orders')) || (v === 'stockoverview' && menu.has('allocation') && now) || (v === 'supProposals' && menu.has('supSop') && now) || (v === 'erp' && menu.has('erp')) || (v === 'documents' && menu.has('orders') && now) || (v === 'soRequests' && menu.has('reviewQueue') && now) || (['supConsign', 'supExpiry', 'supReplen', 'supQuota'].includes(v) && menu.has('supAnalysis') && now) || (!!global.hubIsTab && global.hubIsTab(v) && menu.has(global.hubEntryOf(v)) && now);   // v1.9.8: a page of a group opens from the group's tab bar   // v1.9.1: analysis hub   // CR-07k K3: old SO requests = review queue tab
         const adminAll = r === 'admin' && !was && now;   // asked during CR-06: Admin opens every page (view only)
         if (r === 'admin' && !now) diff.push(v + ':admin should see every page');
         if (was !== now && !adminAll && !(v === 'supSop' && !was && oldGate('supProposals'))) diff.push(v + ':' + was + '→' + now);
@@ -1401,10 +1410,11 @@
     await login('director'); const nm = [], oldSeen = [], keepLang = lang;
     for (const L of ['th', 'en']) {
       global.setLang(L); await wait(80);
-      for (const v of ['orders', 'soRequests', 'workQueue', 'returns', 'documents', 'erp', 'customers', 'ecommerce', 'allocation', 'stockoverview', 'reports', 'catalog', 'partners', 'access', 'audit', 'supStock', 'supConsign', 'supCalendar', 'supSop', 'supReview', 'supIntake']) {
+      for (const v of ['orders', 'soRequests', 'workQueue', 'returns', 'erp', 'customers', 'ecommerce', 'allocation', 'stockoverview', 'reports', 'catalog', 'partners', 'access', 'audit', 'supStock', 'supConsign', 'supCalendar', 'supSop', 'supReview', 'supIntake']) {
         if (!global.workCanVisit(v) || global.navigate(v) === false) continue; await wait(v.startsWith('sup') ? 900 : 120);
         const h1 = (document.querySelector('main h1') || {}).textContent || '', crumb = (document.querySelector('.c5-crumb b') || {}).textContent || '', btn = document.querySelector(`aside nav button[data-view="${cr6MenuView(v)}"]`), item = btn ? [...btn.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim() : '';
-        const want = t(v); if (h1.trim() !== want || crumb.trim() !== want || (item && !item.includes(t(cr6MenuView(v))))) nm.push(L + ':' + v + ' h1=' + h1 + ' crumb=' + crumb + ' menu=' + item);
+        const want = global.hubTitleOf ? global.hubTitleOf(v) : t(v), wantMenu = global.hubMenuOf ? global.hubMenuOf(v) : t(cr6MenuView(v));   // v1.9.8: a page of a group (สินค้า · ลูกค้า · นำเข้าข้อมูล · จัดการสต็อก) carries the group's title
+        if (h1.trim() !== want || crumb.trim() !== want || (item && !item.includes(wantMenu))) nm.push(L + ':' + v + ' h1=' + h1 + ' crumb=' + crumb + ' menu=' + item);
         const txt = document.body.innerText; CR6_OLD_NAMES.forEach(o => { if (txt.includes(o)) oldSeen.push(L + ':' + v + ':' + o); });
       }
       global.navigate('overview'); await wait(300); const ht = document.body.innerText; CR6_OLD_NAMES.forEach(o => { if (ht.includes(o)) oldSeen.push(L + ':overview:' + o); });
@@ -1420,7 +1430,7 @@
     rd.props = { view, tab: document.querySelector('#page .orderTabs .selected')?.dataset.sopTab, menu: document.querySelector('aside nav button.active')?.dataset.view, hash: location.hash };
     location.hash = '#erp'; for (let k = 0; k < 20 && view !== 'erp'; k++) await wait(100); await wait(200);
     rd.erp = { view, rows: document.querySelectorAll('[data-cr6-sys]').length, menu: document.querySelector('aside nav button.active')?.dataset.view };
-    step('CR6-REDIRECT', rd.wms.view === 'stockoverview' && rd.wms.h1 === t('allocation') && rd.wms.tab === t('workActual') && rd.wms.menu === 'allocation' && rd.props.view === 'supSop' && rd.props.tab === 'props' && rd.props.menu === 'supSop' && rd.erp.view === 'erp' && rd.erp.rows === 5 && rd.erp.menu === 'erp', rd);
+    step('CR6-REDIRECT', rd.wms.view === 'stockoverview' && rd.wms.h1 === t('stockoverview') && rd.wms.tab === t('workActual') && rd.wms.menu === 'stockoverview' && rd.props.view === 'supSop' && rd.props.tab === 'props' && rd.props.menu === 'supSop' && rd.erp.view === 'erp' && rd.erp.rows === 6 && rd.erp.menu === 'erp', rd);
 
     // CR6-INBOX-MATCH — home count = decision panel + proposals tab · a decision in the home drawer updates every place · audited
     await login('planner'); await supReady('supOverview'); const M0 = App.model(), pr = supPropose({ type: 'po', sku: M0.rows[3].sku, qty: 300, lt: 20 }); supPropAct(pr.prop.id, 'submit');
@@ -1439,17 +1449,19 @@
     }
     step('CR6-INBOX-MATCH', homeN === box.length && homeN === panelN + propsN && propsN >= 1 && decided && decided.inDrawer && decided.gone && decided.audited && decided.homeN2 === homeN - 1 && decided.homeN2 === decided.panelN2 + propsN, { homeN, panelN, propsN, decided });
 
-    // CR6-STAY — an SO request sent from คำสั่งซื้อ keeps the page · the row loses its "send" step · the toast links to the queue · from the queue page it stays there
+    // CR6-STAY — CR-07d: Submit from คำสั่งซื้อ keeps the page · the row loses the "send SO request" step (no new SO requests) · the next step waits for Account / Sales MT
     await login('director'); global.navigate('orders'); await wait(150); ofbState('orders').d = 'all'; ofbApply('orders'); await wait(150);
-    const sb = document.querySelector('[data-cr6-stage="so"]'), st = { found: !!sb };
-    if (sb) {
-      const id = sb.dataset.id; sb.click(); await wait(500); const f = document.getElementById('soRequestForm'); f?.requestSubmit(); await wait(400);
-      st.order = id; st.view = view; st.toastLink = !!document.querySelector('#toast [data-cr6-go="soRequests"]'); st.rowStep = !!document.querySelector(`[data-cr6-stage="so"][data-id="${id}"]`); st.req = (db.soRequests || []).some(r => r.orderId === id);
-      const other = db.orders.find(o => o.id !== id && partner(o.partner)?.type === 'MT' && cr4OrderStage(o) === 'docs' && !(db.soRequests || []).some(r => r.orderId === o.id));
-      global.navigate('soRequests'); await wait(200);
-      if (other) { soRequestForm(other.id); await wait(400); document.getElementById('soRequestForm')?.requestSubmit(); await wait(400); st.fromQueue = view; }
+    const c7 = [...document.querySelectorAll('[data-cr6-stage="cr7"]')].map(b => db.orders.find(o => o.id === b.dataset.id)).find(o => o && ['MT', 'TT'].includes(partner(o.partner)?.type));
+    const st = { draftRow: !!c7 };
+    if (c7) { global.cr7DraftSave(c7, global.cr7DraftNew(c7)); const r = global.cr7SubmitDomain(c7); global.render(); await wait(150); Object.assign(st, { order: c7.id, result: r.result, view, noSoRow: !document.querySelector('[data-cr6-stage="so"]'), next: orderActionPlan(c7).label }); }
+    step('CR6-STAY', st.draftRow && st.view === 'orders' && st.noSoRow && (st.result !== 'pass' || ['cr7WaitAcct', 'cr7WaitConsign', 'cr7AcctBtn', 'cr7ConsignBtn'].includes(st.next)), st);
+    // CR-07d: no new SO request can be made — the SO queue checks below (ORDER-DRAWER · CONTEXT-BACK) use one request made the v1.6 way, as an old request still open until 07k
+    if (!(db.soRequests || []).length && typeof cr7SoSubmitV16 === 'function') {
+      await login('salesAdmin', 'sa-mt'); const al = db.allocations.find(a => a.status === 'approved' && partner(a.partner)?.type === 'MT' && global.visiblePartner(partner(a.partner)) && global.cr7QuotaState(a.partner, a.sku).free >= 2);
+      if (al) { const lid = 'OR-UAT-CR6-SO', P = partner(al.partner);
+        db.orders.unshift({ id: lid, customer: 'UAT old SO request', phone: '080-000-0000', address: 'Demo', billingAddress: 'Demo', partner: P.id, channel: 'originManual', payment: 'transfer', pay: 'unpaid', lines: [{ sku: al.sku, qty: 2, price: 199 }], sku: al.sku, qty: 2, price: 199, vat: 7, confirmed: false, status: 'orderPending', ship: 'toShip', tracking: '', salesOwner: P.sales, externalId: 'UAT-' + lid, tags: ['MT'], internalNote: '', events: [], packed: {}, time: Date.now() }); global.persist();
+        const lo = db.orders.find(o => o.id === lid); global.orderTransition(lo, 'confirm'); global.orderTransition(lo, 'quota'); const pv = global.soPrepare(lid); if (pv && pv.ok) cr7SoSubmitV16(pv); }
     }
-    step('CR6-STAY', st.found && st.view === 'orders' && st.toastLink && !st.rowStep && st.req && (st.fromQueue === undefined || st.fromQueue === 'soRequests'), st);
 
     // CR6-QUOTA-INLINE — an SO short of quota offers "ขอโควตาเพิ่ม" in the modal · sent without leaving the page · it waits in the approver's inbox
     await login('salesAdmin', 'sa-mt'); global.navigate('orders'); await wait(150);
@@ -1478,8 +1490,9 @@
       const soR = (db.soRequests || []).filter(r => r.orderId === id).sort((a, b) => (b.time || 0) - (a.time || 0))[0], doc = orderDoc(o);
       const soOk = !soR || (dw.querySelector('[data-cr6-so-state]')?.textContent || '').includes(soR.id), docOk = !doc || (dw.querySelector('[data-cr6-doc]')?.textContent || '').includes(doc.so || '—');
       const rets = (db.returns || []).filter(r => r.orderId === id), retOk = rets.every(r => (dw.innerText || '').includes(r.id));
+      dw.querySelector('.cr6-dw-panel')?.getAnimations?.().forEach(a => a.finish());
       const pr = dw.querySelector('.cr6-dw-panel')?.getBoundingClientRect(), onScreen = !!pr && pr.width > 0 && pr.left >= -1 && pr.right <= innerWidth + 1;   // DC-20: the panel is on screen (not only "open")
-      od.push({ v, id, onScreen, ok: dwOpen() === 'order:' + id && steps === 7 && soOk && docOk && retOk && onScreen }); cr6DwClose(); await wait(80);
+      od.push({ v, id, onScreen, ok: dwOpen() === 'order:' + id && steps === 6 && soOk && docOk && retOk && onScreen }); cr6DwClose(); await wait(80);
     };
     await tryPage('orders'); await tryPage('soRequests'); await tryPage('workQueue'); await tryPage('returns'); await tryPage('documents');
     await tryPage('customers', async () => { document.querySelector('#page .cr6-cust')?.click(); await wait(200); });
@@ -1495,8 +1508,10 @@
     const viaSku = async (where, open) => {
       const el = await open(); if (!el) { s3.push({ where, none: true }); return; }
       const sku = el.dataset.sku360; el.click(); await wait(900); const txt = drawerOf();
-      const pr = document.querySelector('#supDrawer .drawer')?.getBoundingClientRect(), onScreen = !!pr && pr.width > 0 && pr.left >= -1 && pr.right <= innerWidth + 1;   // DC-20: on screen, not only open
-      s3.push({ where, sku, onScreen, ok: onScreen && txt.includes(sku) && (sku !== SK || txt.split('\n').slice(0, 8).join('|') === ref.split('\n').slice(0, 8).join('|')) }); global.U.drawer.close(); await wait(150);
+      const dEl = document.querySelector('#supDrawer .drawer'); dEl?.getAnimations?.().forEach(a => a.finish());   // the 0.2 s slide-in can still be running in a hidden pane — measure its end state
+      const pr = dEl?.getBoundingClientRect(), bh = document.querySelector('#supDrawer .dr-body')?.getBoundingClientRect().height || 0;
+      const onScreen = !!pr && pr.width > 0 && pr.left >= -1 && pr.right <= innerWidth + 1 && bh >= pr.height * 0.4;   // DC-20: on screen and the scrolling body is not squeezed
+      s3.push({ where, sku, onScreen, at: pr ? [pr.left, pr.right, bh, innerWidth].map(Math.round).join('/') : '', ok: onScreen && txt.includes(sku) && (sku !== SK || txt.split('\n').slice(0, 8).join('|') === ref.split('\n').slice(0, 8).join('|')) }); global.U.drawer.close(); await wait(150);
     };
     const pick = sel => document.querySelector(sel);
     await viaSku('allocation', async () => { global.navigate('allocation'); await wait(400); return pick(`#page [data-sku360="${SK}"]`) || pick('#page [data-sku360]'); });
@@ -1508,7 +1523,7 @@
     await viaSku('quota vs actual', async () => { await supReady('supQuota'); await wait(500); return pick('#main [data-sku360]'); });
     await viaSku('products', async () => { global.navigate('catalog'); await wait(800); return pick(`#page [data-sku360="${SK}"]`); });
     await viaSku('action log', async () => { global.navigate('supSop'); sopTab = 'actions'; global.render(); await wait(1200); return pick('#page [data-sku360]'); });
-    step('CR6-SKU360-ANYWHERE', s3.filter(x => !x.none).length >= (phone ? 6 : 8) && s3.every(x => x.none || x.ok), { places: s3.map(x => x.where + ':' + (x.none ? (phone ? 'card list (tap the card)' : 'none') : x.ok)) });   // phone: a list that is one button per card keeps its own tap
+    step('CR6-SKU360-ANYWHERE', s3.filter(x => !x.none).length >= (phone ? 6 : 8) && s3.every(x => x.none || x.ok), { places: s3.map(x => x.where + ':' + (x.none ? (phone ? 'card list (tap the card)' : 'none') : x.ok + (x.ok ? '' : ' at ' + x.at + ' txt ' + (x.onScreen ? 'differs' : '-')))) });   // phone: a list that is one button per card keeps its own tap
 
     // CR6-CONTEXT-BACK — 5 cross-page links carry their filter · the target shows "มาจาก" · "← กลับ" restores page, filter, tab and scroll
     await login('director'); const cb = [];
@@ -1522,7 +1537,7 @@
     await back('SKU 360 → stock & projection', async () => { global.navigate('allocation'); await wait(300); }, async () => { await cr6Sku360(SK); await wait(700); document.querySelector('#supDrawer [data-cr6-skugo="supStock"]')?.click(); }, async () => { await wait(800); return view === 'supStock' && App.F && App.F.q === SK; });
     await back('order → SO queue', async () => { global.navigate('orders'); await wait(200); }, async () => { const o = (db.soRequests || [])[0]; if (!o) return; cr6OrderDrawer(o.orderId); await wait(150); document.querySelector('#cr6Drawer [data-cr6-go="soRequests"]')?.click(); }, async () => view === 'soRequests' && !!document.querySelector('#page tr.cr6-focus'));
     await back('customer → orders', async () => { global.navigate('customers'); await wait(250); }, async () => { document.querySelector('#page .cr6-cust')?.click(); await wait(150); document.querySelector('#cr6Drawer [data-cr6-allorders]')?.click(); }, async () => view === 'orders' && !!ofbState('orders').q);
-    await back('connections → page', async () => { global.navigate('erp'); await wait(300); }, async () => document.querySelector('#page [data-cr6-go="documents"]')?.click(), async () => view === 'documents');
+    await back('connections → page', async () => { global.navigate('erp'); await wait(300); }, async () => document.querySelector('#page [data-cr6-go="orders"]')?.click(), async () => view === 'orders');   // v1.9.9: TRCLOUD → คำสั่งซื้อ (no document page)
     step('CR6-CONTEXT-BACK', cb.length === 5 && cb.every(x => x.ok), { links: cb });
 
     // CR6-ECOM-SPLIT — no quota table on ร้านค้าออนไลน์ · "ดูโควต้าร้าน" opens สต็อกและโควตา with the store filter · per-store totals = the table before the move
@@ -1559,9 +1574,9 @@
     step('CR6-CATALOG-NOSTOCK', noStock && noAlloc && document.querySelectorAll('#page [data-sku360]').length > 0, { heads, noAlloc });
 
     // CR6-DOCS-SPLIT — เอกสาร SO / IV / CN shows documents only · ระบบเชื่อมต่อ shows 5 systems
-    global.navigate('documents'); await wait(250); const docOnly = !document.querySelector('#page .work-family-tabs') && !document.querySelector('#page #cr6Conn') && !!document.querySelector('#page table');
+    global.navigate('documents'); await wait(250); const docOnly = view === 'orders' && !document.querySelector('aside nav button[data-view="documents"]');   // v1.9.9: the document page is gone — old links land on คำสั่งซื้อ
     global.navigate('erp'); await wait(400); const sys = [...document.querySelectorAll('[data-cr6-sys]')].map(r => r.dataset.cr6Sys).join(',');
-    step('CR6-DOCS-SPLIT', docOnly && sys === 'ecom,wms,erp,sso,supply', { docOnly, sys });
+    step('CR6-DOCS-SPLIT', docOnly && sys === 'ticket,trcloud,wms,shippop,platform,sso', { docOnly, sys });
 
     // CR6-NOLEAK — every moved / merged page, tab and drawer of each department role (CR4-NOLEAK rule)
     const nl = [];
@@ -1594,7 +1609,7 @@
   }
 
   global.SupUAT = {
-    keep, menu, noleak, anchors, theme, errors,
+    keep, menu, noleak, anchors, theme, errors, views: () => CR6_ALL_VIEWS(),   // CR-07: the page list for CR-07 suites
     opsGate, mobile, flow, phaseC, phaseD, phase3A, phase3B, phase3C, phase3D, cr04, cr04data, login,   // CR-04
     cr05,   // CR-05
     cr06,   // CR-06

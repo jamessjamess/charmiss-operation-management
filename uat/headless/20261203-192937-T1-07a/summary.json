@@ -1,0 +1,111 @@
+{
+ "level": "T1",
+ "cr": "07a",
+ "build": "1.7.1",
+ "dir": "uat/headless/20261203-192937-T1-07a",
+ "at": "2026-12-03T19:37:34",
+ "minutes": 8.5,
+ "workers": 4,
+ "passed": 290,
+ "checks": 290,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [
+  "cr07-roles.js",
+  "index.html",
+  "tools/uat-cr07.js",
+  "tools/uat-run.js",
+  "version.js"
+ ],
+ "suites": {
+  "cr07a-1440": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 70.0,
+   "ready": 2.7,
+   "consoleErrors": 0
+  },
+  "cr07a-390": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 71.9,
+   "ready": 2.7,
+   "consoleErrors": 0
+  },
+  "cr06-1440": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 119.2,
+   "ready": 3.8,
+   "consoleErrors": 0
+  },
+  "cr06-390": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 120.6,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "all": {
+   "status": "PASS",
+   "pass": 97,
+   "of": 97,
+   "sec": 476.0,
+   "ready": 3.8,
+   "consoleErrors": 0
+  },
+  "cr05-1440": {
+   "status": "PASS",
+   "pass": 24,
+   "of": 24,
+   "sec": 175.2,
+   "ready": 3.8,
+   "consoleErrors": 0
+  },
+  "cr05-390": {
+   "status": "PASS",
+   "pass": 24,
+   "of": 24,
+   "sec": 165.1,
+   "ready": 3.8,
+   "consoleErrors": 0
+  },
+  "cr04-1440": {
+   "status": "PASS",
+   "pass": 28,
+   "of": 28,
+   "sec": 119.4,
+   "ready": 2.7,
+   "consoleErrors": 0
+  },
+  "cr04-390": {
+   "status": "PASS",
+   "pass": 28,
+   "of": 28,
+   "sec": 116.8,
+   "ready": 2.6,
+   "consoleErrors": 0
+  },
+  "phase3A": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 21.3,
+   "ready": 2.7,
+   "consoleErrors": 0
+  },
+  "smoke": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 18.8,
+   "ready": 2.7,
+   "consoleErrors": 0
+  }
+ }
+}

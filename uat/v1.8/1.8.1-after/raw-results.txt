@@ -1,0 +1,8 @@
+
+// time|orders-390|0.0 min|PASS
+// time|orders-1440|0.0 min|PASS
+// time|drawer-s5-1440|0.0 min|PASS
+// time|drawer-s4-1440|0.0 min|PASS
+// time|drawer-s5-390|0.0 min|PASS
+// time|drawer-stuck-1440|0.0 min|PASS
+// total|0.8 min

@@ -1,0 +1,9 @@
+
+// time|s199-review-1440|0.0 min|PASS
+// time|s199-login-1440|0.0 min|PASS
+// time|s199-home-pop-1440|0.0 min|PASS
+// time|s199-orders-pop-390|0.0 min|PASS
+// time|s199-returns-1440|0.0 min|PASS
+// time|s199-sqstock-pop-1440|0.0 min|PASS
+// time|s199-quota-menu-1440|0.0 min|PASS
+// total|0.9 min

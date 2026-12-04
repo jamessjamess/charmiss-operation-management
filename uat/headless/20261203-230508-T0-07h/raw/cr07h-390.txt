@@ -1,0 +1,11 @@
+#cr07h-390|390|2026-11-26T03:00:52.078Z|1.7.8
+CR7H-STAGE-1-2 (no document: Admin cancels at once · draft removed · Q-reserved released · not a return)|P|{"width":390,"info":{"s1":true,"s2":true,"free":true,"noReturn":true,"audit":true}}
+CR7H-STAGE-3 (IV: Sales Manager approves · CN cancels the IV · Q-used back)|P|{"width":390,"info":{"used":true,"waits":true,"self":true,"queue":true,"done":true}}
+CR7H-STAGE-4 (packed + booked: WMS + Shippop + CN all confirmed → back)|P|{"width":390,"info":{"stage4":true,"steps":true,"done":true,"wms":true,"st4":"book:done,wms:done,cn:done"}}
+CR7H-PENDING (system down → cancelPending, nothing back · resend → done · Shippop refuses → continues)|P|{"width":390,"info":{"pending":true,"retry":true,"refused":true}}
+CR7H-PARTIAL (difference only · reserved / CN part)|P|{"width":390,"info":{"pre":true,"iv":true}}
+CR7H-APPROVER (over limit: Manager → Director · Direct: Director · no self / double approval)|P|{"width":390,"info":{"need":true,"dirFirst":true,"mgr":true,"twice":true,"dir":true,"direct":true}}
+CR7H-NOT-AFTER-PICKUP (no cancel after the courier · message + returns link · button before)|P|{"width":390,"info":{"stage5":true,"none":true,"api":true,"ui":true,"btn":true}}
+CR7H-MARKETPLACE (no OMS button · Platform cancel → back)|P|{"width":390,"info":{"noBtn":true,"held":true,"back":true}}
+CR7H-INVARIANT (approved = free + reserved + locked + used)|P|{"width":390,"info":{"bad":[]}}
+CR7H-CONSOLE|P|{"width":390,"info":{"errors":[]}}

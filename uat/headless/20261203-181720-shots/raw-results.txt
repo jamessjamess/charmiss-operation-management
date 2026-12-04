@@ -1,0 +1,6 @@
+
+// time|home-director-1440|0.0 min|PASS
+// time|orders-director-1440|0.0 min|PASS
+// time|orders-director-390|0.0 min|PASS
+// time|supStock-planner-390|0.0 min|PASS
+// total|0.2 min

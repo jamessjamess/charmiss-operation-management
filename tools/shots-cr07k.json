@@ -1,0 +1,196 @@
+[
+ {
+  "name": "conn-1440",
+  "role": "admin",
+  "view": "erp",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "cr7SetSysMode('ticket','permanent');cr7Ext('ticket','ticket.docLinked',{ticketId:'TK-DEMO',docType:'IV'},'shot:tk1','');cr7SetSysMode('ticket','ok');\ncr7SetSysMode('trcloud','permanent');cr7Send('so.create',{lines:[{sku:'CM-CH-001',qty:2}]},'shot:tr2','');cr7SetSysMode('trcloud','ok');\ncr7Send('iv.create',{lines:[{sku:'CM-CH-001',qty:1}]},'shot:tr1','');cr7SetSysMode('wms','slow');cr7SetSysMode('platform','transient');cr7Ext('platform','order.status',{status:'shipped'},'shot:pf1','');\ncr7KRecon();persist();navigate('erp');render();await new Promise(r=>setTimeout(r,400));"
+ },
+ {
+  "name": "conn-390",
+  "role": "admin",
+  "view": "erp",
+  "width": 390,
+  "wait": 1.5,
+  "js": "cr7SetSysMode('ticket','permanent');cr7Ext('ticket','ticket.docLinked',{ticketId:'TK-DEMO',docType:'IV'},'shot:tk1','');cr7SetSysMode('ticket','ok');\ncr7SetSysMode('trcloud','permanent');cr7Send('so.create',{lines:[{sku:'CM-CH-001',qty:2}]},'shot:tr2','');cr7SetSysMode('trcloud','ok');\ncr7Send('iv.create',{lines:[{sku:'CM-CH-001',qty:1}]},'shot:tr1','');cr7SetSysMode('wms','slow');cr7SetSysMode('platform','transient');cr7Ext('platform','order.status',{status:'shipped'},'shot:pf1','');\ncr7KRecon();persist();navigate('erp');render();await new Promise(r=>setTimeout(r,400));"
+ },
+ {
+  "name": "legacy-so-1440",
+  "role": "director",
+  "view": "reviewQueue",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "navigate('reviewQueue');cr7RqTab='legacySo';render();await new Promise(r=>setTimeout(r,400));"
+ },
+ {
+  "name": "quota-group-1440",
+  "role": "director",
+  "view": "allocation",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "cr7QmTab='cycle';render();await new Promise(r=>setTimeout(r,300));"
+ },
+ {
+  "name": "menu-01-director",
+  "role": "director",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));"
+ },
+ {
+  "name": "menu-02-ceo",
+  "role": "ceo",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));"
+ },
+ {
+  "name": "menu-03-mgr-mt",
+  "role": "manager",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "mgr-mt"
+ },
+ {
+  "name": "menu-04-mgr-tt",
+  "role": "manager",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "mgr-tt"
+ },
+ {
+  "name": "menu-05-mgr-ecom",
+  "role": "manager",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "mgr-ecom"
+ },
+ {
+  "name": "menu-06-sales-mt",
+  "role": "salesRep",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "sales-mt"
+ },
+ {
+  "name": "menu-07-sales-tt",
+  "role": "salesRep",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "sales-tt"
+ },
+ {
+  "name": "menu-08-sa-mt",
+  "role": "salesAdmin",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "sa-mt"
+ },
+ {
+  "name": "menu-09-sa-tt",
+  "role": "salesAdmin",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "sa-tt"
+ },
+ {
+  "name": "menu-10-sa-ecom",
+  "role": "salesAdmin",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "sa-ecom"
+ },
+ {
+  "name": "menu-11-sa-direct",
+  "role": "salesAdmin",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));",
+  "user": "sa-direct"
+ },
+ {
+  "name": "menu-12-marcom",
+  "role": "marcom",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));"
+ },
+ {
+  "name": "menu-13-marcom-lead",
+  "role": "marcomLead",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));"
+ },
+ {
+  "name": "menu-14-finance",
+  "role": "finance",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));"
+ },
+ {
+  "name": "menu-15-warehouse",
+  "role": "warehouse",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));"
+ },
+ {
+  "name": "menu-16-planner",
+  "role": "planner",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));"
+ },
+ {
+  "name": "menu-17-admin",
+  "role": "admin",
+  "view": "overview",
+  "width": 800,
+  "height": 1500,
+  "wait": 1.2,
+  "js": "CR4_NAV_CLOSED.splice(0);render();await new Promise(r=>setTimeout(r,250));"
+ }
+]

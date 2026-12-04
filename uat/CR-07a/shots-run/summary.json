@@ -1,0 +1,62 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.7.1",
+ "dir": "uat/CR-07a/shots-run",
+ "at": "2026-12-03T19:25:33",
+ "minutes": 0.8,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "sales-mt-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\sales-mt-1440.png",
+   "consoleErrors": 0
+  },
+  "sales-tt-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\sales-tt-1440.png",
+   "consoleErrors": 0
+  },
+  "login-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\login-1440.png",
+   "consoleErrors": 0
+  },
+  "ceo-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\ceo-1440.png",
+   "consoleErrors": 0
+  },
+  "marcom-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\marcom-1440.png",
+   "consoleErrors": 0
+  },
+  "sa-direct-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\sa-direct-1440.png",
+   "consoleErrors": 0
+  },
+  "marcom-lead-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\marcom-lead-1440.png",
+   "consoleErrors": 0
+  },
+  "rights-director-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\rights-director-1440.png",
+   "consoleErrors": 0
+  },
+  "limits-director-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07a\\shots-run\\shots\\limits-director-1440.png",
+   "consoleErrors": 0
+  }
+ }
+}

@@ -9,17 +9,20 @@
     r.map(x => { const { id, pass, ...rest } = x; return String(id).replace(/\|/g, '/') + '|' + (pass ? 'P' : 'F') + '|' + JSON.stringify(rest).replace(/[\r\n|]/g, ' ').slice(0, 600); }).join('\n');
   const U = global.UatRun = {
     prefix: 'uat.cr06.', res: null, txt: '', t0: 0,
-    async ready() { for (let k = 0; k < 80 && !(global.db && global.db.feedBase); k++) await new Promise(r => setTimeout(r, 250)); await new Promise(r => setTimeout(r, 800)); },
+    // CR-07-0: `db` is a top-level `let` of app.js (not window.db) — read it by name, so this no longer waits the full 20 s every time
+    async ready() { const fed = () => { try { return !!(db && db.feedBase); } catch (e) { return false; } }; for (let k = 0; k < 80 && !fed(); k++) await new Promise(r => setTimeout(r, 250)); await new Promise(r => setTimeout(r, 800)); },
     async run(name, fn) {
       U.res = null; U.txt = ''; U.t0 = Date.now(); let r;
       try { r = await fn(); } catch (e) { r = [{ id: 'CRASH', pass: false, info: String(e && e.stack || e) }]; }
       U.res = r; U.txt = compact(name, r);
       try { global.SupUAT.keep(name, r); localStorage.setItem(U.prefix + name, U.txt); } catch (e) { /* storage blocked */ }
-      try { await fetch('http://127.0.0.1:8799/save?name=' + encodeURIComponent(name), { method: 'POST', body: U.txt }); } catch (e) { /* no local receiver: the text stays in localStorage */ }
+      if (!global.UAT_HEADLESS) try { await fetch('http://127.0.0.1:8799/save?name=' + encodeURIComponent(name), { method: 'POST', body: U.txt }); } catch (e) { /* no local receiver: the text stays in localStorage */ }   // CR-07-0: the headless runner reads UatRun.txt itself
       return r;
     },
     show() { return U.res ? ((Date.now() - U.t0) / 1000 | 0) + 's ' + U.res.filter(r => r.pass).length + '/' + U.res.length + '\n' + U.res.filter(r => !r.pass).map(r => '✗ ' + r.id + ' ' + JSON.stringify(r).slice(0, 600)).join('\n') : 'running… ' + ((Date.now() - U.t0) / 1000 | 0) + 's'; },
     dump() { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(U.prefix)) out.push(localStorage.getItem(k)); } return out.join('\n'); }
   };
-  const s = document.createElement('script'); s.src = 'tools/uat-supply.js?v=' + Date.now(); document.head.appendChild(s);
+  const s = document.createElement('script'); s.src = 'tools/uat-supply.js?v=' + Date.now();
+  s.onload = () => { const c = document.createElement('script'); c.src = 'tools/uat-cr07.js?v=' + Date.now(); c.onload = () => { const d = document.createElement('script'); d.src = 'tools/uat-cr08.js?v=' + Date.now(); document.head.appendChild(d); }; document.head.appendChild(c); };   // v1.10.1: CR-08 suite   // CR-07 suites add to SupUAT
+  document.head.appendChild(s);
 })(window);

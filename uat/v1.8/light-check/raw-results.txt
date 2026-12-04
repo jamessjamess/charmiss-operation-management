@@ -1,0 +1,5 @@
+
+// time|light-fullpage-s6|0.0 min|PASS
+// time|light-drawer-s6|0.0 min|PASS
+// time|light-drawer-s6-scrolled|0.0 min|PASS
+// total|0.6 min

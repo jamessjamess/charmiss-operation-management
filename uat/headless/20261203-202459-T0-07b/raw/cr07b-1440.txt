@@ -1,0 +1,2 @@
+#cr07b-1440|1440|2026-11-26T03:00:14.104Z|1.7.2
+CRASH|F|{"info":"TypeError: Cannot read properties of undefined (reading 'cmd')\n    at Object.cr07b (http://127.0.0.1:52153/tools/uat-cr07.js?v=1795662003245:259:50)\n    at async Object.run (http://127.0.0.1:52153/tools/uat-run.js?t=1795662003219:16:17)"}

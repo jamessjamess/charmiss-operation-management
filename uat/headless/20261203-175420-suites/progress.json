@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-03T17:56:20",
+ "elapsedMin": 2.0,
+ "done": {
+  "flow": "PASS"
+ },
+ "running": {
+  "cr06-1440": 2.0
+ },
+ "queued": 0,
+ "quietMin": 1.8
+}

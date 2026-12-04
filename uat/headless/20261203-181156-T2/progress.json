@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-03T18:19:27",
+ "elapsedMin": 7.5,
+ "done": {
+  "cr04-1440": "PASS",
+  "cr05-390": "PASS",
+  "cr05-1440": "PASS",
+  "cr04-390": "PASS",
+  "phase3D": "PASS",
+  "cr04data": "PASS",
+  "cr06-1440": "PASS",
+  "cr06-390": "PASS",
+  "phase3C": "PASS",
+  "phase3B": "PASS",
+  "phase3A": "FAIL",
+  "phaseD-desktop": "PASS",
+  "phaseD-390": "PASS",
+  "flow": "FAIL",
+  "phaseC": "PASS",
+  "mobile-390": "PASS"
+ },
+ "running": {
+  "all": 7.5
+ },
+ "queued": 0,
+ "quietMin": 0.9
+}

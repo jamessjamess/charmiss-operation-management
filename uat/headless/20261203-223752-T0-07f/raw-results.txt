@@ -1,0 +1,37 @@
+#cr07f-1440|1440|2026-11-26T03:00:41.417Z|1.7.6
+CR7F-QUOTA-NONSALE (own pool · Admin sets · Director approves Tester · Marcom Lead approves KOL · no self-approval · sales quota untouched)|P|{"width":1440,"info":{"sku":true,"pending":true,"zero":true,"self":true,"dirKol":true,"dirOk":true,"leadTester":true,"leadOk":true,"free":true,"apart":true}}
+CR7F-REQUEST (Sales MT → single Tester · Marcom → KOL + PR Box · own types only · quick link · page)|P|{"width":1440,"info":{"tester":true,"free":true,"warn":true,"noKol":true,"noTT":true,"quick":true,"ui":true,"kol":true,"noTester":true,"marcomQuick":true,"marcomUi":true}}
+CR7F-SUBMIT (Draft TS: address + purpose · free lines · non-sale pool checked → Q-reserved · short not passed · no TS before approval)|P|{"width":1440,"info":{"draft":true,"pass":true,"reserved":true,"kind":true,"pool":true,"short":true,"noIssue":true,"kol":true,"needAddr":true,"selfBlock":true}}
+CR7F-APPROVE (Tester → Sales Manager · KOL → Marcom Lead · locked + TS)|P|{"width":1440,"info":{"tab":true,"inQ":true,"noKol":true,"ui":true,"ok":true,"leadQ":true,"kol":true}}
+CR7F-TS (TS no. · value at price list · reviewer · drawer info + PR Box)|P|{"width":1440,"info":{"no":true,"value":true,"payload":true,"lines0":true,"drawer":true}}
+CR7F-SHIP-USE (goods out → used · WMS out · other_out sample / pr · not a sale)|P|{"width":1440,"info":{"used":true,"pool":true,"sample":true,"pr":true,"wms":true,"notSale":true}}
+CR7F-ISSUE-LEGACY (PR / sample not offered · link to Free goods · old API kept)|P|{"width":1440,"info":{"form":true,"noPr":true,"others":true,"link":true,"api":true}}
+CR7F-INVARIANT (sales quota: approved = free + reserved + locked + used)|P|{"width":1440,"info":{"bad":[]}}
+CR7F-CONSOLE|F|{"width":1440,"info":{"errors":["Uncaught TypeError: Cannot read properties of null (reading 'toLowerCase')","Uncaught TypeError: Cannot read properties of null (reading 'toLowerCase')","Uncaught TypeError: Cannot read properties of null (reading 'toLowerCase')"]}}
+#cr07f-390|390|2026-11-26T03:00:41.213Z|1.7.6
+CR7F-QUOTA-NONSALE (own pool · Admin sets · Director approves Tester · Marcom Lead approves KOL · no self-approval · sales quota untouched)|P|{"width":390,"info":{"sku":true,"pending":true,"zero":true,"self":true,"dirKol":true,"dirOk":true,"leadTester":true,"leadOk":true,"free":true,"apart":true}}
+CR7F-REQUEST (Sales MT → single Tester · Marcom → KOL + PR Box · own types only · quick link · page)|P|{"width":390,"info":{"tester":true,"free":true,"warn":true,"noKol":true,"noTT":true,"quick":true,"ui":true,"kol":true,"noTester":true,"marcomQuick":true,"marcomUi":true}}
+CR7F-SUBMIT (Draft TS: address + purpose · free lines · non-sale pool checked → Q-reserved · short not passed · no TS before approval)|P|{"width":390,"info":{"draft":true,"pass":true,"reserved":true,"kind":true,"pool":true,"short":true,"noIssue":true,"kol":true,"needAddr":true,"selfBlock":true}}
+CR7F-APPROVE (Tester → Sales Manager · KOL → Marcom Lead · locked + TS)|P|{"width":390,"info":{"tab":true,"inQ":true,"noKol":true,"ui":true,"ok":true,"leadQ":true,"kol":true}}
+CR7F-TS (TS no. · value at price list · reviewer · drawer info + PR Box)|P|{"width":390,"info":{"no":true,"value":true,"payload":true,"lines0":true,"drawer":true}}
+CR7F-SHIP-USE (goods out → used · WMS out · other_out sample / pr · not a sale)|P|{"width":390,"info":{"used":true,"pool":true,"sample":true,"pr":true,"wms":true,"notSale":true}}
+CR7F-ISSUE-LEGACY (PR / sample not offered · link to Free goods · old API kept)|P|{"width":390,"info":{"form":true,"noPr":true,"others":true,"link":true,"api":true}}
+CR7F-INVARIANT (sales quota: approved = free + reserved + locked + used)|P|{"width":390,"info":{"bad":[]}}
+CR7F-CONSOLE|F|{"width":390,"info":{"errors":["Uncaught TypeError: Cannot read properties of null (reading 'toLowerCase')","Uncaught TypeError: Cannot read properties of null (reading 'toLowerCase')","Uncaught TypeError: Cannot read properties of null (reading 'toLowerCase')"]}}
+#smoke|1440|2026-11-26T03:00:50.932Z|1.7.6
+SUP-ANCHOR|P|{"selfCheck":"refs:PASS outright:PASS negative:PASS reconcile:PASS lots:PASS wh_flow:PASS abc:PASS wms:PASS delivered:PASS quota_ops:PASS so_keys:PASS","diff":[],"got":{"stockValue":50091183,"whV":39518371,"consV":10572812,"units":"514864/136418/651282","doc":73,"sellThrough":17.8,"status":"7/2/9/98/4/+7","risk3M":"547597/4489","recall":"519974/11/7194","quotaFit":"92/107/116","mape":13.5,"bias":-4.2,"fill":93.1,"achMTD":94.1}}
+OPS-GATE-director|P|{"denied":"","broken":[]}
+OPS-GATE-mgr-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-sa-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-admin|P|{"denied":"","broken":[]}
+OPS-GATE-finance|P|{"denied":"ecommerce,customers","broken":[]}
+OPS-GATE-warehouse|P|{"denied":"ecommerce,customers,soRequests,reports","broken":[]}
+OPS-GATE-planner|P|{"denied":"ecommerce,customers,stockoverview,soRequests","broken":[]}
+// time|cr07f-1440|0.2 min|FAIL
+// time|cr07f-390|0.2 min|FAIL
+// time|smoke|0.4 min|PASS
+// total|0.9 min

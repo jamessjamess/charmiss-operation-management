@@ -1,0 +1,247 @@
+{
+ "level": "T1D · only-failed",
+ "cr": "07d",
+ "build": "1.7.4",
+ "dir": "uat/headless/20261203-215911-T1D-only-failed-07d",
+ "at": "2026-12-03T22:07:21",
+ "minutes": 8.7,
+ "workers": 4,
+ "passed": 466,
+ "checks": 466,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "cr07d-1440": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 21.2,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr07d-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 19.1,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr07c-1440": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 9.4,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr07c-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 9.2,
+   "ready": 2.7,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr07b-1440": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 25.6,
+   "ready": 2.7,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr07b-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 27.9,
+   "ready": 2.7,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr07a-1440": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 72.3,
+   "ready": 2.7,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr07a-390": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 76.4,
+   "ready": 2.7,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr06-1440": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 122.1,
+   "ready": 4.1,
+   "consoleErrors": 0
+  },
+  "cr06-390": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 123.1,
+   "ready": 4.0,
+   "consoleErrors": 0
+  },
+  "all": {
+   "status": "PASS",
+   "pass": 97,
+   "of": 97,
+   "sec": 489.2,
+   "ready": 4.0,
+   "consoleErrors": 0
+  },
+  "cr05-1440": {
+   "status": "PASS",
+   "pass": 24,
+   "of": 24,
+   "sec": 177.8,
+   "ready": 4.1,
+   "consoleErrors": 0
+  },
+  "cr05-390": {
+   "status": "PASS",
+   "pass": 24,
+   "of": 24,
+   "sec": 167.5,
+   "ready": 4.2,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr04-1440": {
+   "status": "PASS",
+   "pass": 28,
+   "of": 28,
+   "sec": 127.8,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr04-390": {
+   "status": "PASS",
+   "pass": 28,
+   "of": 28,
+   "sec": 128.2,
+   "ready": 4.1,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "cr04data": {
+   "status": "PASS",
+   "pass": 3,
+   "of": 3,
+   "sec": 11.3,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "phase3D": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 31.7,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "phase3C": {
+   "status": "PASS",
+   "pass": 15,
+   "of": 15,
+   "sec": 25.3,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "phase3B": {
+   "status": "PASS",
+   "pass": 14,
+   "of": 14,
+   "sec": 25.2,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "phase3A": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 23.4,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "phaseD-desktop": {
+   "status": "PASS",
+   "pass": 16,
+   "of": 16,
+   "sec": 30.9,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "phaseD-390": {
+   "status": "PASS",
+   "pass": 16,
+   "of": 16,
+   "sec": 33.0,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "flow": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 9.3,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "phaseC": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 47.6,
+   "ready": 2.7,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "smoke": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 21.5,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  },
+  "anchors-new": {
+   "status": "PASS",
+   "pass": 1,
+   "of": 1,
+   "sec": 4.8,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-214906-T1D-07d"
+  }
+ }
+}

@@ -1,0 +1,2 @@
+#flow|1440|2026-11-26T03:00:04.275Z|1.6.0
+CRASH|F|{"info":"Error: wmsRead1: \"Snapshot เก่ากว่ายอด WMS ปัจจุบัน\"\n    at okr (http://127.0.0.1:63808/tools/uat-supply.js?v=1795662001172:157:62)\n    at Object.flow (http://127.0.0.1:63808/tools/uat-supply.js?v=1795662001172:194:5)\n    at async Object.run (http://127.0.0.1:63808/tools/uat-run.js?t=1795662001145:16:17)"}

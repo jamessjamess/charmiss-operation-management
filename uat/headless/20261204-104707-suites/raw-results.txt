@@ -1,0 +1,35 @@
+#cr07f-1440|1440|2026-11-26T03:00:17.486Z|1.8.2
+CR7F-QUOTA-NONSALE (own pool · Admin sets · Director approves Tester · Marcom Lead approves KOL · no self-approval · sales quota untouched)|P|{"width":1440,"info":{"sku":true,"pending":true,"zero":true,"self":true,"dirKol":true,"dirOk":true,"leadTester":true,"leadOk":true,"free":true,"apart":true}}
+CR7F-REQUEST (Sales MT → single Tester · Marcom → KOL + PR Box · own types only · quick link · page)|P|{"width":1440,"info":{"tester":true,"free":true,"warn":true,"noKol":true,"noTT":true,"quick":true,"ui":true,"kol":true,"noTester":true,"marcomQuick":true,"marcomUi":true}}
+CR7F-SUBMIT (Draft TS: address + purpose · free lines · non-sale pool checked → Q-reserved · short not passed · no TS before approval)|P|{"width":1440,"info":{"draft":true,"pass":true,"reserved":true,"kind":true,"pool":true,"short":true,"noIssue":true,"kol":true,"needAddr":true,"selfBlock":true}}
+CR7F-APPROVE (Tester → Sales Manager · KOL → Marcom Lead · locked + TS)|P|{"width":1440,"info":{"tab":true,"inQ":true,"noKol":true,"ui":true,"ok":true,"leadQ":true,"kol":true}}
+CR7F-TS (TS no. · value at price list · reviewer · drawer info + PR Box)|P|{"width":1440,"info":{"no":true,"value":true,"payload":true,"lines0":true,"drawer":true}}
+CR7F-SHIP-USE (goods out → used · WMS out · other_out sample / pr · not a sale)|P|{"width":1440,"info":{"used":true,"pool":true,"sample":true,"pr":true,"wms":true,"notSale":true}}
+CR7F-ISSUE-LEGACY (PR / sample not offered · link to Free goods · old API kept)|P|{"width":1440,"info":{"form":true,"noPr":true,"others":true,"link":true,"api":true}}
+CR7F-INVARIANT (sales quota: approved = free + reserved + locked + used)|P|{"width":1440,"info":{"bad":[]}}
+CR7F-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#cr07d-1440|1440|2026-11-26T03:00:27.431Z|1.8.2
+CR7D-MT-OUT (Draft IV → Submit → Account → IV · no SO request · quota used at IV)|P|{"width":1440,"info":{"submit":true,"stage2":true,"wait":true,"retired":true,"noSoRow":true,"inQueue":true,"iv":true,"used":true,"left":true}}
+CR7D-PO-TICKET (6 tickets · Ignored needs a reason · Approve → MT order + PO Ref + SLA Ref · open = PO − issued · split)|P|{"width":1440,"info":{"n":true,"allNew":true,"twoFiles":true,"nonPo":true,"ignoreNoReason":true,"ignored":true,"notAgain":true,"bad":true,"out":true,"con":true,"once":true,"open0":true,"open":true,"split":true,"oneOpenDraft":true,"page":true,"layout":true,"drawer":true,"deny":true}}
+CR7D-CONSIGN (Sales MT reviews · SO number · locked at SO · used at goods out · Supply Sales In without IV)|P|{"width":1440,"info":{"submit":true,"type":true,"wait":true,"notAcct":true,"tabs":true,"inQueue":true,"row":true,"tabCount":true,"layout":true,"so":true,"lockedAtSO":true,"usedOut":true,"salesIn":true}}
+CR7D-TT (Sales TT → Admin TT · price list · free quota in the form · IV · no SO)|P|{"width":1440,"info":{"can":true,"own":true,"sku":true,"created":true,"repSees":true,"notOthers":true,"quick":true,"form":true,"admin":true,"iv":true,"follow":true}}
+CR7D-DIRECT (customer PO Ref · price below list → Sales Director first · reason to reject · hidden from MT / TT)|P|{"width":1440,"info":{"two":true,"noPo":true,"atList":true,"below":true,"selfNo":true,"queue":true,"reason":true,"rejected":true,"approved":true,"after":true,"hiddenMT":true,"hiddenMgr":true,"acct":true}}
+CR7D-ACCT (pass · return with reason · send again · batch · tab = home)|P|{"width":1440,"info":{"submitted":true,"reason":true,"returned":true,"plan":true,"drawer":true,"same":true,"changed":true,"home":true,"tab":true,"batch":true,"noIso":true,"layout":true}}
+CR7D-TESTER-LINE (tester on the sale document · non-sale hold · sale quota −sale qty only · one IV)|P|{"width":1440,"info":{"submit":true,"saleHold":true,"testerHold":true,"saleQuota":true,"oneDoc":true,"noTs":true}}
+CR7D-LEGACY-SO (old request still gets SO / IV · new request refused · banner)|P|{"width":1440,"info":{"prep":true,"newRefused":true,"old":true,"reads":true,"banner":true}}
+CR7D-INVARIANT (approved = free + reserved + locked + used)|P|{"width":1440,"info":{}}
+CR7D-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#cr07b-1440|1440|2026-11-26T03:00:31.813Z|1.8.2
+CR7B-KIND (every order: kind + stage · counts kept · Appendix A)|P|{"width":1440,"info":{"before":{"orders":7,"docs":0,"returns":0},"after":{"orders":7,"docs":0,"returns":0},"map":[{"id":"OR-261113-001","kind":"mt-outright","st":1},{"id":"OR-261113-002","kind":"marketplace","st":1},{"id":"OR-261113-003","kind":"tt","st":1},{"id":"OR-261113-004","kind":"marketplace","st":5},{"id":"OR-261113-005","kind":"mt-outright","st":6},{"id":"OR-261113-006","kind":"tt","st":"closed"},{"id":"OR-DEMO-QUOTA","kind":"mt-outright","st":1}]}}
+CR7B-NOPAY (unpaid order drafts + submits · no pay button on list / page / drawer · #payments → all)|P|{"width":1440,"info":{"unpaidOK":true,"draft":true,"submit":"pass","stage":2,"list":true,"noPayTab":true,"page":true,"drawer":true,"payTab":"all","legacyCol":true}}
+CR7B-DRAFT (row button · tester price 0 · save / edit / delete · no TRCLOUD command · rights)|P|{"width":1440,"info":{"rowBtn":true,"modal":true,"saved":true,"edit":true,"badTester":true,"stage":true,"noQueue":true,"del":true,"financeDenied":true}}
+CR7B-SUBMIT (pass · partly · short · adjust → pass · modal numbers)|P|{"width":1440,"info":{"qf":547,"freeNow":544,"noQ":"CM-LP-001","pass":true,"partial":true,"fail":true,"formula":true,"modal":true,"adjustOpens":true,"adjustPass":true,"wait":true}}
+CR7B-STAGE-TABS (9 tabs · stages add up to all · each tab = its orders · 7-kind filter · stage chip)|P|{"width":1440,"info":{"n":9,"sum":12,"all":12,"flag":1,"bad":[],"kindSel":true}}
+CR7B-DRAWER (every order · 6 stages · document set · flags · next step)|P|{"width":1440,"info":{"n":12,"bad":[],"nextOk":true}}
+CR7B-QUEUE (TRCLOUD numbers · idempotency · 3 retries · stuck → ⚑ → resend · mode audited)|P|{"width":1440,"info":{"stage2":true,"plan":"cr7Issue","ok":true,"idem":true,"transient":true,"down":true,"permanent":true,"panel":true,"resent":true,"audit":true,"modeDenied":true}}
+CR7B-HOME-STRIP (stage 1–6 + ⚑ = the tab · My work = my flags)|P|{"width":1440,"info":{"bad":[],"mine":["docStuck","waitStock"],"whMine":0}}
+CR7B-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+// time|cr07f-1440|0.3 min|PASS
+// time|cr07d-1440|0.5 min|PASS
+// time|cr07b-1440|0.5 min|PASS
+// total|0.6 min

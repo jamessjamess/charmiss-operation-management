@@ -1,0 +1,42 @@
+{
+ "level": "T0 · only-failed",
+ "cr": null,
+ "build": "1.7.0",
+ "dir": "uat/headless/20261203-192057-T0-only-failed",
+ "at": "2026-12-03T19:22:08",
+ "minutes": 1.2,
+ "workers": 4,
+ "passed": 35,
+ "checks": 35,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "cr07a-1440": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 68.2,
+   "ready": 3.2,
+   "consoleErrors": 0
+  },
+  "cr07a-390": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 70.2,
+   "ready": 3.2,
+   "consoleErrors": 0
+  },
+  "smoke": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 19.9,
+   "ready": 3.7,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261203-191903-T0-07a"
+  }
+ }
+}

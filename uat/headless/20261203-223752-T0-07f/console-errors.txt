@@ -1,0 +1,56 @@
+cr07f-1440	exception: TypeError: Cannot read properties of null (reading 'toLowerCase')
+    at http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:436
+    at Array.map (<anonymous>)
+    at fuQueueRows (http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:84)
+    at homeData (http://127.0.0.1:65070/cr04-home.js?v=1.7.6:62:144)
+    at homeData (http://127.0.0.1:65070/cr04-ops.js?v=1.7.6:62:58)
+    at homeData (http://12
+cr07f-1440	exception: TypeError: Cannot read properties of null (reading 'toLowerCase')
+    at http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:436
+    at Array.map (<anonymous>)
+    at fuQueueRows (http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:84)
+    at homeData (http://127.0.0.1:65070/cr04-home.js?v=1.7.6:62:144)
+    at homeData (http://127.0.0.1:65070/cr04-ops.js?v=1.7.6:62:58)
+    at homeData (http://12
+cr07f-1440	exception: TypeError: Cannot read properties of null (reading 'toLowerCase')
+    at http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:436
+    at Array.map (<anonymous>)
+    at fuQueueRows (http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:84)
+    at homeData (http://127.0.0.1:65070/cr04-home.js?v=1.7.6:62:144)
+    at homeData (http://127.0.0.1:65070/cr04-ops.js?v=1.7.6:62:58)
+    at homeData (http://12
+cr07f-1440	exception: TypeError: Cannot read properties of null (reading 'toLowerCase')
+    at http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:436
+    at Array.map (<anonymous>)
+    at fuQueueRows (http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:84)
+    at homeData (http://127.0.0.1:65070/cr04-home.js?v=1.7.6:62:144)
+    at homeData (http://127.0.0.1:65070/cr04-ops.js?v=1.7.6:62:58)
+    at homeData (http://12
+cr07f-390	exception: TypeError: Cannot read properties of null (reading 'toLowerCase')
+    at http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:436
+    at Array.map (<anonymous>)
+    at fuQueueRows (http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:84)
+    at homeData (http://127.0.0.1:65070/cr04-home.js?v=1.7.6:62:144)
+    at homeData (http://127.0.0.1:65070/cr04-ops.js?v=1.7.6:62:58)
+    at homeData (http://12
+cr07f-390	exception: TypeError: Cannot read properties of null (reading 'toLowerCase')
+    at http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:436
+    at Array.map (<anonymous>)
+    at fuQueueRows (http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:84)
+    at homeData (http://127.0.0.1:65070/cr04-home.js?v=1.7.6:62:144)
+    at homeData (http://127.0.0.1:65070/cr04-ops.js?v=1.7.6:62:58)
+    at homeData (http://12
+cr07f-390	exception: TypeError: Cannot read properties of null (reading 'toLowerCase')
+    at http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:436
+    at Array.map (<anonymous>)
+    at fuQueueRows (http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:84)
+    at homeData (http://127.0.0.1:65070/cr04-home.js?v=1.7.6:62:144)
+    at homeData (http://127.0.0.1:65070/cr04-ops.js?v=1.7.6:62:58)
+    at homeData (http://12
+cr07f-390	exception: TypeError: Cannot read properties of null (reading 'toLowerCase')
+    at http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:436
+    at Array.map (<anonymous>)
+    at fuQueueRows (http://127.0.0.1:65070/work-operations.js?v=1.7.6:78:84)
+    at homeData (http://127.0.0.1:65070/cr04-home.js?v=1.7.6:62:144)
+    at homeData (http://127.0.0.1:65070/cr04-ops.js?v=1.7.6:62:58)
+    at homeData (http://12

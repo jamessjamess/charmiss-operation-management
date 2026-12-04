@@ -1,0 +1,27 @@
+#cr08-1440|1440|2026-11-26T03:00:47.560Z|1.10.1
+CR8-1 TABS-COLUMNS (ภาพรวม · คำขอและการโยก · รอบจัดสรร · Quota ไม่ขาย · columns · no WMS card)|P|{"info":{"tabs":["ov","req","cyc","ns"],"cols":true,"noCard":true}}
+CR8-2 SHORT-CARD (rows = card · definition box changes)|P|{"info":{"card":20,"rowsN":20,"def":["all","short"]}}
+CR8-3 FREE-FORMULA (ว่าง = Q − จอง − ล็อก − ใช้ · 3 SKUs)|P|{"info":[{"sku":"CM-FD-003","q":3888,"r":0,"l":0,"u":3784,"free":104},{"sku":"CM-FD-007","q":2796,"r":0,"l":0,"u":1860,"free":936},{"sku":"TF-SK-012","q":708,"r":0,"l":0,"u":342,"free":366}]}
+CR8-4 SET-PROPOSAL (SKUs = short · same-total rows keep the sum)|P|{"info":{"id":"QB-0001","skus":20,"shortN":20,"pool":7,"errors":[]}}
+CR8-5 MINIMUM-KEEP-TOTAL (send disabled · keep the total restores the sum)|P|{"info":{"sku":"CM-FD-003","ch":"MT","disabled":true,"tot":3888,"base":3888}}
+CR8-6 SEND-FLAG-BACK (รออนุมัติ → flag → approve off → ส่งกลับแก้ไข)|P|{"info":{"id":"QB-0001","sentRow":"ชุดจัดสรรQB-0001ยอดขายจริงต่างจากแผน20 SKUMT, TT, ECOM → MT, TT, ECOM786Sales Di","okBefore":false,"okFlag":true,"status":"back","flagged":"CM-FD-003"}}
+CR8-7 RESEND-APPROVE (same id · approved · overview quota changes)|P|{"info":{"id":"QB-0001","reopenF":"back","badge":true,"resent":true,"status":"applied","sku":"CM-CH-002","before":"192/108/324","after":"200/118/328","plan":"200/118/328"}}
+CR8-8 SALES-REQUEST-PULL (no allocate UI · channel = old + requested)|P|{"info":{"noAlloc":true,"req":"QR-0001","sku":"CM-FD-003","ch":"MT","old":1968,"now":2008,"status":"pulled"}}
+CR8-9 OLD-TABS (gap → ภาพรวม + ไม่พอขาย · batch → คำขอและการโยก)|P|{"info":{"gap":{"view":"allocation","tab":"ov","f":"short"},"ba":{"view":"allocation","tab":"req"},"gap2":{"tab":"ov","f":"short"}}}
+CR8-10 CONSOLE (0 errors)|P|{"info":[]}
+#smoke|1440|2026-11-26T03:00:50.469Z|1.10.1
+SUP-ANCHOR|P|{"selfCheck":"refs:PASS outright:PASS negative:PASS reconcile:PASS lots:PASS wh_flow:PASS abc:PASS wms:PASS delivered:PASS quota_ops:PASS so_keys:PASS","diff":[],"got":{"stockValue":50091183,"whV":39518371,"consV":10572812,"units":"514864/136418/651282","doc":73,"sellThrough":17.8,"status":"7/2/9/98/4/+7","risk3M":"547597/4489","recall":"519974/11/7194","quotaFit":"92/107/116","mape":13.5,"bias":-4.2,"fill":93.1,"achMTD":94.1}}
+OPS-GATE-director|P|{"denied":"","broken":[]}
+OPS-GATE-mgr-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-sa-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-admin|P|{"denied":"","broken":[]}
+OPS-GATE-finance|P|{"denied":"ecommerce,customers","broken":[]}
+OPS-GATE-warehouse|P|{"denied":"ecommerce,customers,soRequests,reports","broken":[]}
+OPS-GATE-planner|P|{"denied":"ecommerce,customers,stockoverview,soRequests","broken":[]}
+// time|cr08-1440|0.3 min|PASS
+// time|smoke|0.3 min|PASS
+// total|0.9 min

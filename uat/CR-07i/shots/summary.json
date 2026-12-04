@@ -1,0 +1,47 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.7.9",
+ "dir": "uat/CR-07i/shots",
+ "at": "2026-12-04T07:08:46",
+ "minutes": 0.3,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "inspect-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07i\\shots\\shots\\inspect-1440.png",
+   "consoleErrors": 0
+  },
+  "rma-390": {
+   "status": "PASS",
+   "file": "uat\\CR-07i\\shots\\shots\\rma-390.png",
+   "consoleErrors": 0
+  },
+  "cn-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07i\\shots\\shots\\cn-1440.png",
+   "consoleErrors": 0
+  },
+  "rma-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07i\\shots\\shots\\rma-1440.png",
+   "consoleErrors": 0
+  },
+  "pipeline-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07i\\shots\\shots\\pipeline-1440.png",
+   "consoleErrors": 0
+  },
+  "pipeline-390": {
+   "status": "PASS",
+   "file": "uat\\CR-07i\\shots\\shots\\pipeline-390.png",
+   "consoleErrors": 0
+  }
+ }
+}

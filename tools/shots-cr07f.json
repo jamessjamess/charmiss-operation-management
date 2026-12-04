@@ -1,0 +1,42 @@
+[
+ {
+  "name": "nonsale-1440",
+  "role": "admin",
+  "view": "nonsale",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const sku=(db.productMaster||[]).find(m=>m.active!==false&&cr7Atp(m.sku)>=40&&cr7ListPrice(m.sku)>0).sku; const M=cr7HoldMonth(); cr7NsQuota();[['testerMT',20],['testerTT',12],['kol',10],['affiliate',6]].forEach(([type,qty],i)=>db.nonsaleQuota.push({id:'NQ-S'+i,type,sku,qty,month:M,status:'approved',by:'admin',byRole:'admin',at:Date.now()}));db.nonsaleQuota.push({id:'NQ-S9',type:'kol',sku,qty:5,month:M,status:'pending',by:'sa-ecom',byRole:'salesAdmin',at:Date.now()});const st=cr7NsStores('testerMT')[0];const a=cr7NsRequest({type:'testerMT',partner:st.id,address:'88/8 ถนนรัชดาภิเษก แขวงดินแดง กรุงเทพฯ 10400',campaign:'เปิดสาขาใหม่',lines:[{sku,qty:4}]}).order; a.cr7By='sales-mt';const b=cr7NsRequest({type:'kol',name:'คุณเอ (KOL)',phone:'081-777-0001',address:'99 ถนนสาทร แขวงยานนาวา กรุงเทพฯ 10120',campaign:'PR Box ธ.ค.',prBox:true,lines:[{sku,qty:3}]}).order; b.cr7By='marcom';[a,b].forEach(o=>{cr7DraftSave(o,cr7DraftNew(o));cr7SubmitDomain(o)});const c=cr7NsRequest({type:'affiliate',name:'Affiliate @beauty',address:'12 ถนนพระราม 9 ห้วยขวาง กรุงเทพฯ 10310',campaign:'Affiliate ธ.ค.',lines:[{sku,qty:2}]}).order; c.cr7By='marcom'; persist();navigate('nonsale'); await new Promise(r=>setTimeout(r,500));"
+ },
+ {
+  "name": "nonsale-390",
+  "role": "admin",
+  "view": "nonsale",
+  "width": 390,
+  "wait": 1.5,
+  "js": "const sku=(db.productMaster||[]).find(m=>m.active!==false&&cr7Atp(m.sku)>=40&&cr7ListPrice(m.sku)>0).sku; const M=cr7HoldMonth(); cr7NsQuota();[['testerMT',20],['testerTT',12],['kol',10],['affiliate',6]].forEach(([type,qty],i)=>db.nonsaleQuota.push({id:'NQ-S'+i,type,sku,qty,month:M,status:'approved',by:'admin',byRole:'admin',at:Date.now()}));db.nonsaleQuota.push({id:'NQ-S9',type:'kol',sku,qty:5,month:M,status:'pending',by:'sa-ecom',byRole:'salesAdmin',at:Date.now()});const st=cr7NsStores('testerMT')[0];const a=cr7NsRequest({type:'testerMT',partner:st.id,address:'88/8 ถนนรัชดาภิเษก แขวงดินแดง กรุงเทพฯ 10400',campaign:'เปิดสาขาใหม่',lines:[{sku,qty:4}]}).order; a.cr7By='sales-mt';const b=cr7NsRequest({type:'kol',name:'คุณเอ (KOL)',phone:'081-777-0001',address:'99 ถนนสาทร แขวงยานนาวา กรุงเทพฯ 10120',campaign:'PR Box ธ.ค.',prBox:true,lines:[{sku,qty:3}]}).order; b.cr7By='marcom';[a,b].forEach(o=>{cr7DraftSave(o,cr7DraftNew(o));cr7SubmitDomain(o)});const c=cr7NsRequest({type:'affiliate',name:'Affiliate @beauty',address:'12 ถนนพระราม 9 ห้วยขวาง กรุงเทพฯ 10310',campaign:'Affiliate ธ.ค.',lines:[{sku,qty:2}]}).order; c.cr7By='marcom'; persist();navigate('nonsale'); await new Promise(r=>setTimeout(r,500));"
+ },
+ {
+  "name": "review-nonsale-1440",
+  "role": "admin",
+  "view": "reviewQueue",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const sku=(db.productMaster||[]).find(m=>m.active!==false&&cr7Atp(m.sku)>=40&&cr7ListPrice(m.sku)>0).sku; const M=cr7HoldMonth(); cr7NsQuota();[['testerMT',20],['testerTT',12],['kol',10],['affiliate',6]].forEach(([type,qty],i)=>db.nonsaleQuota.push({id:'NQ-S'+i,type,sku,qty,month:M,status:'approved',by:'admin',byRole:'admin',at:Date.now()}));db.nonsaleQuota.push({id:'NQ-S9',type:'kol',sku,qty:5,month:M,status:'pending',by:'sa-ecom',byRole:'salesAdmin',at:Date.now()});const st=cr7NsStores('testerMT')[0];const a=cr7NsRequest({type:'testerMT',partner:st.id,address:'88/8 ถนนรัชดาภิเษก แขวงดินแดง กรุงเทพฯ 10400',campaign:'เปิดสาขาใหม่',lines:[{sku,qty:4}]}).order; a.cr7By='sales-mt';const b=cr7NsRequest({type:'kol',name:'คุณเอ (KOL)',phone:'081-777-0001',address:'99 ถนนสาทร แขวงยานนาวา กรุงเทพฯ 10120',campaign:'PR Box ธ.ค.',prBox:true,lines:[{sku,qty:3}]}).order; b.cr7By='marcom';[a,b].forEach(o=>{cr7DraftSave(o,cr7DraftNew(o));cr7SubmitDomain(o)});const c=cr7NsRequest({type:'affiliate',name:'Affiliate @beauty',address:'12 ถนนพระราม 9 ห้วยขวาง กรุงเทพฯ 10310',campaign:'Affiliate ธ.ค.',lines:[{sku,qty:2}]}).order; c.cr7By='marcom'; persist();cr7RqTab='nonsale'; navigate('reviewQueue'); await new Promise(r=>setTimeout(r,500));"
+ },
+ {
+  "name": "review-nonsale-390",
+  "role": "admin",
+  "view": "reviewQueue",
+  "width": 390,
+  "wait": 1.5,
+  "js": "const sku=(db.productMaster||[]).find(m=>m.active!==false&&cr7Atp(m.sku)>=40&&cr7ListPrice(m.sku)>0).sku; const M=cr7HoldMonth(); cr7NsQuota();[['testerMT',20],['testerTT',12],['kol',10],['affiliate',6]].forEach(([type,qty],i)=>db.nonsaleQuota.push({id:'NQ-S'+i,type,sku,qty,month:M,status:'approved',by:'admin',byRole:'admin',at:Date.now()}));db.nonsaleQuota.push({id:'NQ-S9',type:'kol',sku,qty:5,month:M,status:'pending',by:'sa-ecom',byRole:'salesAdmin',at:Date.now()});const st=cr7NsStores('testerMT')[0];const a=cr7NsRequest({type:'testerMT',partner:st.id,address:'88/8 ถนนรัชดาภิเษก แขวงดินแดง กรุงเทพฯ 10400',campaign:'เปิดสาขาใหม่',lines:[{sku,qty:4}]}).order; a.cr7By='sales-mt';const b=cr7NsRequest({type:'kol',name:'คุณเอ (KOL)',phone:'081-777-0001',address:'99 ถนนสาทร แขวงยานนาวา กรุงเทพฯ 10120',campaign:'PR Box ธ.ค.',prBox:true,lines:[{sku,qty:3}]}).order; b.cr7By='marcom';[a,b].forEach(o=>{cr7DraftSave(o,cr7DraftNew(o));cr7SubmitDomain(o)});const c=cr7NsRequest({type:'affiliate',name:'Affiliate @beauty',address:'12 ถนนพระราม 9 ห้วยขวาง กรุงเทพฯ 10310',campaign:'Affiliate ธ.ค.',lines:[{sku,qty:2}]}).order; c.cr7By='marcom'; persist();cr7RqTab='nonsale'; navigate('reviewQueue'); await new Promise(r=>setTimeout(r,500));"
+ },
+ {
+  "name": "issue-form-1440",
+  "role": "admin",
+  "view": "overview",
+  "width": 1440,
+  "wait": 1.0,
+  "js": "issueForm(); await new Promise(r=>setTimeout(r,400));"
+ }
+]

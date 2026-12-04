@@ -1,0 +1,720 @@
+{
+ "about": "CR-07-0 R0-4 · which suites a changed file needs (tools/uat-headless.py --level T1 / T1D). 'watch' = glob patterns relative to the app folder. Tags: ui = has a 390 px run · data = changes data / formulas (T1D). 'cr' = the CR-07 sub-CR a suite belongs to (--cr 07x). 'extra' = not part of T2 (smoke / anchors-new run inside T0-T1D only). 'est' = minutes (rewritten from tools/.timings.json after each run). tools/uat-supply.js is not watched: an edited expectation belongs to the suite whose app files changed (CR-07 0.3 rule 6).",
+ "clock": "2026-11-26T10:00:00+07:00",
+ "tracked": [
+  "*.js",
+  "*.css",
+  "index.html",
+  "supply/**/*.js",
+  "supply/*.css",
+  "data/*.csv",
+  "tools/uat-run.js",
+  "tools/uat-cr07*.js"
+ ],
+ "fixtureSources": [
+  "data/*.csv",
+  "tools/generate_mock.py",
+  "*.js",
+  "supply/**/*.js",
+  "index.html"
+ ],
+ "groups": {
+  "ops": [
+   "app.js",
+   "commerce.js",
+   "documents.js",
+   "ecommerce.js",
+   "operations-*.js",
+   "order-workspace.js",
+   "organization.js",
+   "quota-policy.js",
+   "so-sla.js",
+   "stock-governance.js",
+   "work-operations.js",
+   "workspace-access.js",
+   "version.js",
+   "index.html",
+   "style.css",
+   "cr04-core.js",
+   "cr04-home.js",
+   "cr04-lists.js",
+   "cr04-nav.js",
+   "cr04-ops.js",
+   "cr05-*.js",
+   "cr06-*.js",
+   "cr07-*.js"
+  ],
+  "supply": [
+   "supply/**/*.js",
+   "supply/*.css",
+   "supply-planning.js",
+   "supply-actions.js",
+   "supply-intake.js",
+   "supply-sop.js",
+   "cr04-supply.js",
+   "cr04-period.js",
+   "data/*.csv"
+  ],
+  "feed": [
+   "supply-feed.js",
+   "ops-stock-issue.js",
+   "quota-policy.js",
+   "so-sla.js",
+   "operations-returns.js",
+   "work-operations.js",
+   "order-workspace.js",
+   "cr07-quota.js",
+   "cr07-core.js"
+  ]
+ },
+ "suites": {
+  "smoke": {
+   "call": "[].concat(await SupUAT.anchors(), await SupUAT.opsGate())",
+   "width": 1440,
+   "tags": [],
+   "extra": true,
+   "watch": []
+  },
+  "anchors-new": {
+   "call": "[await SupUAT.anchors('new')]",
+   "width": 1440,
+   "tags": [
+    "data"
+   ],
+   "extra": true,
+   "watch": [
+    "@supply",
+    "@feed"
+   ]
+  },
+  "watchdog-probe": {
+   "call": "new Promise(() => {})",
+   "width": 1440,
+   "tags": [
+    "probe"
+   ],
+   "extra": true,
+   "watch": [],
+   "about": "never finishes — only for checking R0-6 (--suite watchdog-probe --timeout 30 · --stall 60); no level picks it"
+  },
+  "all": {
+   "call": "(await SupUAT.all()).results",
+   "width": 1440,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@ops",
+    "@supply",
+    "@feed"
+   ],
+   "est": 6
+  },
+  "cr06-1440": {
+   "call": "SupUAT.cr06()",
+   "width": 1440,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@ops",
+    "supply/ui.js",
+    "supply/i18n.js",
+    "supply-planning.js"
+   ],
+   "after": "access",
+   "est": 3
+  },
+  "cr06-390": {
+   "call": "SupUAT.cr06()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@ops",
+    "supply/ui.js",
+    "supply/i18n.js",
+    "supply-planning.js",
+    "supply/*.css"
+   ],
+   "est": 3
+  },
+  "cr05-1440": {
+   "call": "SupUAT.cr05()",
+   "width": 1440,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@ops",
+    "@supply"
+   ],
+   "est": 3
+  },
+  "cr05-390": {
+   "call": "SupUAT.cr05()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@ops",
+    "@supply"
+   ],
+   "est": 3
+  },
+  "cr04-1440": {
+   "call": "SupUAT.cr04()",
+   "width": 1440,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@ops",
+    "@supply",
+    "@feed"
+   ],
+   "est": 3
+  },
+  "cr04-390": {
+   "call": "SupUAT.cr04()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@ops",
+    "@supply"
+   ],
+   "est": 3
+  },
+  "cr04data": {
+   "call": "SupUAT.cr04data()",
+   "width": 1440,
+   "tags": [
+    "data"
+   ],
+   "watch": [
+    "@supply",
+    "@feed",
+    "cr04-ops.js"
+   ],
+   "est": 1
+  },
+  "phase3D": {
+   "call": "SupUAT.phase3D()",
+   "width": 1440,
+   "tags": [],
+   "watch": [
+    "@supply",
+    "@feed",
+    "cr04-home.js"
+   ],
+   "est": 2
+  },
+  "phase3C": {
+   "call": "SupUAT.phase3C()",
+   "width": 1440,
+   "tags": [],
+   "watch": [
+    "@supply",
+    "@feed"
+   ],
+   "est": 1
+  },
+  "phase3B": {
+   "call": "SupUAT.phase3B()",
+   "width": 1440,
+   "tags": [],
+   "watch": [
+    "@supply",
+    "@feed"
+   ],
+   "est": 1
+  },
+  "phase3A": {
+   "call": "SupUAT.phase3A()",
+   "width": 1440,
+   "tags": [],
+   "watch": [
+    "@supply",
+    "@feed",
+    "ops-stock-issue.js",
+    "version.js"
+   ],
+   "est": 1
+  },
+  "phaseD-desktop": {
+   "call": "SupUAT.phaseD()",
+   "width": 1440,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@supply",
+    "@feed"
+   ],
+   "est": 1
+  },
+  "phaseD-390": {
+   "call": "SupUAT.phaseD()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@supply",
+    "@feed"
+   ],
+   "est": 1
+  },
+  "mobile-390": {
+   "call": "SupUAT.mobile()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "watch": [
+    "@supply",
+    "supply/*.css"
+   ],
+   "est": 1
+  },
+  "flow": {
+   "call": "SupUAT.flow()",
+   "width": 1440,
+   "tags": [
+    "data"
+   ],
+   "watch": [
+    "@feed",
+    "@supply"
+   ],
+   "est": 1
+  },
+  "cr07a-1440": {
+   "call": "SupUAT.cr07a()",
+   "width": 1440,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07a",
+   "watch": [
+    "@ops",
+    "cr07-roles.js",
+    "tools/uat-cr07.js"
+   ],
+   "after": "cr07access",
+   "est": 2
+  },
+  "cr07a-390": {
+   "call": "SupUAT.cr07a()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07a",
+   "watch": [
+    "@ops",
+    "cr07-roles.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 2
+  },
+  "phaseC": {
+   "call": "[].concat(await SupUAT.phaseC(), await SupUAT.noleak('mgr-mt'), await SupUAT.noleak('mgr-tt'), await SupUAT.noleak('mgr-ecom'))",
+   "width": 1440,
+   "tags": [
+    "data"
+   ],
+   "watch": [
+    "@feed",
+    "@supply",
+    "supply-actions.js"
+   ],
+   "est": 1
+  },
+  "cr07b-1440": {
+   "call": "SupUAT.cr07b()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07b",
+   "watch": [
+    "@ops",
+    "cr07-core.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 3
+  },
+  "cr07b-390": {
+   "call": "SupUAT.cr07b()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07b",
+   "watch": [
+    "@ops",
+    "cr07-core.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 3
+  },
+  "cr07c-1440": {
+   "call": "SupUAT.cr07c()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07c",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 3
+  },
+  "cr07c-390": {
+   "call": "SupUAT.cr07c()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07c",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 3
+  },
+  "cr07d-1440": {
+   "call": "SupUAT.cr07d()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07d",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 4
+  },
+  "cr07d-390": {
+   "call": "SupUAT.cr07d()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07d",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 4
+  },
+  "cr07e-1440": {
+   "call": "SupUAT.cr07e()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07e",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 4
+  },
+  "cr07e-390": {
+   "call": "SupUAT.cr07e()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07e",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 4
+  },
+  "cr07f-1440": {
+   "call": "SupUAT.cr07f()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07f",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 2
+  },
+  "cr07f-390": {
+   "call": "SupUAT.cr07f()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07f",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 2
+  },
+  "cr07g-1440": {
+   "call": "SupUAT.cr07g()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07g",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 2
+  },
+  "cr07g-390": {
+   "call": "SupUAT.cr07g()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07g",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 2
+  },
+  "cr07h-1440": {
+   "call": "SupUAT.cr07h()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07h",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 2
+  },
+  "cr07h-390": {
+   "call": "SupUAT.cr07h()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07h",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 2
+  },
+  "cr07i-1440": {
+   "call": "SupUAT.cr07i()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07i",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 3
+  },
+  "cr07i-390": {
+   "call": "SupUAT.cr07i()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07i",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 3
+  },
+  "cr07j-1440": {
+   "call": "SupUAT.cr07j()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07j",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 3
+  },
+  "cr07j-390": {
+   "call": "SupUAT.cr07j()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07j",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 3
+  },
+  "cr07k-1440": {
+   "call": "SupUAT.cr07k()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "07k",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 4
+  },
+  "cr07k-390": {
+   "call": "SupUAT.cr07k()",
+   "width": 390,
+   "tags": [
+    "ui"
+   ],
+   "cr": "07k",
+   "watch": [
+    "@ops",
+    "@feed",
+    "cr07-flows.js",
+    "cr07-quota.js",
+    "tools/uat-cr07.js"
+   ],
+   "est": 4
+  },
+  "cr08-1440": {
+   "call": "SupUAT.cr08()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "08",
+   "watch": [
+    "@ops",
+    "ops-q8.js",
+    "tools/uat-cr08.js"
+   ],
+   "est": 3
+  }
+ },
+ "order": [
+  "cr08-1440",
+  "cr07k-1440",
+  "cr07k-390",
+  "cr07j-1440",
+  "cr07j-390",
+  "cr07i-1440",
+  "cr07i-390",
+  "cr07h-1440",
+  "cr07h-390",
+  "cr07g-1440",
+  "cr07g-390",
+  "cr07f-1440",
+  "cr07f-390",
+  "cr07e-1440",
+  "cr07e-390",
+  "cr07d-1440",
+  "cr07d-390",
+  "cr07c-1440",
+  "cr07c-390",
+  "cr07b-1440",
+  "cr07b-390",
+  "cr07a-1440",
+  "cr07a-390",
+  "cr06-1440",
+  "cr06-390",
+  "all",
+  "cr05-1440",
+  "cr05-390",
+  "cr04-1440",
+  "cr04-390",
+  "cr04data",
+  "phase3D",
+  "phase3C",
+  "phase3B",
+  "phase3A",
+  "phaseD-desktop",
+  "phaseD-390",
+  "mobile-390",
+  "flow",
+  "phaseC"
+ ]
+}

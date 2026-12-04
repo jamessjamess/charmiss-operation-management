@@ -1,0 +1,32 @@
+[
+ {
+  "name": "before-orders-1440",
+  "role": "director",
+  "view": "orders",
+  "width": 1440,
+  "wait": 2
+ },
+ {
+  "name": "before-drawer-1440",
+  "role": "director",
+  "view": "orders",
+  "width": 1440,
+  "wait": 2,
+  "js": "const o=db.orders.find(x=>x.status==='processing')||db.orders[0]; location.hash='#o/'+o.id; await new Promise(r=>setTimeout(r,1200));"
+ },
+ {
+  "name": "before-orders-390",
+  "role": "director",
+  "view": "orders",
+  "width": 390,
+  "wait": 2
+ },
+ {
+  "name": "before-drawer-390",
+  "role": "director",
+  "view": "orders",
+  "width": 390,
+  "wait": 2,
+  "js": "const o=db.orders.find(x=>x.status==='processing')||db.orders[0]; location.hash='#o/'+o.id; await new Promise(r=>setTimeout(r,1200));"
+ }
+]

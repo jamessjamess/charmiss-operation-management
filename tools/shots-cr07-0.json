@@ -1,0 +1,6 @@
+[
+  {"name": "home-director-1440", "role": "director", "view": "overview", "width": 1440},
+  {"name": "orders-director-1440", "role": "director", "view": "orders", "width": 1440},
+  {"name": "orders-director-390", "role": "director", "view": "orders", "width": 390},
+  {"name": "supStock-planner-390", "role": "planner", "view": "supStock", "width": 390, "wait": 2.5}
+]

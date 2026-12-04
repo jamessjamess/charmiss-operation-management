@@ -1,0 +1,54 @@
+[
+ {
+  "name": "orders-1440",
+  "role": "admin",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const st=(p,s)=>cr7QuotaState(p,s);\nconst two=(()=>{const by={};for(const a of db.allocations){const p=partner(a.partner);if(a.status!=='approved'||!p||p.type!=='TT'||!visiblePartner(p))continue;(by[a.sku]||=new Set()).add(a.partner)}\n for(const [sku,ps] of Object.entries(by)){const L=[...ps].map(pid=>({pid,free:st(pid,sku).free})).sort((a,b)=>b.free-a.free);if(L.length>=2&&L[0].free>=30&&L[1].free>=3&&cr7Atp(sku)>=L[1].free+60&&cr7ListPrice(sku)>0&&cr7SkuStatus(sku)==='Active')return{sku,rich:L[0].pid,poor:L[1].pid}}return null})();\nconst addr={address:'77/7 ถนนเพชรบุรี แขวงมักกะสัน กรุงเทพฯ 10400',phone:'081-555-0101'};\nconst mk=(pid,q)=>{const o=cr7NewOrder(pid,[{sku:two.sku,qty:q,price:cr7ListPrice(two.sku)}],addr);cr7DraftSave(o,cr7DraftNew(o));return o};\nconst H=36e5,ago=h=>Date.now()-h*H;\nconst o1=mk(two.rich,3);cr7SubmitDomain(o1);o1.time=ago(30);if(o1.submit)o1.submit.time=ago(29);\nconst o2=mk(two.rich,4);cr7SubmitDomain(o2);cr7Issue(o2);o2.time=ago(52);if(o2.submit)o2.submit.time=ago(50);\nconst o3=mk(two.rich,5);cr7SubmitDomain(o3);cr7Issue(o3);fuMockWMS(o3.id,'ready');cr7Book([o3.id]);cr7Hook({trackingNo:o3.shippop.no,status:'picked_up'});o3.time=ago(75);if(o3.submit)o3.submit.time=ago(74);\nconst o4=mk(two.poor,st(two.poor,two.sku).free+3);cr7SubmitDomain(o4);o4.time=ago(6);\ncr7SetMode('permanent');const o5=mk(two.rich,2);cr7SubmitDomain(o5);cr7Issue(o5);cr7SetMode('ok');o5.time=ago(26);\npersist();window.__o={o1:o1.id,o2:o2.id,o3:o3.id,o4:o4.id,o5:o5.id};navigate('orders');cr4SetOrderTab('all');render();await new Promise(r=>setTimeout(r,400));",
+  "height": 1100
+ },
+ {
+  "name": "orders-390",
+  "role": "admin",
+  "view": "orders",
+  "width": 390,
+  "wait": 1.5,
+  "js": "const st=(p,s)=>cr7QuotaState(p,s);\nconst two=(()=>{const by={};for(const a of db.allocations){const p=partner(a.partner);if(a.status!=='approved'||!p||p.type!=='TT'||!visiblePartner(p))continue;(by[a.sku]||=new Set()).add(a.partner)}\n for(const [sku,ps] of Object.entries(by)){const L=[...ps].map(pid=>({pid,free:st(pid,sku).free})).sort((a,b)=>b.free-a.free);if(L.length>=2&&L[0].free>=30&&L[1].free>=3&&cr7Atp(sku)>=L[1].free+60&&cr7ListPrice(sku)>0&&cr7SkuStatus(sku)==='Active')return{sku,rich:L[0].pid,poor:L[1].pid}}return null})();\nconst addr={address:'77/7 ถนนเพชรบุรี แขวงมักกะสัน กรุงเทพฯ 10400',phone:'081-555-0101'};\nconst mk=(pid,q)=>{const o=cr7NewOrder(pid,[{sku:two.sku,qty:q,price:cr7ListPrice(two.sku)}],addr);cr7DraftSave(o,cr7DraftNew(o));return o};\nconst H=36e5,ago=h=>Date.now()-h*H;\nconst o1=mk(two.rich,3);cr7SubmitDomain(o1);o1.time=ago(30);if(o1.submit)o1.submit.time=ago(29);\nconst o2=mk(two.rich,4);cr7SubmitDomain(o2);cr7Issue(o2);o2.time=ago(52);if(o2.submit)o2.submit.time=ago(50);\nconst o3=mk(two.rich,5);cr7SubmitDomain(o3);cr7Issue(o3);fuMockWMS(o3.id,'ready');cr7Book([o3.id]);cr7Hook({trackingNo:o3.shippop.no,status:'picked_up'});o3.time=ago(75);if(o3.submit)o3.submit.time=ago(74);\nconst o4=mk(two.poor,st(two.poor,two.sku).free+3);cr7SubmitDomain(o4);o4.time=ago(6);\ncr7SetMode('permanent');const o5=mk(two.rich,2);cr7SubmitDomain(o5);cr7Issue(o5);cr7SetMode('ok');o5.time=ago(26);\npersist();window.__o={o1:o1.id,o2:o2.id,o3:o3.id,o4:o4.id,o5:o5.id};navigate('orders');cr4SetOrderTab('all');render();await new Promise(r=>setTimeout(r,400));"
+ },
+ {
+  "name": "drawer-s4-1440",
+  "role": "admin",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const st=(p,s)=>cr7QuotaState(p,s);\nconst two=(()=>{const by={};for(const a of db.allocations){const p=partner(a.partner);if(a.status!=='approved'||!p||p.type!=='TT'||!visiblePartner(p))continue;(by[a.sku]||=new Set()).add(a.partner)}\n for(const [sku,ps] of Object.entries(by)){const L=[...ps].map(pid=>({pid,free:st(pid,sku).free})).sort((a,b)=>b.free-a.free);if(L.length>=2&&L[0].free>=30&&L[1].free>=3&&cr7Atp(sku)>=L[1].free+60&&cr7ListPrice(sku)>0&&cr7SkuStatus(sku)==='Active')return{sku,rich:L[0].pid,poor:L[1].pid}}return null})();\nconst addr={address:'77/7 ถนนเพชรบุรี แขวงมักกะสัน กรุงเทพฯ 10400',phone:'081-555-0101'};\nconst mk=(pid,q)=>{const o=cr7NewOrder(pid,[{sku:two.sku,qty:q,price:cr7ListPrice(two.sku)}],addr);cr7DraftSave(o,cr7DraftNew(o));return o};\nconst H=36e5,ago=h=>Date.now()-h*H;\nconst o1=mk(two.rich,3);cr7SubmitDomain(o1);o1.time=ago(30);if(o1.submit)o1.submit.time=ago(29);\nconst o2=mk(two.rich,4);cr7SubmitDomain(o2);cr7Issue(o2);o2.time=ago(52);if(o2.submit)o2.submit.time=ago(50);\nconst o3=mk(two.rich,5);cr7SubmitDomain(o3);cr7Issue(o3);fuMockWMS(o3.id,'ready');cr7Book([o3.id]);cr7Hook({trackingNo:o3.shippop.no,status:'picked_up'});o3.time=ago(75);if(o3.submit)o3.submit.time=ago(74);\nconst o4=mk(two.poor,st(two.poor,two.sku).free+3);cr7SubmitDomain(o4);o4.time=ago(6);\ncr7SetMode('permanent');const o5=mk(two.rich,2);cr7SubmitDomain(o5);cr7Issue(o5);cr7SetMode('ok');o5.time=ago(26);\npersist();window.__o={o1:o1.id,o2:o2.id,o3:o3.id,o4:o4.id,o5:o5.id};navigate('orders');cr4SetOrderTab('all');render();await new Promise(r=>setTimeout(r,400));cr6OrderDrawer(window.__o.o2);await new Promise(r=>setTimeout(r,500));",
+  "height": 1100
+ },
+ {
+  "name": "drawer-s5-1440",
+  "role": "admin",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const st=(p,s)=>cr7QuotaState(p,s);\nconst two=(()=>{const by={};for(const a of db.allocations){const p=partner(a.partner);if(a.status!=='approved'||!p||p.type!=='TT'||!visiblePartner(p))continue;(by[a.sku]||=new Set()).add(a.partner)}\n for(const [sku,ps] of Object.entries(by)){const L=[...ps].map(pid=>({pid,free:st(pid,sku).free})).sort((a,b)=>b.free-a.free);if(L.length>=2&&L[0].free>=30&&L[1].free>=3&&cr7Atp(sku)>=L[1].free+60&&cr7ListPrice(sku)>0&&cr7SkuStatus(sku)==='Active')return{sku,rich:L[0].pid,poor:L[1].pid}}return null})();\nconst addr={address:'77/7 ถนนเพชรบุรี แขวงมักกะสัน กรุงเทพฯ 10400',phone:'081-555-0101'};\nconst mk=(pid,q)=>{const o=cr7NewOrder(pid,[{sku:two.sku,qty:q,price:cr7ListPrice(two.sku)}],addr);cr7DraftSave(o,cr7DraftNew(o));return o};\nconst H=36e5,ago=h=>Date.now()-h*H;\nconst o1=mk(two.rich,3);cr7SubmitDomain(o1);o1.time=ago(30);if(o1.submit)o1.submit.time=ago(29);\nconst o2=mk(two.rich,4);cr7SubmitDomain(o2);cr7Issue(o2);o2.time=ago(52);if(o2.submit)o2.submit.time=ago(50);\nconst o3=mk(two.rich,5);cr7SubmitDomain(o3);cr7Issue(o3);fuMockWMS(o3.id,'ready');cr7Book([o3.id]);cr7Hook({trackingNo:o3.shippop.no,status:'picked_up'});o3.time=ago(75);if(o3.submit)o3.submit.time=ago(74);\nconst o4=mk(two.poor,st(two.poor,two.sku).free+3);cr7SubmitDomain(o4);o4.time=ago(6);\ncr7SetMode('permanent');const o5=mk(two.rich,2);cr7SubmitDomain(o5);cr7Issue(o5);cr7SetMode('ok');o5.time=ago(26);\npersist();window.__o={o1:o1.id,o2:o2.id,o3:o3.id,o4:o4.id,o5:o5.id};navigate('orders');cr4SetOrderTab('all');render();await new Promise(r=>setTimeout(r,400));cr6OrderDrawer(window.__o.o3);await new Promise(r=>setTimeout(r,500));",
+  "height": 1100
+ },
+ {
+  "name": "drawer-stuck-1440",
+  "role": "admin",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const st=(p,s)=>cr7QuotaState(p,s);\nconst two=(()=>{const by={};for(const a of db.allocations){const p=partner(a.partner);if(a.status!=='approved'||!p||p.type!=='TT'||!visiblePartner(p))continue;(by[a.sku]||=new Set()).add(a.partner)}\n for(const [sku,ps] of Object.entries(by)){const L=[...ps].map(pid=>({pid,free:st(pid,sku).free})).sort((a,b)=>b.free-a.free);if(L.length>=2&&L[0].free>=30&&L[1].free>=3&&cr7Atp(sku)>=L[1].free+60&&cr7ListPrice(sku)>0&&cr7SkuStatus(sku)==='Active')return{sku,rich:L[0].pid,poor:L[1].pid}}return null})();\nconst addr={address:'77/7 ถนนเพชรบุรี แขวงมักกะสัน กรุงเทพฯ 10400',phone:'081-555-0101'};\nconst mk=(pid,q)=>{const o=cr7NewOrder(pid,[{sku:two.sku,qty:q,price:cr7ListPrice(two.sku)}],addr);cr7DraftSave(o,cr7DraftNew(o));return o};\nconst H=36e5,ago=h=>Date.now()-h*H;\nconst o1=mk(two.rich,3);cr7SubmitDomain(o1);o1.time=ago(30);if(o1.submit)o1.submit.time=ago(29);\nconst o2=mk(two.rich,4);cr7SubmitDomain(o2);cr7Issue(o2);o2.time=ago(52);if(o2.submit)o2.submit.time=ago(50);\nconst o3=mk(two.rich,5);cr7SubmitDomain(o3);cr7Issue(o3);fuMockWMS(o3.id,'ready');cr7Book([o3.id]);cr7Hook({trackingNo:o3.shippop.no,status:'picked_up'});o3.time=ago(75);if(o3.submit)o3.submit.time=ago(74);\nconst o4=mk(two.poor,st(two.poor,two.sku).free+3);cr7SubmitDomain(o4);o4.time=ago(6);\ncr7SetMode('permanent');const o5=mk(two.rich,2);cr7SubmitDomain(o5);cr7Issue(o5);cr7SetMode('ok');o5.time=ago(26);\npersist();window.__o={o1:o1.id,o2:o2.id,o3:o3.id,o4:o4.id,o5:o5.id};navigate('orders');cr4SetOrderTab('all');render();await new Promise(r=>setTimeout(r,400));cr6OrderDrawer(window.__o.o5);await new Promise(r=>setTimeout(r,500));",
+  "height": 1100
+ },
+ {
+  "name": "drawer-s5-390",
+  "role": "admin",
+  "view": "orders",
+  "width": 390,
+  "wait": 1.5,
+  "js": "const st=(p,s)=>cr7QuotaState(p,s);\nconst two=(()=>{const by={};for(const a of db.allocations){const p=partner(a.partner);if(a.status!=='approved'||!p||p.type!=='TT'||!visiblePartner(p))continue;(by[a.sku]||=new Set()).add(a.partner)}\n for(const [sku,ps] of Object.entries(by)){const L=[...ps].map(pid=>({pid,free:st(pid,sku).free})).sort((a,b)=>b.free-a.free);if(L.length>=2&&L[0].free>=30&&L[1].free>=3&&cr7Atp(sku)>=L[1].free+60&&cr7ListPrice(sku)>0&&cr7SkuStatus(sku)==='Active')return{sku,rich:L[0].pid,poor:L[1].pid}}return null})();\nconst addr={address:'77/7 ถนนเพชรบุรี แขวงมักกะสัน กรุงเทพฯ 10400',phone:'081-555-0101'};\nconst mk=(pid,q)=>{const o=cr7NewOrder(pid,[{sku:two.sku,qty:q,price:cr7ListPrice(two.sku)}],addr);cr7DraftSave(o,cr7DraftNew(o));return o};\nconst H=36e5,ago=h=>Date.now()-h*H;\nconst o1=mk(two.rich,3);cr7SubmitDomain(o1);o1.time=ago(30);if(o1.submit)o1.submit.time=ago(29);\nconst o2=mk(two.rich,4);cr7SubmitDomain(o2);cr7Issue(o2);o2.time=ago(52);if(o2.submit)o2.submit.time=ago(50);\nconst o3=mk(two.rich,5);cr7SubmitDomain(o3);cr7Issue(o3);fuMockWMS(o3.id,'ready');cr7Book([o3.id]);cr7Hook({trackingNo:o3.shippop.no,status:'picked_up'});o3.time=ago(75);if(o3.submit)o3.submit.time=ago(74);\nconst o4=mk(two.poor,st(two.poor,two.sku).free+3);cr7SubmitDomain(o4);o4.time=ago(6);\ncr7SetMode('permanent');const o5=mk(two.rich,2);cr7SubmitDomain(o5);cr7Issue(o5);cr7SetMode('ok');o5.time=ago(26);\npersist();window.__o={o1:o1.id,o2:o2.id,o3:o3.id,o4:o4.id,o5:o5.id};navigate('orders');cr4SetOrderTab('all');render();await new Promise(r=>setTimeout(r,400));cr6OrderDrawer(window.__o.o3);await new Promise(r=>setTimeout(r,500));"
+ }
+]

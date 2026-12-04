@@ -1,0 +1,47 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.7.11",
+ "dir": "uat/v1.8/1.8.1-before",
+ "at": "2026-12-04T10:16:29",
+ "minutes": 0.3,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "orders-390": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.1-before\\shots\\orders-390.png",
+   "consoleErrors": 0
+  },
+  "orders-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.1-before\\shots\\orders-1440.png",
+   "consoleErrors": 0
+  },
+  "drawer-s4-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.1-before\\shots\\drawer-s4-1440.png",
+   "consoleErrors": 0
+  },
+  "drawer-s5-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.1-before\\shots\\drawer-s5-1440.png",
+   "consoleErrors": 0
+  },
+  "drawer-s5-390": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.1-before\\shots\\drawer-s5-390.png",
+   "consoleErrors": 0
+  },
+  "drawer-stuck-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.1-before\\shots\\drawer-stuck-1440.png",
+   "consoleErrors": 0
+  }
+ }
+}

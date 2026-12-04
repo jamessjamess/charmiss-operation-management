@@ -1,0 +1,22 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.9.4",
+ "dir": "uat/v1.9/1.9.5",
+ "at": "2026-12-04T13:02:20",
+ "minutes": 0.1,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "s195-stock-planner-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.9\\1.9.5\\shots\\s195-stock-planner-1440.png",
+   "consoleErrors": 0
+  }
+ }
+}

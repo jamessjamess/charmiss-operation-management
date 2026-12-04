@@ -1,0 +1,65 @@
+[
+ {
+  "name": "s199-login-1440",
+  "role": "root",
+  "view": "overview",
+  "width": 1440,
+  "height": 900,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');logoutForUserSwitch();render();await w(400);"
+ },
+ {
+  "name": "s199-home-pop-1440",
+  "role": "root",
+  "view": "overview",
+  "width": 1440,
+  "height": 900,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!smpOrders().length;k++)await w(100);navigate('overview');render();for(let k=0;k<40&&!supReady();k++)await w(100);await Supply.ensureData();render();await w(500);document.querySelector('.content > .pagehead .c5-aboutbtn').click();await w(300);"
+ },
+ {
+  "name": "s199-orders-pop-390",
+  "role": "root",
+  "view": "overview",
+  "width": 390,
+  "height": 900,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!smpOrders().length;k++)await w(100);navigate('orders');render();for(let k=0;k<40&&!supReady();k++)await w(100);await Supply.ensureData();render();await w(500);document.querySelector('.content > .pagehead .c5-aboutbtn').click();await w(300);"
+ },
+ {
+  "name": "s199-review-1440",
+  "role": "root",
+  "view": "overview",
+  "width": 1440,
+  "height": 900,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!smpOrders().length;k++)await w(100);navigate('reviewQueue');render();for(let k=0;k<40&&!supReady();k++)await w(100);await Supply.ensureData();render();await w(500);"
+ },
+ {
+  "name": "s199-returns-1440",
+  "role": "root",
+  "view": "overview",
+  "width": 1440,
+  "height": 900,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!smpOrders().length;k++)await w(100);navigate('returns');render();for(let k=0;k<40&&!supReady();k++)await w(100);await Supply.ensureData();render();await w(500);"
+ },
+ {
+  "name": "s199-quota-menu-1440",
+  "role": "root",
+  "view": "overview",
+  "width": 1440,
+  "height": 900,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!smpOrders().length;k++)await w(100);navigate('allocation');render();for(let k=0;k<40&&!supReady();k++)await w(100);await Supply.ensureData();render();await w(500);"
+ },
+ {
+  "name": "s199-sqstock-pop-1440",
+  "role": "root",
+  "view": "overview",
+  "width": 1440,
+  "height": 900,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!smpOrders().length;k++)await w(100);navigate('sqStock');render();for(let k=0;k<40&&!supReady();k++)await w(100);await Supply.ensureData();render();await w(500);document.querySelector('.content > .pagehead .c5-aboutbtn').click();await w(300);"
+ }
+]

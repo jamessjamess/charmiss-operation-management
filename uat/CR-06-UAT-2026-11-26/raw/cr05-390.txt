@@ -1,4 +1,4 @@
-#cr05-390|390|2026-11-26T03:59:47.365Z|1.6.0
+#cr05-390|390|2026-11-26T04:39:25.469Z|1.6.0
 CR5-HEADER|P|{"width":390,"eyebrow":[],"crumb":[],"dupTitle":[],"bars":[]}
 CR5-FIRST-CONTENT|P|{"width":390,"at":"1440 / 390","limit":400,"over":[],"worst":398}
 CR5-PAGE-HEIGHT|P|{"width":390,"at":"≥ 1200 px","over":[],"heights":{"overview":2398,"orders":5652,"payments":936,"shipping":936,"ecommerce":5181,"customers":2629,"catalog":11119,"allocation":11537,"stockoverview":8510,"partners":2503,"soRequests":844,"workQueue":2649,"documents":1033,"erp":1801,"reports":2579,"access":1897,"audit":1131,"returns":987,"supOverview":4676,"supStock":5367,"supExpiry":2804,"supConsign":14169,"supCalendar":5437,"supReplen":4865,"supQuota":8353,"supSop":943,"supReview":16555,"supIntake":3622}}
@@ -9,7 +9,7 @@ CR5-FONT|P|{"width":390,"bad":[]}
 CR5-TECH-TEXT|P|{"width":390,"bad":[]}
 CR5-NO-DISABLED-WALL|P|{"width":390,"bad":[]}
 CR5-MOBILE-SHELL|P|{"width":390,"at":"≤ 768 px","director":{"bar":56,"closed0":true,"open":true,"groups":"home>o2c>supply>reports>data>admin","expect":"home>o2c>supply>reports>data>admin","heads":true,"closed1":true},"warehouse":{"bar":56,"closed0":true,"open":true,"groups":"home>o2c>supply>data>admin","expect":"home>o2c>supply>data>admin","heads":true,"closed1":true}}
-CR5-MODAL-NOSCROLL|P|{"width":390,"at":"≥ 768 px","modals":["so:c5-l 390×844","override:c5-m 390×844","stockRequest:c5-m 390×844","addChannel:c5-m 390×844","sopAction:c5-m 390×844","version:c5-l 390×844"],"drawer":"390 tablewrap free 479/299;tablewrap free 681/299"}
+CR5-MODAL-NOSCROLL|P|{"width":390,"at":"≥ 768 px","modals":["so:c5-l 390×844","override:c5-m 390×844","stockRequest:c5-m 390×844","addChannel:c5-m 390×844","sopAction:c5-m 390×844","version:c5-l 390×844"],"drawer":"390 "}
 CR5-MODAL-SHEET|P|{"width":390,"at":"≤ 640 px","bad":[]}
 CR5-MODAL-FOOTER|P|{"width":390,"tall":["override","stockRequest","sopAction","version"],"bad":[]}
 CR5-TECH-TEXT (modals)|P|{"width":390,"bad":[]}

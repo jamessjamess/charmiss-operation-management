@@ -1,0 +1,365 @@
+{
+ "level": "T2 · only-failed",
+ "cr": null,
+ "build": "1.9.4",
+ "dir": "uat/headless/20261204-125214-T2-only-failed",
+ "at": "2026-12-04T12:55:02",
+ "minutes": 2.8,
+ "workers": 4,
+ "passed": 589,
+ "checks": 590,
+ "allPass": false,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "cr07k-1440": {
+   "status": "PASS",
+   "pass": 6,
+   "of": 6,
+   "sec": 27.2,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07k-390": {
+   "status": "PASS",
+   "pass": 6,
+   "of": 6,
+   "sec": 27.2,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07j-1440": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 22.0,
+   "ready": 3.7,
+   "consoleErrors": 0
+  },
+  "cr07j-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 21.9,
+   "ready": 3.6,
+   "consoleErrors": 0
+  },
+  "cr07i-1440": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 25.9,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07i-390": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 25.7,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07h-1440": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 23.9,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07h-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 23.4,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07g-1440": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 9.0,
+   "ready": 2.9,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07g-390": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 9.4,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07f-1440": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 10.9,
+   "ready": 2.9,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07f-390": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 10.8,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07e-1440": {
+   "status": "PASS",
+   "pass": 8,
+   "of": 8,
+   "sec": 9.0,
+   "ready": 3.0,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07e-390": {
+   "status": "PASS",
+   "pass": 8,
+   "of": 8,
+   "sec": 8.8,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07d-1440": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 21.9,
+   "ready": 2.9,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07d-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 21.7,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07c-1440": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 9.1,
+   "ready": 2.9,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07c-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 8.9,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07b-1440": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 25.9,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07b-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 28.0,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07a-1440": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 76.2,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr07a-390": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 77.9,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr06-1440": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 123.7,
+   "ready": 3.1,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr06-390": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 123.2,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "all": {
+   "status": "PASS",
+   "pass": 97,
+   "of": 97,
+   "sec": 500.2,
+   "ready": 3.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr05-1440": {
+   "status": "PASS",
+   "pass": 24,
+   "of": 24,
+   "sec": 179.4,
+   "ready": 3.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr05-390": {
+   "status": "FAIL",
+   "pass": 23,
+   "of": 24,
+   "sec": 166.4,
+   "ready": 3.5,
+   "consoleErrors": 0
+  },
+  "cr04-1440": {
+   "status": "PASS",
+   "pass": 28,
+   "of": 28,
+   "sec": 131.7,
+   "ready": 3.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr04-390": {
+   "status": "PASS",
+   "pass": 28,
+   "of": 28,
+   "sec": 127.9,
+   "ready": 3.9,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "cr04data": {
+   "status": "PASS",
+   "pass": 3,
+   "of": 3,
+   "sec": 13.8,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "phase3D": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 34.0,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "phase3C": {
+   "status": "PASS",
+   "pass": 15,
+   "of": 15,
+   "sec": 25.5,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "phase3B": {
+   "status": "PASS",
+   "pass": 14,
+   "of": 14,
+   "sec": 26.1,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "phase3A": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 26.4,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "phaseD-desktop": {
+   "status": "PASS",
+   "pass": 16,
+   "of": 16,
+   "sec": 31.0,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "phaseD-390": {
+   "status": "PASS",
+   "pass": 16,
+   "of": 16,
+   "sec": 33.0,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "mobile-390": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 83.8,
+   "ready": 2.9,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "flow": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 9.0,
+   "ready": 2.8,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  },
+  "phaseC": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 49.0,
+   "ready": 2.9,
+   "consoleErrors": 0,
+   "carried": "uat/headless/20261204-124037-T2"
+  }
+ }
+}

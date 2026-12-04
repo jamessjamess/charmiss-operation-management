@@ -7,7 +7,7 @@
    counted twice (a parcel is either on the WMS balance, in transit, or delivered). Events after the read show after "ดึงยอด WMS".
 
    Mapping (6.2)
-     sales_in     ← orders Delivered (carrier event) · date = deliveredAt · IV required · outright (TT/ECOM) → also sales_out
+     sales_in     ← orders Delivered (carrier event) · date = deliveredAt · IV required (CR-07d: or a consignment SO) · outright (TT/ECOM) → also sales_out
      in_transit   ← orders whose IV is issued and that left the WMS (handover confirmed) and are not delivered at the cut
      cn           ← returns: request = Planned · credited (CN from SLA/ERP) = Approved · WMS receipt = Received + Good / Bad (F6)
      quota        ← Ops allocations of the planning month (2026-11): quota_qty = approved · reserved_qty = SO hold (จอง) ·
@@ -56,23 +56,27 @@ const feedQuotaForBefore=quotaFor;quotaFor=function(pid,sku){if(!feedOn())return
 used=sku=>db.allocations.filter(a=>a.sku===sku&&['submitted','approved'].includes(a.status)&&feedOpsMonth(a)).reduce((x,a)=>x+a.qty,0);
 const feedConsumedBefore=consumedFor;consumedFor=function(pid,sku){return feedConsumedBefore(pid,sku)+(feedOn()?(db.quotaOpening?.[pid+'|'+sku]||0):0)};
 const feedFreeBefore=free;free=function(sku){return feedFreeBefore(sku)+(feedOn()?(feedIndex().bySku[sku]||0):0)};
+/* CR-07d D10: the sale document of an order = an IV, or a consignment SO from TRCLOUD (consignment has no IV) */
+function feedSaleDoc(o){const d=orderDoc(o);return d&&(d.invoice||d.docType==='SO-consign')?d:null}
 function feedShipped(o){return feedOn()&&feedT(o.shippedAt)>db.feedBase.builtAt}
 /* F7: a PO the Planner marks Received (Integrated demo) is a goods receipt the mock WMS reports on its next read */
 function feedPoReceipts(T){return Object.entries(db.poPlan?.edits||{}).filter(([,e])=>e.status==='Received'&&feedT(e.receivedAt)>db.feedBase.builtAt&&feedT(e.receivedAt)<=T).map(([po,e])=>({po,...e}))}
 function feedWmsMoves(T){const out={},back={},orders=[];
- db.orders.forEach(o=>{if(!feedShipped(o)||feedT(o.shippedAt)>T||!orderDoc(o)?.invoice)return;orders.push(o);getOrderLines(o).forEach(l=>{out[l.sku]=(out[l.sku]||0)+l.qty})});
+ db.orders.forEach(o=>{if(!feedShipped(o)||feedT(o.shippedAt)>T||!feedSaleDoc(o))return;orders.push(o);getOrderLines(o).forEach(l=>{out[l.sku]=(out[l.sku]||0)+l.qty})});
  const ids=new Set(orders.map(o=>o.id));
  db.returns.forEach(r=>{if(!ids.has(r.orderId)||!r.wmsReceiptAt||feedT(r.wmsReceiptAt)>T)return;r.lines.forEach(l=>{back[l.sku]=(back[l.sku]||0)+(l.good||0)})});
  feedPoReceipts(T).forEach(e=>{if(e.sku)back[e.sku]=(back[e.sku]||0)+(+e.qty||0)});
  feedIssues(T).forEach(x=>{out[x.sku]=(out[x.sku]||0)+x.qty});   // CR-03 R2: non-sales issues leave the WMS too
  return{out,back,orders}}
 /* CR-03 R2: non-sales stock issues approved after the dataset was built and issued by time T (ops-stock-issue.js) */
-function feedIssues(T){return(db.stockIssues||[]).filter(x=>x.status==='issued'&&feedT(x.issuedAt)>feedT(db.feedBase?.builtAt)&&feedT(x.issuedAt)<=T)}
+function feedIssues(T){return(db.stockIssues||[]).filter(x=>x.status==='issued'&&feedT(x.issuedAt)>feedT(db.feedBase?.builtAt)&&feedT(x.issuedAt)<=T).concat(feedTsOut(T))}
+/* CR-07f F7: free goods on a TS (Tester · KOL / Affiliate) leave the WMS when shipped → other_out (KOL / Affiliate = pr · Tester = sample · ref = TS no.) */
+function feedTsOut(T){if(!feedOn())return[];const r=[];db.orders.forEach(o=>{const d=orderDoc(o);if(!d||d.docType!=='TS'||!feedShipped(o)||feedT(o.shippedAt)>T)return;getOrderLines(o).forEach(l=>r.push({id:d.tsNo||d.so||o.id,sku:l.sku,qty:+l.qty||0,issuedAt:o.shippedAt,type:['kol','affiliate'].includes(o.nsType)?'pr':'sample',status:'issued',ts:true}))});return r}
 const feedWmsBefore=wmsRefreshMock;wmsRefreshMock=function(outage=false){
  if(!feedOn()||outage)return feedWmsBefore(outage);if(!wmsCanRead())return{ok:false,error:'denied'};
  const now=Date.now(),{out,back,orders}=feedWmsMoves(now),open=new Map(db.wmsOpening.map(r=>[r.sku,r]));
  const rows=db.productMaster.map(m=>{const r=open.get(m.sku)||wmsRow(m.sku),onHand=Math.max(0,r.onHand-(out[m.sku]||0)+(back[m.sku]||0));return{sku:m.sku,onHand,usable:Math.min(onHand,Math.max(0,r.usable-(out[m.sku]||0)+(back[m.sku]||0))),shelfDays:r.shelfDays}});
- const fulfilled=(db.wmsSnapshot.fulfilledOrders||[]).filter(f=>{const o=db.orders.find(x=>x.id===f.orderId);return o&&['shipped','delivered'].includes(o.ship)&&orderDoc(o)?.invoice&&f.partner===o.partner&&JSON.stringify(f.lines)===JSON.stringify(getOrderLines(o))});
+ const fulfilled=(db.wmsSnapshot.fulfilledOrders||[]).filter(f=>{const o=db.orders.find(x=>x.id===f.orderId);return o&&['shipped','delivered'].includes(o.ship)&&feedSaleDoc(o)&&f.partner===o.partner&&JSON.stringify(f.lines)===JSON.stringify(getOrderLines(o))});
  orders.forEach(o=>{if(['shipped','delivered'].includes(o.ship)&&!fulfilled.some(f=>f.orderId===o.id))fulfilled.push({orderId:o.id,partner:o.partner,lines:structuredClone(getOrderLines(o)),quotaUsed:!!orderDoc(o)})});
  return wmsApplySnapshot({source:'WMS DEMO',version:'WMS-MOCK-'+now,asOf:now,rows,fulfilledOrders:fulfilled})};
 
@@ -117,7 +121,7 @@ function supplyFeed(base){
  if(!base)return null;
  if(!feedOn()){const po=feedPoRows(base,0);return po?{raw:Object.assign({},base,{po_inbound:po}),meta:null}:null}
  const B=db.feedBase,cut=db.wmsSnapshot.asOf,A=new Map(base.account_master.map(a=>[a.account_id,a])),accType=id=>/^y/i.test(A.get(id)?.is_consignment||'')?'C':'O';
- const orders=db.orders.filter(o=>A.has(o.partner)&&feedShipped(o)&&feedT(o.shippedAt)<=cut&&orderDoc(o)?.invoice);
+ const orders=db.orders.filter(o=>A.has(o.partner)&&feedShipped(o)&&feedT(o.shippedAt)<=cut&&feedSaleDoc(o));
  const ids=new Set(orders.map(o=>o.id)),returns=db.returns.filter(r=>ids.has(r.orderId)&&A.has(r.partner)&&feedT(r.time)<=cut);
  const raw=Object.assign({},base);
  raw.sku_master=base.sku_master.map(s=>{const m=opsMaster(s.sku),lc=m?.lifecycle,x=m&&m.safety!=null?{...s,safety_units:m.safety}:s;return lc?{...x,status:lc==='New'?'NPD':lc}:x});   // CR-03 R3: + safety_units (Ops safety) for the outright out-of-stock test
@@ -126,13 +130,14 @@ function supplyFeed(base){
  raw.quota=base.quota.filter(r=>r.month!==B.month&&!(other[r.month+'|'+r.account_id+'|'+r.sku]>0)).concat(feedQuotaRows(base),Object.entries(other).map(([k,q])=>{const[month,account_id,sku]=k.split('|');return{month,sku,account_id,quota_qty:q}}));
  raw.po_inbound=feedPoRows(base,cut)||base.po_inbound;
  const si=[],so=[],it=[],cn=[],day=ts=>dateKey(ts),delivered=o=>o.deliveredAt&&feedT(o.deliveredAt)<=cut;
- orders.forEach(o=>{const iv=orderDoc(o).invoice;getOrderLines(o).forEach(l=>{
+ orders.forEach(o=>{const sd=feedSaleDoc(o),iv=sd.invoice||sd.so;getOrderLines(o).forEach(l=>{
   it.push({iv_no:iv,order_id:o.id,sku:l.sku,account_id:o.partner,qty:l.qty,ship_date:day(o.shippedAt),delivered_date:delivered(o)?day(o.deliveredAt):''});
   if(delivered(o)){const row={date:day(o.deliveredAt),sku:l.sku,account_id:o.partner,qty:l.qty,value:Math.round(l.qty*l.price*100)/100};si.push(row);if(accType(o.partner)==='O')so.push({...row})}})});
+ feedTsOut(cut).forEach(x=>{const o=db.orders.find(y=>(orderDoc(y)||{}).tsNo===x.id);if(o&&!delivered(o))it.push({iv_no:x.id,order_id:o.id,sku:x.sku,account_id:o.partner,qty:x.qty,ship_date:day(o.shippedAt),delivered_date:'',doc_type:'TS'})});   // CR-07g SH8: free goods in transit
  returns.forEach(r=>{const recv=r.wmsReceiptAt&&feedT(r.wmsReceiptAt)<=cut,status=r.status==='rejected'?'Cancelled':recv?'Received':r.status==='credited'?'Approved':'Planned';
   const date=recv?day(r.wmsReceiptAt):day(Math.max(feedT(r.time),cut)+Math.max(3,+(A.get(r.partner)?.delivery_lead_days)||3)*86400000);
   r.lines.forEach(l=>{const inspected=Number.isFinite(l.good)&&l.good!==null,parts=inspected?[['Good',l.good||0,r.reason],['Bad',l.damaged||0,r.badReason||r.reason]]:[['Good',l.qty,r.reason]];
-   parts.forEach(([cond,q,why])=>{if(q>0)cn.push({cn_no:r.creditNo||r.id,date,sku:l.sku,account_id:r.partner,qty:q,reason:why||'',condition:cond,status})})})});
+   parts.forEach(([cond,q,why])=>{if(q>0)cn.push({cn_no:r.creditNo||r.id,date,sku:l.sku,account_id:r.partner,qty:q,reason:why||'',condition:cond,status,cn_type:typeof cr7CnType==='function'?cr7CnType(r):(r.auto?'bounce':'rma'),lot:l.lot||'',expiry:l.expiry||''})})})});   // CR-07i I9: + cn_type · lot · expiry (CN of a cancel / IV fix is not a return → never here)
  cn.push(...feedRecallRows(base));
  const receipts=feedPoReceipts(cut),hasEvents=orders.length>0||returns.length>0||receipts.length>0;
  const issues=feedIssues(cut);raw._wms_cut=day(cut);   // CR-03: R1 outright run-rate end = the WMS read · R2 other_out
@@ -165,7 +170,7 @@ function supplyFeedChecks(DB){
  out.push(add('wms',bad,DB.skus.length,worst));
  // 8) Σ Sales In of the fed weeks = Σ qty of the Ops orders Delivered in that window, every SKU × account
  const B=db.feedBase,cut=db.wmsSnapshot.asOf,w0=Math.max(0,DB.wk(Calc.dn(B.snap))),ops={};
- db.orders.forEach(o=>{if(DB.accIdx.has(o.partner)&&feedShipped(o)&&feedT(o.shippedAt)<=cut&&orderDoc(o)?.invoice&&o.deliveredAt&&feedT(o.deliveredAt)<=cut)getOrderLines(o).forEach(l=>{const k=l.sku+'|'+o.partner;ops[k]=(ops[k]||0)+l.qty})});
+ db.orders.forEach(o=>{if(DB.accIdx.has(o.partner)&&feedShipped(o)&&feedT(o.shippedAt)<=cut&&feedSaleDoc(o)&&o.deliveredAt&&feedT(o.deliveredAt)<=cut)getOrderLines(o).forEach(l=>{const k=l.sku+'|'+o.partner;ops[k]=(ops[k]||0)+l.qty})});
  bad=0;worst='';let pairs=0;DB.skus.forEach(s=>DB.accounts.forEach(a=>{const sup=DB.cumSI[s.i][a.j][DB.nWeeks]-DB.cumSI[s.i][a.j][Math.min(w0,DB.nWeeks)],o=ops[s.sku+'|'+a.account_id]||0;if(sup||o){pairs++;if(Math.abs(sup-o)>0.5){bad++;if(!worst)worst=s.sku+' · '+a.account_id+' '+sup+' vs '+o}}}));
  out.push(add('delivered',bad,pairs,worst));
  // 9) Quota allocated / reserved / committed of the Ops month = Ops, every account × SKU

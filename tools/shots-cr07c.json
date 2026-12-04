@@ -1,0 +1,28 @@
+[
+ {
+  "name": "quota-table-1440",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "allocation",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const mk=(id,q)=>{const c=JSON.parse(JSON.stringify(b)); c.id=id; c.externalId='PO-'+id; c.time=Date.now(); delete c.quotaCheck; delete c.submit; delete c.draft; c.confirmed=false; c.document=null; c.status='orderPending'; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:q,price:199,lineType:'sale'}]}); cr7SubmitDomain(c); return c}; const a=mk('OR-SHOT-7C',20), l=mk('OR-SHOT-7C2',10); cr7Lock(l.id); persist(); render(); await new Promise(r=>setTimeout(r,300)); navigate('allocation'); await new Promise(r=>setTimeout(r,500)); const th=document.querySelector('#page th [data-cr7-qcol]'); th&&th.scrollIntoView({block:'center'}); await new Promise(r=>setTimeout(r,300));"
+ },
+ {
+  "name": "drawer-quota-1440",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const mk=(id,q)=>{const c=JSON.parse(JSON.stringify(b)); c.id=id; c.externalId='PO-'+id; c.time=Date.now(); delete c.quotaCheck; delete c.submit; delete c.draft; c.confirmed=false; c.document=null; c.status='orderPending'; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:q,price:199,lineType:'sale'}]}); cr7SubmitDomain(c); return c}; const a=mk('OR-SHOT-7C',20), l=mk('OR-SHOT-7C2',10); cr7Lock(l.id); persist(); render(); await new Promise(r=>setTimeout(r,300)); cr6OrderDrawer('OR-SHOT-7C2'); await new Promise(r=>setTimeout(r,800)); const q=document.querySelector('[data-cr7-quota]'); q&&q.scrollIntoView({block:'center'}); await new Promise(r=>setTimeout(r,300));"
+ },
+ {
+  "name": "cutpoint-1440",
+  "role": "director",
+  "view": "access",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "navigate('access'); await new Promise(r=>setTimeout(r,400)); const p=document.querySelector('[data-cr7-cutpoint]'); p&&p.scrollIntoView({block:'start'}); await new Promise(r=>setTimeout(r,300));"
+ }
+]

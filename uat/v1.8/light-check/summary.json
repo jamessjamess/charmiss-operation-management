@@ -1,0 +1,32 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.8.2",
+ "dir": "uat/v1.8/light-check",
+ "at": "2026-12-04T10:45:39",
+ "minutes": 0.6,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "light-fullpage-s6": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\light-check\\shots\\light-fullpage-s6.png",
+   "consoleErrors": 0
+  },
+  "light-drawer-s6": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\light-check\\shots\\light-drawer-s6.png",
+   "consoleErrors": 0
+  },
+  "light-drawer-s6-scrolled": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\light-check\\shots\\light-drawer-s6-scrolled.png",
+   "consoleErrors": 0
+  }
+ }
+}

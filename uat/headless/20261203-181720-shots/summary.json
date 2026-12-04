@@ -1,0 +1,37 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.6.0",
+ "dir": "uat/headless/20261203-181720-shots",
+ "at": "2026-12-03T18:17:32",
+ "minutes": 0.2,
+ "workers": 2,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "home-director-1440": {
+   "status": "PASS",
+   "file": "uat\\headless\\20261203-181720-shots\\shots\\home-director-1440.png",
+   "consoleErrors": 0
+  },
+  "orders-director-1440": {
+   "status": "PASS",
+   "file": "uat\\headless\\20261203-181720-shots\\shots\\orders-director-1440.png",
+   "consoleErrors": 0
+  },
+  "orders-director-390": {
+   "status": "PASS",
+   "file": "uat\\headless\\20261203-181720-shots\\shots\\orders-director-390.png",
+   "consoleErrors": 0
+  },
+  "supStock-planner-390": {
+   "status": "PASS",
+   "file": "uat\\headless\\20261203-181720-shots\\shots\\supStock-planner-390.png",
+   "consoleErrors": 0
+  }
+ }
+}

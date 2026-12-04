@@ -1,0 +1,11 @@
+#cr07c-1440|1440|2026-11-26T03:08:58.533Z|1.7.10
+CR7C-RACE (2nd Submit of the same quota = short · hold 7 days · cancel releases)|P|{"width":1440,"info":{"need":192,"a":"pass","b":"fail","bAvail":0,"heldA":192,"free":[192,0],"reserved":[0,192],"exp7":true,"afterCancel":192}}
+CR7C-LOCK (locked · stage 3 · free unchanged · drawer quota section)|P|{"width":1440,"info":{"drawer":true,"pairFree":true,"s1":{"approved":540,"reserved":5,"locked":0,"used":348,"free":187,"kind":"sale"},"s2":{"approved":540,"reserved":0,"locked":5,"used":348,"free":187,"kind":"sale"}}}
+CR7C-USE-IV (IV = Q-used · counted once · smaller IV → difference free)|P|{"width":1440,"info":{"issued":true,"used":true,"once":true,"free":true,"docHeld":true,"stage4":true,"partial":true}}
+CR7C-USE-OUT (consignment: locked at SO · used at goods out)|P|{"width":1440,"info":{"kind":"mt-consign","issued":true,"doc":"SO-consign","lockedAtSO":true,"usedOut":true}}
+CR7C-EXPIRE (warning 1 day before · expiry releases · stage 1 + ⚑ · timeline · resubmit)|P|{"width":1440,"info":{"soon":true,"swept":true,"released":true,"stage1":true,"flag":true,"event":true,"free":true,"again":true}}
+CR7C-LEGACY (old documents deduct as before · cut point table read-only)|P|{"width":1440,"info":{"so":true,"ivWait":true,"ivDone":true,"noHold":true,"panel":true,"cutIV":true}}
+CR7C-SAME (quota table columns · drawer · order check = cr7QuotaState)|P|{"width":1440,"info":{"cols":true,"row":true,"table":true,"check":true,"qs":{"approved":540,"reserved":3,"locked":5,"used":367,"free":165,"kind":"sale"}}}
+CR7C-FEED (Supply reserved = reserved + locked · committed = used · selfCheck 9)|P|{"width":1440,"info":{"reserved":true,"committed":true,"selfCheck9":true,"supplyRes":true,"fr":8,"qf":{"approved":540,"reserved":3,"locked":5,"used":367,"free":165,"kind":"sale"}}}
+CR7C-INVARIANT (start: no holds · end: approved = free + reserved + locked + used for every pair)|P|{"width":1440,"info":{"inv0":true,"h0":0,"end":true}}
+CR7C-CONSOLE|P|{"width":1440,"info":{"errors":[]}}

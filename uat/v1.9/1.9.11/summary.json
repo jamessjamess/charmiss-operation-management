@@ -1,0 +1,52 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.9.11",
+ "dir": "uat/v1.9/1.9.11",
+ "at": "2026-12-04T15:22:37",
+ "minutes": 0.9,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "s1911-cn-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.9\\1.9.11\\shots\\s1911-cn-1440.png",
+   "consoleErrors": 0
+  },
+  "s1911-credit-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.9\\1.9.11\\shots\\s1911-credit-1440.png",
+   "consoleErrors": 0
+  },
+  "s1911-creditform-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.9\\1.9.11\\shots\\s1911-creditform-1440.png",
+   "consoleErrors": 0
+  },
+  "s1911-create-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.9\\1.9.11\\shots\\s1911-create-1440.png",
+   "consoleErrors": 0
+  },
+  "s1911-cn-390": {
+   "status": "PASS",
+   "file": "uat\\v1.9\\1.9.11\\shots\\s1911-cn-390.png",
+   "consoleErrors": 0
+  },
+  "s1911-cnlist-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.9\\1.9.11\\shots\\s1911-cnlist-1440.png",
+   "consoleErrors": 0
+  },
+  "s1911-po-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.9\\1.9.11\\shots\\s1911-po-1440.png",
+   "consoleErrors": 0
+  }
+ }
+}

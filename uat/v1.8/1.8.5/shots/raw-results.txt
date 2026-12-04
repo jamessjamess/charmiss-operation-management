@@ -1,0 +1,10 @@
+
+// time|s185-po-list-1440|0.0 min|PASS
+// time|s184-fullpage-tt5-1440|0.0 min|PASS
+// time|s184-drawer-consign-1440|0.0 min|PASS
+// time|s183-orders-samples-1440|0.0 min|PASS
+// time|s185-po-dialog-new-1440|0.0 min|PASS
+// time|s185-po-dialog-approved-1440|0.0 min|PASS
+// time|s185-po-list-390|0.0 min|PASS
+// time|s184-drawer-390|0.0 min|PASS
+// total|0.4 min

@@ -1,0 +1,35 @@
+#cr07e-1440|1440|2026-11-26T03:00:38.905Z|1.7.5
+CR7E-AUTO (synced order → Draft SO + Submit + approved by the system · SO · locked · stage 3)|F|{"width":1440,"info":{"sync":true,"kind":true,"so":false,"stage3":false,"locked":false,"auto":false,"system":true}}
+CR7E-CHAT (Admin Ecom Submit → approved automatically like the web)|F|{"width":1440,"info":{"submit":false,"auto":false,"so":false,"stage3":false,"locked":false}}
+CR7E-EXCEPTION (address · > 20,000 · new customer > 5,000 · Submit short → exceptions tab with the reason · approve · fix)|F|{"width":1440,"info":{"addr":false,"big":false,"new":false,"short":true,"noDoc":true,"tab":true,"inQueue":true,"reasonUI":true,"layout":true,"approve":false,"fixed":false,"noReject":true}}
+CR7E-IV (Account IV after SO · batch · quota used at IV)|F|{"width":1440,"info":{"inQ":false,"count":false,"invoice":false,"used":false,"stage4":false,"left":true}}
+CR7E-MARKETPLACE (no Draft · held at once · over quota allowed and shown · grey row · source filter · used at goods out)|F|{"width":1440,"info":{"sync":true,"kind":true,"noDraft":true,"held":true,"over":true,"atp":true,"label":true,"overRow":true,"filter":false,"grey":true,"overUI":true,"used":true}}
+CR7E-PUBLISH (published = free quota · Marketplace = min(free, stock))|F|{"width":1440,"info":{"web":false,"shopee":true,"published":true,"page":true}}
+CR7E-INVARIANT (approved = free + reserved + locked + used)|P|{"width":1440,"info":{"bad":[]}}
+CR7E-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#cr07e-390|390|2026-11-26T03:00:38.826Z|1.7.5
+CR7E-AUTO (synced order → Draft SO + Submit + approved by the system · SO · locked · stage 3)|F|{"width":390,"info":{"sync":true,"kind":true,"so":false,"stage3":false,"locked":false,"auto":false,"system":true}}
+CR7E-CHAT (Admin Ecom Submit → approved automatically like the web)|F|{"width":390,"info":{"submit":false,"auto":false,"so":false,"stage3":false,"locked":false}}
+CR7E-EXCEPTION (address · > 20,000 · new customer > 5,000 · Submit short → exceptions tab with the reason · approve · fix)|F|{"width":390,"info":{"addr":false,"big":false,"new":false,"short":true,"noDoc":true,"tab":true,"inQueue":true,"reasonUI":true,"layout":true,"approve":false,"fixed":false,"noReject":true}}
+CR7E-IV (Account IV after SO · batch · quota used at IV)|F|{"width":390,"info":{"inQ":false,"count":false,"invoice":false,"used":false,"stage4":false,"left":true}}
+CR7E-MARKETPLACE (no Draft · held at once · over quota allowed and shown · grey row · source filter · used at goods out)|F|{"width":390,"info":{"sync":true,"kind":true,"noDraft":true,"held":true,"over":true,"atp":true,"label":true,"overRow":true,"filter":false,"grey":true,"overUI":true,"used":true}}
+CR7E-PUBLISH (published = free quota · Marketplace = min(free, stock))|F|{"width":390,"info":{"web":false,"shopee":true,"published":true,"page":true}}
+CR7E-INVARIANT (approved = free + reserved + locked + used)|P|{"width":390,"info":{"bad":[]}}
+CR7E-CONSOLE|P|{"width":390,"info":{"errors":[]}}
+#smoke|1440|2026-11-26T03:00:51.587Z|1.7.5
+SUP-ANCHOR|P|{"selfCheck":"refs:PASS outright:PASS negative:PASS reconcile:PASS lots:PASS wh_flow:PASS abc:PASS wms:PASS delivered:PASS quota_ops:PASS so_keys:PASS","diff":[],"got":{"stockValue":50091183,"whV":39518371,"consV":10572812,"units":"514864/136418/651282","doc":73,"sellThrough":17.8,"status":"7/2/9/98/4/+7","risk3M":"547597/4489","recall":"519974/11/7194","quotaFit":"92/107/116","mape":13.5,"bias":-4.2,"fill":93.1,"achMTD":94.1}}
+OPS-GATE-director|P|{"denied":"","broken":[]}
+OPS-GATE-mgr-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-sa-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-admin|P|{"denied":"","broken":[]}
+OPS-GATE-finance|P|{"denied":"ecommerce,customers","broken":[]}
+OPS-GATE-warehouse|P|{"denied":"ecommerce,customers,soRequests,reports","broken":[]}
+OPS-GATE-planner|P|{"denied":"ecommerce,customers,stockoverview,soRequests","broken":[]}
+// time|cr07e-1440|0.2 min|FAIL
+// time|cr07e-390|0.2 min|FAIL
+// time|smoke|0.4 min|PASS
+// total|0.9 min

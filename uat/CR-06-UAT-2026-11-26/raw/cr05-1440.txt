@@ -1,4 +1,4 @@
-#cr05-1440|1440|2026-11-26T03:19:25.758Z|1.6.0
+#cr05-1440|1440|2026-11-26T04:24:32.739Z|1.6.0
 CR5-HEADER|P|{"width":1440,"eyebrow":[],"crumb":[],"dupTitle":[],"bars":[]}
 CR5-FIRST-CONTENT|P|{"width":1440,"at":"1440 / 390","limit":420,"over":[],"worst":408}
 CR5-PAGE-HEIGHT|P|{"width":1440,"at":"≥ 1200 px","over":["director:supConsign:4256","mgr-mt:supConsign:4278"],"heights":{"overview":1623,"orders":1069,"payments":900,"shipping":900,"ecommerce":1799,"customers":900,"catalog":2112,"allocation":2924,"stockoverview":2067,"partners":903,"soRequests":900,"workQueue":1019,"documents":1063,"erp":977,"reports":1122,"access":1285,"audit":900,"returns":931,"supOverview":2623,"supStock":1247,"supExpiry":1495,"supConsign":4256,"supCalendar":2612,"supReplen":1964,"supQuota":2690,"supSop":900,"supReview":3814,"supIntake":1117}}

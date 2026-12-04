@@ -20,6 +20,8 @@
   const DEFAULT_SETTINGS = {
     fitHigh: 120,          // Quota Fit > 120 % → ตั้งสูงเกิน
     fitLow: 80,            // Quota Fit < 80 %  → ตั้งต่ำเกิน
+    paceFast: 15,          // CR-08 A4: sold % of forecast > elapsed % + 15 points → ขายเร็ว
+    paceSlow: 20,          // CR-08 A4: sold % of forecast < elapsed % − 20 points → ขายช้า
     coverDays: 90,         // Suggested Order Qty covers Lead Time + 90 days
     overstockDoc: 180,     // DOC > 180 days → Overstock
     reorderWindow: 30,     // Order-by Date within 30 days → Reorder Now

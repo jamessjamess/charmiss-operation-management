@@ -1,0 +1,214 @@
+{
+ "level": "T1D",
+ "cr": "07c",
+ "build": "1.7.3",
+ "dir": "uat/headless/20261203-211111-T1D-07c",
+ "at": "2026-12-03T21:21:14",
+ "minutes": 10.1,
+ "workers": 4,
+ "passed": 347,
+ "checks": 349,
+ "allPass": false,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [
+  "cr07-core.js",
+  "cr07-quota.js",
+  "index.html",
+  "style.css",
+  "tools/uat-cr07.js",
+  "version.js"
+ ],
+ "suites": {
+  "cr07c-1440": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 20.3,
+   "ready": 7.8,
+   "consoleErrors": 0
+  },
+  "cr07c-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 20.2,
+   "ready": 6.6,
+   "consoleErrors": 0
+  },
+  "cr07b-1440": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 25.4,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "cr07b-390": {
+   "status": "PASS",
+   "pass": 10,
+   "of": 10,
+   "sec": 26.1,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "cr07a-1440": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 113.1,
+   "ready": 10.6,
+   "consoleErrors": 0
+  },
+  "cr07a-390": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 112.0,
+   "ready": 9.4,
+   "consoleErrors": 0
+  },
+  "cr06-1440": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 158.9,
+   "ready": 2.9,
+   "consoleErrors": 0
+  },
+  "cr06-390": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 163.3,
+   "ready": 2.9,
+   "consoleErrors": 0
+  },
+  "all": {
+   "status": "TIMEOUT",
+   "sec": 600.5,
+   "error": "no result after 600 s",
+   "consoleErrors": 0
+  },
+  "cr05-1440": {
+   "status": "FAIL",
+   "pass": 22,
+   "of": 24,
+   "sec": 205.3,
+   "ready": 12.1,
+   "consoleErrors": 0
+  },
+  "cr05-390": {
+   "status": "PASS",
+   "pass": 24,
+   "of": 24,
+   "sec": 191.5,
+   "ready": 12.1,
+   "consoleErrors": 0
+  },
+  "cr04-1440": {
+   "status": "PASS",
+   "pass": 28,
+   "of": 28,
+   "sec": 177.7,
+   "ready": 12.0,
+   "consoleErrors": 0
+  },
+  "cr04-390": {
+   "status": "PASS",
+   "pass": 28,
+   "of": 28,
+   "sec": 207.4,
+   "ready": 5.1,
+   "consoleErrors": 0
+  },
+  "cr04data": {
+   "status": "PASS",
+   "pass": 3,
+   "of": 3,
+   "sec": 22.1,
+   "ready": 6.7,
+   "consoleErrors": 0
+  },
+  "phase3D": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 33.3,
+   "ready": 2.9,
+   "consoleErrors": 0
+  },
+  "phase3C": {
+   "status": "PASS",
+   "pass": 15,
+   "of": 15,
+   "sec": 25.5,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "phase3B": {
+   "status": "PASS",
+   "pass": 14,
+   "of": 14,
+   "sec": 27.2,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "phase3A": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 33.4,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "phaseD-desktop": {
+   "status": "PASS",
+   "pass": 16,
+   "of": 16,
+   "sec": 31.1,
+   "ready": 2.9,
+   "consoleErrors": 0
+  },
+  "phaseD-390": {
+   "status": "PASS",
+   "pass": 16,
+   "of": 16,
+   "sec": 33.2,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "flow": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 15.7,
+   "ready": 5.8,
+   "consoleErrors": 0
+  },
+  "phaseC": {
+   "status": "PASS",
+   "pass": 20,
+   "of": 20,
+   "sec": 59.7,
+   "ready": 9.7,
+   "consoleErrors": 0
+  },
+  "smoke": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 21.2,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "anchors-new": {
+   "status": "PASS",
+   "pass": 1,
+   "of": 1,
+   "sec": 17.0,
+   "ready": 7.8,
+   "consoleErrors": 0
+  }
+ }
+}

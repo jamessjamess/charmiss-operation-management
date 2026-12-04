@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-03T21:09:20",
+ "elapsedMin": 0.5,
+ "done": {
+  "cr07c-390": "FAIL",
+  "cr07c-1440": "FAIL"
+ },
+ "running": {
+  "smoke": 0.5
+ },
+ "queued": 0,
+ "quietMin": 0.3
+}

@@ -1,0 +1,31 @@
+{
+ "at": "2026-12-04T07:57:04",
+ "elapsedMin": 0.5,
+ "done": {
+  "conn-390": "PASS",
+  "conn-1440": "PASS",
+  "legacy-so-1440": "PASS",
+  "quota-group-1440": "PASS",
+  "menu-02-ceo": "PASS",
+  "menu-01-director": "PASS",
+  "menu-04-mgr-tt": "PASS",
+  "menu-03-mgr-mt": "PASS",
+  "menu-06-sales-mt": "PASS",
+  "menu-08-sa-mt": "PASS",
+  "menu-07-sales-tt": "PASS",
+  "menu-05-mgr-ecom": "PASS",
+  "menu-09-sa-tt": "PASS",
+  "menu-11-sa-direct": "PASS",
+  "menu-10-sa-ecom": "PASS",
+  "menu-12-marcom": "PASS",
+  "menu-13-marcom-lead": "PASS",
+  "menu-15-warehouse": "PASS",
+  "menu-14-finance": "PASS",
+  "menu-16-planner": "PASS"
+ },
+ "running": {
+  "menu-17-admin": 0.0
+ },
+ "queued": 0,
+ "quietMin": 0.0
+}

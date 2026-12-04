@@ -1,0 +1,9 @@
+
+// time|entry-tt-chosen-1440|0.0 min|PASS
+// time|entry-po-1440|0.0 min|PASS
+// time|entry-proof-1440|0.0 min|PASS
+// time|entry-tt-1440|0.0 min|PASS
+// time|orders-tt-390|0.0 min|PASS
+// time|entry-ns-1440|0.0 min|PASS
+// time|entry-tt-390|0.0 min|PASS
+// total|0.2 min

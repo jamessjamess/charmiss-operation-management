@@ -1,0 +1,122 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.7.11",
+ "dir": "uat/CR-07k/shots",
+ "at": "2026-12-04T07:57:07",
+ "minutes": 0.6,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "conn-390": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\conn-390.png",
+   "consoleErrors": 0
+  },
+  "conn-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\conn-1440.png",
+   "consoleErrors": 0
+  },
+  "legacy-so-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\legacy-so-1440.png",
+   "consoleErrors": 0
+  },
+  "quota-group-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\quota-group-1440.png",
+   "consoleErrors": 0
+  },
+  "menu-02-ceo": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-02-ceo.png",
+   "consoleErrors": 0
+  },
+  "menu-01-director": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-01-director.png",
+   "consoleErrors": 0
+  },
+  "menu-04-mgr-tt": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-04-mgr-tt.png",
+   "consoleErrors": 0
+  },
+  "menu-03-mgr-mt": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-03-mgr-mt.png",
+   "consoleErrors": 0
+  },
+  "menu-06-sales-mt": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-06-sales-mt.png",
+   "consoleErrors": 0
+  },
+  "menu-08-sa-mt": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-08-sa-mt.png",
+   "consoleErrors": 0
+  },
+  "menu-07-sales-tt": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-07-sales-tt.png",
+   "consoleErrors": 0
+  },
+  "menu-05-mgr-ecom": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-05-mgr-ecom.png",
+   "consoleErrors": 0
+  },
+  "menu-09-sa-tt": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-09-sa-tt.png",
+   "consoleErrors": 0
+  },
+  "menu-11-sa-direct": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-11-sa-direct.png",
+   "consoleErrors": 0
+  },
+  "menu-10-sa-ecom": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-10-sa-ecom.png",
+   "consoleErrors": 0
+  },
+  "menu-12-marcom": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-12-marcom.png",
+   "consoleErrors": 0
+  },
+  "menu-13-marcom-lead": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-13-marcom-lead.png",
+   "consoleErrors": 0
+  },
+  "menu-15-warehouse": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-15-warehouse.png",
+   "consoleErrors": 0
+  },
+  "menu-14-finance": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-14-finance.png",
+   "consoleErrors": 0
+  },
+  "menu-16-planner": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-16-planner.png",
+   "consoleErrors": 0
+  },
+  "menu-17-admin": {
+   "status": "PASS",
+   "file": "uat\\CR-07k\\shots\\shots\\menu-17-admin.png",
+   "consoleErrors": 0
+  }
+ }
+}

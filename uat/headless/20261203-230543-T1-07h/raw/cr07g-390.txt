@@ -1,0 +1,10 @@
+#cr07g-390|390|2026-11-26T03:08:09.006Z|1.7.8
+CR7G-QUEUE (IV · TS · Marketplace in the pick queue · no document = not · FEFO lots + weight)|P|{"width":390,"info":{"docs":true,"iv":true,"ts":true,"market":true,"noDoc":true,"no":true,"packed":true}}
+CR7G-USE-OUT (goods out → Q-used for consignment / free goods)|P|{"width":390,"info":{"plan":true,"locked":true,"ivPlan":true,"ivUsed":true,"used":true,"next":true}}
+CR7G-BOOK (multi-select · retry on a temporary error · bookFail + manual booking)|P|{"width":390,"info":{"quick":true,"layout":true,"multi":true,"retry":true,"fail":true,"manual":true,"stage4":true}}
+CR7G-WEBHOOK (picked up → 5 · POD → 6 · by the system · duplicate ignored · failed → deliveryFail + return)|P|{"width":390,"info":{"s5":true,"s6":true,"system":true,"dup":true,"fail":true}}
+CR7G-OVERDUE (flag on / off by date · stage owner + manager · not after POD)|P|{"width":390,"info":{"on":true,"lead":true,"off":true,"done":true}}
+CR7G-SLA-CLOSE (complete set → closed · PO Ticket gets numbers + SLA closed · missing PO → open with the reason · closes when fixed)|P|{"width":390,"info":{"tt":true,"mt":true,"ticket":true,"missing":true,"later":true}}
+CR7G-DOCSET (drawer set · find by tracking / IV / PO Ref)|P|{"width":390,"info":{"drawer":true,"find":true,"byIv":true,"page":true}}
+CR7G-INVARIANT (approved = free + reserved + locked + used)|P|{"width":390,"info":{"bad":[]}}
+CR7G-CONSOLE|P|{"width":390,"info":{"errors":[]}}

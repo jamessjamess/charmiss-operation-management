@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-04T10:47:37",
+ "elapsedMin": 0.5,
+ "done": {
+  "cr07f-1440": "PASS",
+  "cr07d-1440": "PASS"
+ },
+ "running": {
+  "cr07b-1440": 0.5
+ },
+ "queued": 0,
+ "quietMin": 0.0
+}

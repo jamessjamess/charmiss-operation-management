@@ -1,0 +1,65 @@
+#cr07k-1440|1440|2026-11-26T03:00:31.689Z|1.8.1
+CR7K-MENU-ORDER (17 accounts · K1 order · only pages with the right · Quota group · WMS stock in Supply)|P|{"width":1440,"info":{"bad":[],"director":{"id":"director","ok":true,"o2c":"orders poTicket reviewQueue workQueue nonsale returns documents customers ecommerce","quota":"allocation","flags":{"order":true,"seen":true,"old":true,"quota":true,"wms":true}}}}
+CR7K-REDIRECT (#payments · #shipping → Stage 4 · #soRequests → old SO tab · old ids open)|P|{"width":1440,"info":{"pay":true,"ship":true,"so":true,"legN":0,"ids":true}}
+CR7K-CONNECTIONS (6 systems × 4 modes · flag on the order at once · resend)|P|{"width":1440,"info":{"cn":{"six":true,"selects":true,"layout":true,"matrix":true,"ssoRow":true},"md":[],"tr":{"stuck":true,"row":true,"resend":true,"transient":true,"slow":true},"wm":{"stuck":true,"resend":true},"sp":{"stuck":true,"resend":true},"tk":{"stuck":true,"resend":true},"pf":{"stuck":true,"list":true,"resend":true},"so":{"refused":true,"admin":true}}}
+CR7K-RECON (clean = 0 · OMS change → quantity difference · fix recorded · Admin / Account only)|P|{"width":1440,"info":{"clean":true,"found":true,"ui":true,"noNote":true,"fix":true,"denied":true,"first":[],"second":[{"no":"IV-261126-0007","kind":"qty","erp":2,"oms":3,"orderId":"OR-261126-N002","id":"RC-IV-261126-0007","fixed":{"by":"finance","at":1795662030486,"note":"UAT แก้จำนวนใน OMS"}}]}}
+CR7K-INVARIANT (approved = free + reserved + locked + used)|P|{"width":1440,"info":{"bad":[]}}
+CR7K-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#cr07b-1440|1440|2026-11-26T03:00:29.851Z|1.8.1
+CR7B-KIND (every order: kind + stage · counts kept · Appendix A)|P|{"width":1440,"info":{"before":{"orders":7,"docs":0,"returns":0},"after":{"orders":7,"docs":0,"returns":0},"map":[{"id":"OR-261113-001","kind":"mt-outright","st":1},{"id":"OR-261113-002","kind":"marketplace","st":1},{"id":"OR-261113-003","kind":"tt","st":1},{"id":"OR-261113-004","kind":"marketplace","st":5},{"id":"OR-261113-005","kind":"mt-outright","st":6},{"id":"OR-261113-006","kind":"tt","st":"closed"},{"id":"OR-DEMO-QUOTA","kind":"mt-outright","st":1}]}}
+CR7B-NOPAY (unpaid order drafts + submits · no pay button on list / page / drawer · #payments → all)|P|{"width":1440,"info":{"unpaidOK":true,"draft":true,"submit":"pass","stage":2,"list":true,"noPayTab":true,"page":true,"drawer":true,"payTab":"all","legacyCol":true}}
+CR7B-DRAFT (row button · tester price 0 · save / edit / delete · no TRCLOUD command · rights)|P|{"width":1440,"info":{"rowBtn":true,"modal":true,"saved":true,"edit":true,"badTester":true,"stage":true,"noQueue":true,"del":true,"financeDenied":true}}
+CR7B-SUBMIT (pass · partly · short · adjust → pass · modal numbers)|P|{"width":1440,"info":{"qf":547,"freeNow":544,"noQ":"CM-LP-001","pass":true,"partial":true,"fail":true,"formula":true,"modal":true,"adjustOpens":true,"adjustPass":true,"wait":true}}
+CR7B-STAGE-TABS (9 tabs · stages add up to all · each tab = its orders · 7-kind filter · stage chip)|P|{"width":1440,"info":{"n":9,"sum":12,"all":12,"flag":1,"bad":[],"kindSel":true}}
+CR7B-DRAWER (every order · 6 stages · document set · flags · next step)|P|{"width":1440,"info":{"n":12,"bad":[],"nextOk":true}}
+CR7B-QUEUE (TRCLOUD numbers · idempotency · 3 retries · stuck → ⚑ → resend · mode audited)|P|{"width":1440,"info":{"stage2":true,"plan":"cr7Issue","ok":true,"idem":true,"transient":true,"down":true,"permanent":true,"panel":true,"resent":true,"audit":true,"modeDenied":true}}
+CR7B-HOME-STRIP (stage 1–6 + ⚑ = the tab · My work = my flags)|P|{"width":1440,"info":{"bad":[],"mine":["docStuck","waitStock"],"whMine":0}}
+CR7B-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#cr06-1440|1440|2026-11-26T03:02:11.401Z|1.8.1
+CR6-MENU-ORDER|P|{"width":1440,"bad":[],"sample":"home:1 o2c:9 quota:1 supply:9 reports:2 data:4 admin:2"}
+CR6-SAME-ACCESS|P|{"width":1440,"bad":[]}
+CR6-NAMES|P|{"width":1440,"mismatch":[],"oldOnScreen":[],"sample":"คำขอเปิด SO (MT/TT) · จัดส่งและส่งมอบ · ร้านค้าออนไลน์ · Quota · เอกสาร SO / IV / CN · ของเข้าและ CN"}
+CR6-REDIRECT|P|{"width":1440,"wms":{"view":"stockoverview","h1":"สต็อกคลังและเบิกสินค้า","tab":"สต็อกคลัง (WMS)","menu":"stockoverview"},"props":{"view":"supSop","tab":"props","menu":"supSop","hash":"#/supply/sop"},"erp":{"view":"erp","rows":6,"menu":"erp"}}
+CR6-INBOX-MATCH|P|{"width":1440,"homeN":3,"panelN":2,"propsN":1,"decided":{"id":"AL-260014","inDrawer":true,"stayed":true,"homeN2":2,"panelN2":1,"gone":true,"audited":true}}
+CR6-STAY|P|{"width":1440,"draftRow":true,"order":"OR-DEMO-QUOTA","result":"pass","view":"orders","noSoRow":true,"next":"cr7WaitAcct"}
+CR6-QUOTA-INLINE|P|{"width":1440,"base":"OR-UAT-CR6-SO","button":true,"sent":1,"view":"orders","modalOpen":true,"reqId":"REQ-1795662054862-0","inInbox":true}
+CR6-ORDER-DRAWER|P|{"width":1440,"pages":["orders:true","soRequests:true","workQueue:true","returns:no order on page","documents:no order on page","customers:true","overview:true"],"viaUrl":true}
+CR6-SKU360-ANYWHERE|P|{"width":1440,"places":["allocation:true","order lines:true","SO modal:true","consignment:true","replenishment:true","quota vs actual:true","products:true","action log:true"]}
+CR6-CONTEXT-BACK|P|{"width":1440,"links":[{"name":"ecom → store quota","chip":true,"filt":true,"back":true,"y":true,"ok":true},{"name":"SKU 360 → stock & projection","chip":true,"filt":true,"back":true,"y":true,"ok":true},{"name":"order → SO queue","chip":true,"filt":true,"back":true,"y":true,"ok":true},{"name":"customer → orders","chip":true,"filt":true,"back":true,"y":true,"ok":true},{"name":"connections → page","chip":true,"filt":true,"back":true,"y":true,"ok":true}]}
+CR6-ECOM-SPLIT|P|{"width":1440,"noTable":true,"store":"tiktok","sumPage":{"tiktok":27828},"sumSrc":{"tiktok":27828}}
+CR6-MASTER-ONE|P|{"width":1440,"catalog":true,"sku360":true,"orderDrawer":true,"soModal":true,"supply":true,"read":true,"reset":true,"partnerPage":true,"partnerDrawer":true,"partnerSupply":true,"partnerReset":true}
+CR6-CATALOG-NOSTOCK|P|{"width":1440,"heads":["SKU / ชื่อสินค้า","แบรนด์ / Series","หมวด","รหัส ERP / Barcode","รหัสเทียบ","สถานะ","Lead time (วัน)","MOQ","การทำงาน"],"noAlloc":true}
+CR6-DOCS-SPLIT|P|{"width":1440,"docOnly":true,"sys":"ticket,trcloud,wms,shippop,platform,sso"}
+CR6-NOLEAK|P|{"width":1440,"bad":[],"checked":["mgr-mt:9","mgr-tt:13","mgr-ecom:9","sa-mt:9","sa-tt:13","sa-ecom:9"]}
+CR6-SIDE-FOLD|P|{"width":1440,"phone":false,"w0":228,"w1":64,"tips":true,"kept":true,"w2":228}
+CR6-CONSOLE|P|{"width":1440,"errors":[]}
+#cr05-1440|1440|2026-11-26T03:03:04.945Z|1.8.1
+CR5-HEADER|P|{"width":1440,"eyebrow":[],"crumb":[],"dupTitle":[],"bars":[]}
+CR5-FIRST-CONTENT|P|{"width":1440,"at":"1440 / 390","limit":420,"over":[],"worst":411}
+CR5-PAGE-HEIGHT|P|{"width":1440,"at":"≥ 1200 px","over":["director:supConsign:4262","mgr-mt:supConsign:4284"],"heights":{"overview":1629,"orders":1264,"payments":1209,"shipping":900,"ecommerce":1814,"customers":900,"catalog":2140,"allocation":3571,"stockoverview":2094,"partners":911,"soRequests":900,"workQueue":1021,"documents":1238,"erp":1294,"reports":1132,"access":1910,"audit":900,"returns":976,"supOverview":2632,"supStock":1249,"supExpiry":1498,"supConsign":4262,"supCalendar":2617,"supReplen":1968,"supQuota":2695,"supSop":900,"supReview":3826,"supIntake":1127}}
+CR5-TABLE-FIT|P|{"width":1440,"wide":[],"pageScroll":[]}
+CR5-MOBILE-CARDS|P|{"width":1440,"at":"≤ 640 px","bad":[]}
+CR5-TAP|P|{"width":1440,"at":"≤ 768 px","bad":[]}
+CR5-FONT|P|{"width":1440,"bad":[]}
+CR5-TECH-TEXT|P|{"width":1440,"bad":[]}
+CR5-NO-DISABLED-WALL|P|{"width":1440,"bad":[]}
+CR5-MOBILE-SHELL|P|{"width":1440,"at":"≤ 768 px"}
+CR5-MODAL-NOSCROLL|P|{"width":1440,"at":"≥ 768 px","modals":["so:c5-l 960×427","override:c5-m 720×810","stockRequest:c5-m 720×810","addChannel:c5-m 720×458","sopAction:c5-m 720×603","version:c5-l 960×810"],"drawer":"1440 "}
+CR5-MODAL-SHEET|P|{"width":1440,"at":"≤ 640 px","bad":["so fullfalse verticalfalse fb40true","override fullfalse verticalfalse fb40true","stockRequest fullfalse verticalfalse fb40true","addChannel fullfalse verticalfalse fb40true","sopAction fullfalse verticalfalse fb40true","version fullfalse verticaltrue fb40true"]}
+CR5-MODAL-FOOTER|P|{"width":1440,"tall":["override","stockRequest","version"],"bad":[]}
+CR5-TECH-TEXT (modals)|P|{"width":1440,"bad":[]}
+CR5-DATE|P|{"width":1440,"pages":[],"modals":[],"helper":"27 พ.ย. 2026 · 26 พ.ย. 2026 06:56"}
+CR5-PAGINATE|P|{"width":1440,"ops":{"N":960,"first":25,"text":"1–25 จาก 960","textOk":true,"disjoint":true,"s50":50,"domKeepsAll":true},"supStock":{"N":120,"first":25,"text":"1–25 จาก 120 · มูลค่า Total ฿50,091,183","textOk":true,"disjoint":true,"exported":120},"supQuota":"1–25 จาก 953"}
+CR5-ACT-ID|P|{"width":1440,"n":123,"sample":["ACT-2611-0122","ACT-2611-0121","ACT-2611-0120"],"stable":"baseline stored (compared on the next fresh demo)","compared":0,"mig":{"moved":1,"id":"ACT-2611-0123","idOk":true,"history":true,"log":true,"noOld":true}}
+CR5-EMPTY|P|{"width":1440,"noRes":[],"soRows":0,"soOk":true,"decOk":true}
+CR5-HOME-KPI|P|{"width":1440,"director":{"val":"—","has":false,"tip":true,"noAch":true,"ach":94.1,"achPage":94.1},"mgr-mt":{"val":"—","has":false,"tip":true,"noAch":true,"ach":84.2,"achPage":84.2}}
+CR5-USER-MENU|P|{"width":1440,"inMenu":{"open":true,"theme":true,"lang":true,"sw":true,"out":true,"override":true},"noShortcut":true,"themeOk":true,"langOk":true,"swOk":true,"outOk":true}
+CR5-NOLEAK|P|{"width":1440,"ops":[],"supply":[]}
+CR5-THEME|P|{"width":1440,"pages":["overview","orders","allocation","supStock","supSop"],"bad":[],"lum":{"head":0.12,"menu":0.12,"pager":0.12,"modal":0.12}}
+CR5-VERSION|P|{"width":1440,"number":"1.8.1","scripts":59,"other":[],"history":"1.8.1 1.7.11 1.7.10 1.7.9 1.7.8 1.7.7 1.7.6 1.7.5 1.7.4 1.7.3 1.7.2 1.7.1 1.7.0 1.6.0 1.5.0 1.4.0 1.3.4 1.3.3 1.3.2 1.3.1 1.1.0 1.0.0","hOk":true,"foot":"Charmiss Operations Management · v1.8.1","side":"Charmiss Ops v1.8.1 · 4 ธ.ค. 2026","login":"Charmiss Ops v1.8.1 · 4 ธ.ค. 2026"}
+CR5-CONSOLE|P|{"width":1440,"errors":[]}
+// time|cr07k-1440|0.5 min|PASS
+// time|cr07b-1440|0.5 min|PASS
+// time|cr06-1440|2.2 min|PASS
+// time|cr05-1440|3.1 min|PASS
+// total|3.1 min

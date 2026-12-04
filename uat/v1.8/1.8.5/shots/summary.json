@@ -1,0 +1,57 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.8.5",
+ "dir": "uat/v1.8/1.8.5/shots",
+ "at": "2026-12-04T11:09:32",
+ "minutes": 0.4,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "s185-po-list-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.5\\shots\\shots\\s185-po-list-1440.png",
+   "consoleErrors": 0
+  },
+  "s184-fullpage-tt5-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.5\\shots\\shots\\s184-fullpage-tt5-1440.png",
+   "consoleErrors": 0
+  },
+  "s184-drawer-consign-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.5\\shots\\shots\\s184-drawer-consign-1440.png",
+   "consoleErrors": 0
+  },
+  "s183-orders-samples-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.5\\shots\\shots\\s183-orders-samples-1440.png",
+   "consoleErrors": 0
+  },
+  "s185-po-dialog-new-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.5\\shots\\shots\\s185-po-dialog-new-1440.png",
+   "consoleErrors": 0
+  },
+  "s185-po-dialog-approved-1440": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.5\\shots\\shots\\s185-po-dialog-approved-1440.png",
+   "consoleErrors": 0
+  },
+  "s185-po-list-390": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.5\\shots\\shots\\s185-po-list-390.png",
+   "consoleErrors": 0
+  },
+  "s184-drawer-390": {
+   "status": "PASS",
+   "file": "uat\\v1.8\\1.8.5\\shots\\shots\\s184-drawer-390.png",
+   "consoleErrors": 0
+  }
+ }
+}

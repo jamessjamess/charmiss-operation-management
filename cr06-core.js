@@ -25,7 +25,7 @@ Object.assign(dict.th, {
   supExpiry: 'เสี่ยงหมดอายุ', supCalendar: 'ของเข้าและ CN', supReplen: 'วางแผนสั่งผลิต', supQuota: 'Quota vs Actual', supSop: 'รอบ S&OP', supProposals: 'ข้อเสนอรออนุมัติ', allocation: 'สต็อกและโควตา',
   stockoverview: 'สต็อกและโควตา', reports: 'รายงานขายและออเดอร์', supReview: 'Supply Review', catalog: 'สินค้า', partners: 'คู่ค้าและช่องทางขาย', supIntake: 'นำเข้า Sales Out',
   supSetup: 'ข้อมูลและพารามิเตอร์ Supply', access: 'บัญชีและสิทธิ์', audit: 'ประวัติการทำงาน',
-  navO2C: 'ขายและส่งมอบ', navSupply: 'วางแผนและสต็อก', navReports: 'รายงาน', navData: 'จัดการข้อมูล', navAdmin: 'ผู้ดูแลระบบ',
+  navO2C: 'OMS', navSupply: 'วางแผนและสต็อก', navReports: 'รายงาน', navData: 'จัดการข้อมูล', navAdmin: 'ผู้ดูแลระบบ',
   workQuota: 'โควตาการขาย', workActual: 'สต็อกคลัง (WMS)', cr6Issue: 'เบิกสินค้า', workConnections: 'ระบบเชื่อมต่อ', workDocuments: 'เอกสาร SO / IV / CN',
   cr6MasterEvent: 'แก้ข้อมูลหลัก (Master data)'
 });
@@ -35,7 +35,7 @@ Object.assign(dict.en, {
   supExpiry: 'Expiry risk', supCalendar: 'Inbound & CN', supReplen: 'Replenishment', supQuota: 'Quota vs Actual', supSop: 'S&OP cycle', supProposals: 'Proposals waiting', allocation: 'Stock & quota',
   stockoverview: 'Stock & quota', reports: 'Sales & order reports', supReview: 'Supply Review', catalog: 'Products', partners: 'Partners & channels', supIntake: 'Sales Out import',
   supSetup: 'Supply data & parameters', access: 'Accounts & access', audit: 'Activity log',
-  navO2C: 'ORDER TO CASH', navSupply: 'SUPPLY CHAIN', navReports: 'REPORTS', navData: 'DATA MANAGEMENT', navAdmin: 'ADMIN',
+  navO2C: 'OMS · ORDER TO CASH', navSupply: 'SUPPLY CHAIN', navReports: 'REPORTS', navData: 'DATA MANAGEMENT', navAdmin: 'ADMIN',
   workQuota: 'Sales quota', workActual: 'Warehouse stock (WMS)', cr6Issue: 'Stock issues', workConnections: 'Connections', workDocuments: 'Documents SO / IV / CN',
   cr6MasterEvent: 'Master data changed'
 });
@@ -159,8 +159,16 @@ const OPS_VIEWS_CR6 = ['overview', 'orders', 'payments', 'shipping', 'ecommerce'
 
 /* ---------------------------------------------------------------- asked during CR-06 (26 พ.ย. 2026): ผู้ดูแลระบบ (Admin) opens every page — view only.
    Admin already had every Ops page; it gets the Supply pages + the "view Supply" right. Action rights (approve · propose · export …) stay as they were. */
-if (typeof SUP_ROLE_PAGES !== 'undefined') SUP_ROLE_PAGES.admin = [...new Set([...SUP_PLAN, 'supSop', 'supIntake', 'supSetup'])];
+const CR6_V15_ADMIN = {};   // the v1.5 Admin Supply pages + "view Supply" rule, kept for the before / after access table
+if (typeof SUP_ROLE_PAGES !== 'undefined') { CR6_V15_ADMIN.pages = (SUP_ROLE_PAGES.admin || []).slice(); SUP_ROLE_PAGES.admin = [...new Set([...SUP_PLAN, 'supSop', 'supIntake', 'supSetup'])]; }
 if (typeof SUP_RULES !== 'undefined' && SUP_RULES['supply.view']) {
-  const r = SUP_RULES['supply.view'], c0 = r.ceil, d0 = r.def;
+  const r = SUP_RULES['supply.view'], c0 = r.ceil, d0 = r.def; CR6_V15_ADMIN.rule = [r, c0, d0];
   r.ceil = p => p.role === 'admin' || c0(p); r.def = p => p.role === 'admin' || d0(p);
+}
+/* the v1.5 page gate including Admin as it was before DC-18 — cr6VisitBefore alone reads the Admin lists changed above */
+function cr6VisitV15(v) {
+  if (session?.role !== 'admin' || !CR6_V15_ADMIN.pages) return cr6VisitBefore(v);
+  const R = CR6_V15_ADMIN.rule, keep = [SUP_ROLE_PAGES.admin, R && R[0].ceil, R && R[0].def];
+  SUP_ROLE_PAGES.admin = CR6_V15_ADMIN.pages; if (R) { R[0].ceil = R[1]; R[0].def = R[2]; }
+  try { return cr6VisitBefore(v); } finally { SUP_ROLE_PAGES.admin = keep[0]; if (R) { R[0].ceil = keep[1]; R[0].def = keep[2]; } }
 }

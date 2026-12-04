@@ -1,0 +1,23 @@
+{
+ "level": "suites",
+ "cr": null,
+ "build": "1.6.0",
+ "dir": "uat/headless/20261203-181517-suites",
+ "at": "2026-12-03T18:15:49",
+ "minutes": 1.0,
+ "workers": 1,
+ "passed": 0,
+ "checks": 0,
+ "allPass": false,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "watchdog-probe": {
+   "status": "TIMEOUT",
+   "sec": 30.8,
+   "error": "no result after 30 s",
+   "consoleErrors": 0
+  }
+ }
+}

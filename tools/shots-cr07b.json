@@ -1,0 +1,65 @@
+[
+ {
+  "name": "orders-stage-1440",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const c=JSON.parse(JSON.stringify(b)); c.id='OR-SHOT-7B'; c.externalId='PO-SHOT-7B'; c.time=Date.now(); delete c.quotaCheck; c.confirmed=false; c.document=null; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:cr7QuotaFree(c,c.lines[0].sku)+40,price:199,lineType:'sale'},{sku:c.lines[0].sku,qty:2,price:0,lineType:'tester'}]}); cr7SubmitDomain(c); persist(); render(); await new Promise(r=>setTimeout(r,300)); ofbState('orders').d='all'; ofbApply('orders'); await new Promise(r=>setTimeout(r,300));"
+ },
+ {
+  "name": "drawer-1440",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const c=JSON.parse(JSON.stringify(b)); c.id='OR-SHOT-7B'; c.externalId='PO-SHOT-7B'; c.time=Date.now(); delete c.quotaCheck; c.confirmed=false; c.document=null; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:cr7QuotaFree(c,c.lines[0].sku)+40,price:199,lineType:'sale'},{sku:c.lines[0].sku,qty:2,price:0,lineType:'tester'}]}); cr7SubmitDomain(c); persist(); render(); await new Promise(r=>setTimeout(r,300)); cr6OrderDrawer('OR-SHOT-7B'); await new Promise(r=>setTimeout(r,800));"
+ },
+ {
+  "name": "submit-short-1440",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const c=JSON.parse(JSON.stringify(b)); c.id='OR-SHOT-7B'; c.externalId='PO-SHOT-7B'; c.time=Date.now(); delete c.quotaCheck; c.confirmed=false; c.document=null; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:cr7QuotaFree(c,c.lines[0].sku)+40,price:199,lineType:'sale'},{sku:c.lines[0].sku,qty:2,price:0,lineType:'tester'}]}); cr7SubmitDomain(c); persist(); render(); await new Promise(r=>setTimeout(r,300)); cr7SubmitModal('OR-SHOT-7B'); await new Promise(r=>setTimeout(r,500));"
+ },
+ {
+  "name": "orders-stage-390",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "orders",
+  "width": 390,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const c=JSON.parse(JSON.stringify(b)); c.id='OR-SHOT-7B'; c.externalId='PO-SHOT-7B'; c.time=Date.now(); delete c.quotaCheck; c.confirmed=false; c.document=null; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:cr7QuotaFree(c,c.lines[0].sku)+40,price:199,lineType:'sale'},{sku:c.lines[0].sku,qty:2,price:0,lineType:'tester'}]}); cr7SubmitDomain(c); persist(); render(); await new Promise(r=>setTimeout(r,300)); ofbState('orders').d='all'; ofbApply('orders'); await new Promise(r=>setTimeout(r,300));"
+ },
+ {
+  "name": "drawer-390",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "orders",
+  "width": 390,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const c=JSON.parse(JSON.stringify(b)); c.id='OR-SHOT-7B'; c.externalId='PO-SHOT-7B'; c.time=Date.now(); delete c.quotaCheck; c.confirmed=false; c.document=null; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:cr7QuotaFree(c,c.lines[0].sku)+40,price:199,lineType:'sale'},{sku:c.lines[0].sku,qty:2,price:0,lineType:'tester'}]}); cr7SubmitDomain(c); persist(); render(); await new Promise(r=>setTimeout(r,300)); cr6OrderDrawer('OR-SHOT-7B'); await new Promise(r=>setTimeout(r,800));"
+ },
+ {
+  "name": "submit-short-390",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "orders",
+  "width": 390,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const c=JSON.parse(JSON.stringify(b)); c.id='OR-SHOT-7B'; c.externalId='PO-SHOT-7B'; c.time=Date.now(); delete c.quotaCheck; c.confirmed=false; c.document=null; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:cr7QuotaFree(c,c.lines[0].sku)+40,price:199,lineType:'sale'},{sku:c.lines[0].sku,qty:2,price:0,lineType:'tester'}]}); cr7SubmitDomain(c); persist(); render(); await new Promise(r=>setTimeout(r,300)); cr7SubmitModal('OR-SHOT-7B'); await new Promise(r=>setTimeout(r,500));"
+ },
+ {
+  "name": "draft-1440",
+  "role": "salesAdmin",
+  "user": "sa-mt",
+  "view": "orders",
+  "width": 1440,
+  "wait": 1.5,
+  "js": "const b=db.orders.find(o=>o.id==='OR-261113-001'); const c=JSON.parse(JSON.stringify(b)); c.id='OR-SHOT-7B'; c.externalId='PO-SHOT-7B'; c.time=Date.now(); delete c.quotaCheck; c.confirmed=false; c.document=null; db.orders.unshift(c); cr7DraftSave(c,{...cr7DraftNew(c),lines:[{sku:c.lines[0].sku,qty:cr7QuotaFree(c,c.lines[0].sku)+40,price:199,lineType:'sale'},{sku:c.lines[0].sku,qty:2,price:0,lineType:'tester'}]}); cr7SubmitDomain(c); persist(); render(); await new Promise(r=>setTimeout(r,300)); cr7DraftModal('OR-SHOT-7B'); await new Promise(r=>setTimeout(r,500));"
+ }
+]

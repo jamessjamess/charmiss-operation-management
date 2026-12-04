@@ -4,7 +4,7 @@
   'use strict';
   const t = global.St;   // CR-01: Supply translator (the global `t` belongs to the Ops shell)
   const Pages = global.Pages = global.Pages || {};
-  const PS_KEY = 'cr5.ps.sup:stock', pageSize = () => { try { return +localStorage.getItem(PS_KEY) || 25; } catch (e) { return 25; } };   // CR-05 G2 / D1: 25 / 50 / 100 rows (was a fixed 50), remembered per user
+  const PS_KEY = 'cr5.ps.sup:stock', pageSize = () => { try { return +localStorage.getItem(PS_KEY) || UI_PAGE.rows; } catch (e) { return UI_PAGE.rows; } };   // CR-05 G2 / D1: 25 / 50 / 100 rows (was a fixed 50), remembered per user
   const RANK = { stockout: 0, reorder: 1, overstock: 2, healthy: 3, npd: 4, inactive: 5 };
 
   function columns(M, ui) {
@@ -78,7 +78,7 @@
       if (rows.length) {
         const val = rows.reduce((x, r) => x + r.totalSel * r.cost, 0);
         html += `<div class="pager"><span>${t('rows_of', { a: U.n((ui.pageNo - 1) * PAGE + 1), b: U.n(Math.min(rows.length, ui.pageNo * PAGE)), n: U.n(rows.length) })} · ${t('col_value')} ${t('col_total')} <b class="tnum">${U.money(val)}</b></span>
-          <span class="pg"><button type="button" class="btn small" data-pg="-1" ${ui.pageNo <= 1 ? 'disabled' : ''}>${U.icon('left')}${t('page_prev')}</button><span class="tnum">${ui.pageNo} / ${pages}</span><button type="button" class="btn small" data-pg="1" ${ui.pageNo >= pages ? 'disabled' : ''}>${t('page_next')}${U.icon('right')}</button></span><label class="c5-size">${t('rows_per_page') === 'rows_per_page' ? '' : t('rows_per_page')}<select data-c5-psize aria-label="rows">${[25, 50, 100].map(x => `<option ${x === PAGE ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;   // CR-05 G2
+          <span class="pg"><button type="button" class="btn small" data-pg="-1" ${ui.pageNo <= 1 ? 'disabled' : ''}>${U.icon('left')}${t('page_prev')}</button><span class="tnum">${ui.pageNo} / ${pages}</span><button type="button" class="btn small" data-pg="1" ${ui.pageNo >= pages ? 'disabled' : ''}>${t('page_next')}${U.icon('right')}</button></span><label class="c5-size">${t('rows_per_page') === 'rows_per_page' ? '' : t('rows_per_page')}<select data-c5-psize aria-label="rows">${UI_PAGE.sizes.map(x => `<option ${x === PAGE ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;   // CR-05 G2
       }
       main.innerHTML = html;
       main.querySelectorAll('[data-c5-psize]').forEach(sel => sel.addEventListener('change', () => { try { localStorage.setItem(PS_KEY, sel.value); } catch (e) { /* blocked */ } ui.pageNo = 1; App.rerender(); }));   // CR-05 G2

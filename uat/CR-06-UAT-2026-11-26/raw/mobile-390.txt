@@ -1,4 +1,4 @@
-#mobile-390|390|2026-11-26T04:07:32.928Z|1.6.0
+#mobile-390|390|2026-11-26T04:46:09.317Z|1.6.0
 SUP-MOBILE-director|P|{"width":390,"overflow":[]}
 SUP-MOBILE-mgr-mt|P|{"width":390,"overflow":[]}
 SUP-MOBILE-mgr-tt|P|{"width":390,"overflow":[]}

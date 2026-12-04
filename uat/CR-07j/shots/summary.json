@@ -1,0 +1,52 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.7.10",
+ "dir": "uat/CR-07j/shots",
+ "at": "2026-12-04T07:29:29",
+ "minutes": 0.4,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "cycle-390": {
+   "status": "PASS",
+   "file": "uat\\CR-07j\\shots\\shots\\cycle-390.png",
+   "consoleErrors": 0
+  },
+  "batch-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07j\\shots\\shots\\batch-1440.png",
+   "consoleErrors": 0
+  },
+  "cycle-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07j\\shots\\shots\\cycle-1440.png",
+   "consoleErrors": 0
+  },
+  "batch-modal-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07j\\shots\\shots\\batch-modal-1440.png",
+   "consoleErrors": 0
+  },
+  "stage-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07j\\shots\\shots\\stage-1440.png",
+   "consoleErrors": 0
+  },
+  "tabs-390": {
+   "status": "PASS",
+   "file": "uat\\CR-07j\\shots\\shots\\tabs-390.png",
+   "consoleErrors": 0
+  },
+  "nonsale-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07j\\shots\\shots\\nonsale-1440.png",
+   "consoleErrors": 0
+  }
+ }
+}

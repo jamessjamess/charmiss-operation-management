@@ -1,4 +1,4 @@
-#cr04-390|390|2026-11-26T04:02:58.960Z|1.6.0
+#cr04-390|390|2026-11-26T04:42:59.204Z|1.6.0
 CR4-LANDING|P|{"land":[],"deepSup":"supQuota","deepOps":"customers:7d","again":"overview"}
 CR4-MENU-ORDER|P|{"bad":[],"curOpen":true,"ids":[]}
 CR4-GATE|P|{"fail":[]}
@@ -9,7 +9,7 @@ CR4-MYWORK|P|{"dirProp":true,"plannerSeesOwn":false,"dirIssue":true,"whSeesOwn":
 CR4-NOLEAK|P|{"hits":[]}
 CR4-DATASET|P|{"integ":true,"uat":true}
 CR4-ALERT-GRID|P|{"width":390,"ag":[{"who":"director","cols":2,"rows":[2,2,2],"ok":true},{"who":"mgr-mt","cols":2,"rows":[2,2],"ok":true},{"who":"warehouse","cols":1,"rows":[1],"ok":true},{"who":"planner","cols":2,"rows":[2,2],"ok":true}]}
-CR4-HEIGHT|P|{"width":390,"height":2626,"limit":3400}
+CR4-HEIGHT|P|{"width":390,"height":2622,"limit":3400}
 CR4-SCOPE01|P|{"phone":true,"sc":[{"v":"supReplen","n":11},{"v":"supConsign","n":11},{"v":"supQuota","n":25}],"made":1}
 CR4-ORDER-TABS|P|{"n":8,"sumOk":true,"bad":[],"payTab":"pay","shipTab":"pick","erpTab":"pay","whTab":"pick"}
 CR4-FILTER|P|{"bars":["orders:1","customers:1","documents:1","workQueue:1","returns:1","reports:1","audit:1"],"presetsOk":true,"chips":[2,1,0],"urlOk":true,"desc":true,"asc":true,"sheet":true,"scopeOk":true}

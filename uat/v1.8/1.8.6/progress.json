@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-04T11:18:32",
+ "elapsedMin": 0.5,
+ "done": {
+  "smoke": "PASS"
+ },
+ "running": {
+  "cr07k-1440": 0.5
+ },
+ "queued": 0,
+ "quietMin": 0.0
+}

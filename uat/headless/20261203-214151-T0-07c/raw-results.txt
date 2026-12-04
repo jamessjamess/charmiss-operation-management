@@ -1,0 +1,39 @@
+#cr07c-1440|1440|2026-11-26T03:00:40.798Z|1.7.3
+CR7C-RACE (2nd Submit of the same quota = short · hold 7 days · cancel releases)|P|{"width":1440,"info":{"need":192,"a":"pass","b":"fail","bAvail":0,"heldA":192,"free":[192,0],"reserved":[0,192],"exp7":true,"afterCancel":192}}
+CR7C-LOCK (locked · stage 3 · free unchanged · drawer quota section)|P|{"width":1440,"info":{"drawer":true,"pairFree":true,"s1":{"approved":540,"reserved":5,"locked":0,"used":348,"free":187,"kind":"sale"},"s2":{"approved":540,"reserved":0,"locked":5,"used":348,"free":187,"kind":"sale"}}}
+CR7C-USE-IV (IV = Q-used · counted once · smaller IV → difference free)|P|{"width":1440,"info":{"issued":true,"used":true,"once":true,"free":true,"docHeld":true,"stage4":true,"partial":true}}
+CR7C-USE-OUT (consignment: locked at SO · used at goods out)|P|{"width":1440,"info":{"kind":"mt-consign","issued":true,"doc":"SO-consign","lockedAtSO":true,"usedOut":true}}
+CR7C-EXPIRE (warning 1 day before · expiry releases · stage 1 + ⚑ · timeline · resubmit)|P|{"width":1440,"info":{"soon":true,"swept":true,"released":true,"stage1":true,"flag":true,"event":true,"free":true,"again":true}}
+CR7C-LEGACY (old documents deduct as before · cut point table read-only)|P|{"width":1440,"info":{"so":true,"ivWait":true,"ivDone":true,"noHold":true,"panel":true,"cutIV":true}}
+CR7C-SAME (quota table columns · drawer · order check = cr7QuotaState)|P|{"width":1440,"info":{"cols":true,"row":true,"table":true,"check":true,"qs":{"approved":540,"reserved":3,"locked":5,"used":367,"free":165,"kind":"sale"}}}
+CR7C-FEED (Supply reserved = reserved + locked · committed = used · selfCheck 9)|P|{"width":1440,"info":{"reserved":true,"committed":true,"selfCheck9":true,"supplyRes":true,"fr":8,"qf":{"approved":540,"reserved":3,"locked":5,"used":367,"free":165,"kind":"sale"}}}
+CR7C-INVARIANT (start: no holds · end: approved = free + reserved + locked + used for every pair)|P|{"width":1440,"info":{"inv0":true,"h0":0,"end":true}}
+CR7C-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#cr07c-390|390|2026-11-26T03:00:41.128Z|1.7.3
+CR7C-RACE (2nd Submit of the same quota = short · hold 7 days · cancel releases)|P|{"width":390,"info":{"need":192,"a":"pass","b":"fail","bAvail":0,"heldA":192,"free":[192,0],"reserved":[0,192],"exp7":true,"afterCancel":192}}
+CR7C-LOCK (locked · stage 3 · free unchanged · drawer quota section)|P|{"width":390,"info":{"drawer":true,"pairFree":true,"noScroll":true,"s1":{"approved":540,"reserved":5,"locked":0,"used":348,"free":187,"kind":"sale"},"s2":{"approved":540,"reserved":0,"locked":5,"used":348,"free":187,"kind":"sale"}}}
+CR7C-USE-IV (IV = Q-used · counted once · smaller IV → difference free)|P|{"width":390,"info":{"issued":true,"used":true,"once":true,"free":true,"docHeld":true,"stage4":true,"partial":true}}
+CR7C-USE-OUT (consignment: locked at SO · used at goods out)|P|{"width":390,"info":{"kind":"mt-consign","issued":true,"doc":"SO-consign","lockedAtSO":true,"usedOut":true}}
+CR7C-EXPIRE (warning 1 day before · expiry releases · stage 1 + ⚑ · timeline · resubmit)|P|{"width":390,"info":{"soon":true,"swept":true,"released":true,"stage1":true,"flag":true,"event":true,"free":true,"again":true}}
+CR7C-LEGACY (old documents deduct as before · cut point table read-only)|P|{"width":390,"info":{"so":true,"ivWait":true,"ivDone":true,"noHold":true,"panel":true,"cutIV":true}}
+CR7C-SAME (quota table columns · drawer · order check = cr7QuotaState)|P|{"width":390,"info":{"cols":true,"row":true,"table":true,"noScroll":true,"check":true,"qs":{"approved":540,"reserved":3,"locked":5,"used":367,"free":165,"kind":"sale"}}}
+CR7C-FEED (Supply reserved = reserved + locked · committed = used · selfCheck 9)|P|{"width":390,"info":{"reserved":true,"committed":true,"selfCheck9":true,"supplyRes":true,"fr":8,"qf":{"approved":540,"reserved":3,"locked":5,"used":367,"free":165,"kind":"sale"}}}
+CR7C-INVARIANT (start: no holds · end: approved = free + reserved + locked + used for every pair)|P|{"width":390,"info":{"inv0":true,"h0":0,"end":true}}
+CR7C-CONSOLE|P|{"width":390,"info":{"errors":[]}}
+#smoke|1440|2026-11-26T03:00:53.155Z|1.7.3
+SUP-ANCHOR|P|{"selfCheck":"refs:PASS outright:PASS negative:PASS reconcile:PASS lots:PASS wh_flow:PASS abc:PASS wms:PASS delivered:PASS quota_ops:PASS so_keys:PASS","diff":[],"got":{"stockValue":50091183,"whV":39518371,"consV":10572812,"units":"514864/136418/651282","doc":73,"sellThrough":17.8,"status":"7/2/9/98/4/+7","risk3M":"547597/4489","recall":"519974/11/7194","quotaFit":"92/107/116","mape":13.5,"bias":-4.2,"fill":93.1,"achMTD":94.1}}
+OPS-GATE-director|P|{"denied":"","broken":[]}
+OPS-GATE-mgr-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-sa-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-admin|P|{"denied":"","broken":[]}
+OPS-GATE-finance|P|{"denied":"ecommerce,customers","broken":[]}
+OPS-GATE-warehouse|P|{"denied":"ecommerce,customers,soRequests,reports","broken":[]}
+OPS-GATE-planner|P|{"denied":"ecommerce,customers,stockoverview,soRequests","broken":[]}
+// time|cr07c-1440|0.2 min|PASS
+// time|cr07c-390|0.2 min|PASS
+// time|smoke|0.4 min|PASS
+// total|0.9 min

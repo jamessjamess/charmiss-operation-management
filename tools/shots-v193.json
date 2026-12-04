@@ -1,0 +1,14 @@
+[
+ {"name":"s193-all-1440","role":"planner","view":"overview","width":1440,"height":1000,"wait":1.0,
+  "js":"const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();await Supply.ensureData();navigate('sqStock');render();await w(600);"},
+ {"name":"s193-sku-drawer-1440","role":"planner","view":"overview","width":1440,"height":1000,"wait":1.0,
+  "js":"const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();await Supply.ensureData();navigate('sqStock');render();await w(500);sqsSkuDrawer(document.querySelector('tr[data-sqs-row]').dataset.sqsRow);await w(400);"},
+ {"name":"s193-short-1440","role":"planner","view":"overview","width":1440,"height":900,"wait":1.0,
+  "js":"const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();await Supply.ensureData();navigate('sqShort');render();await w(500);"},
+ {"name":"s193-late-1440","role":"planner","view":"overview","width":1440,"height":900,"wait":1.0,
+  "js":"const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();await Supply.ensureData();navigate('sqLate');render();await w(500);"},
+ {"name":"s193-caged-mgr-1440","role":"manager","user":"mgr-mt","view":"overview","width":1440,"height":900,"wait":1.0,
+  "js":"const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();await Supply.ensureData();navigate('sqConsAged');render();await w(500);"},
+ {"name":"s193-all-390","role":"planner","view":"overview","width":390,"height":900,"wait":1.0,
+  "js":"const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();await Supply.ensureData();navigate('sqStock');render();await w(600);"}
+]

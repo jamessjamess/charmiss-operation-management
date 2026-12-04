@@ -1,0 +1,11 @@
+#cr07b-390|390|2026-11-26T03:09:05.670Z|1.9.4
+CR7B-KIND (every order: kind + stage · counts kept · Appendix A)|P|{"width":390,"info":{"before":{"orders":7,"docs":0,"returns":0},"after":{"orders":7,"docs":0,"returns":0},"map":[{"id":"OR-261113-001","kind":"mt-outright","st":1},{"id":"OR-261113-002","kind":"marketplace","st":1},{"id":"OR-261113-003","kind":"tt","st":1},{"id":"OR-261113-004","kind":"marketplace","st":5},{"id":"OR-261113-005","kind":"mt-outright","st":6},{"id":"OR-261113-006","kind":"tt","st":"closed"},{"id":"OR-DEMO-QUOTA","kind":"mt-outright","st":1}]}}
+CR7B-NOPAY (unpaid order drafts + submits · no pay button on list / page / drawer · #payments → all)|P|{"width":390,"info":{"unpaidOK":true,"draft":true,"submit":"pass","stage":2,"list":true,"noPayTab":true,"page":true,"drawer":true,"payTab":"all","legacyCol":true}}
+CR7B-DRAFT (row button · tester price 0 · save / edit / delete · no TRCLOUD command · rights)|P|{"width":390,"info":{"rowBtn":true,"modal":true,"saved":true,"edit":true,"badTester":true,"stage":true,"noQueue":true,"del":true,"financeDenied":true}}
+CR7B-SUBMIT (pass · partly · short · adjust → pass · modal numbers)|P|{"width":390,"info":{"qf":547,"freeNow":544,"noQ":"CM-LP-001","pass":true,"partial":true,"fail":true,"formula":true,"modal":true,"adjustOpens":true,"adjustPass":true,"wait":true}}
+CR7B-STAGE-TABS (9 tabs · stages add up to all · each tab = its orders · 7-kind filter · stage chip)|P|{"width":390,"info":{"n":9,"sum":12,"all":12,"flag":1,"bad":[],"kindSel":true}}
+CR7B-DRAWER (every order · 6 stages · document set · flags · next step)|P|{"width":390,"info":{"n":12,"bad":[],"nextOk":true}}
+CR7B-QUEUE (TRCLOUD numbers · idempotency · 3 retries · stuck → ⚑ → resend · mode audited)|P|{"width":390,"info":{"stage2":true,"plan":"cr7Issue","ok":true,"idem":true,"transient":true,"down":true,"permanent":true,"panel":true,"resent":true,"audit":true,"modeDenied":true}}
+CR7B-HOME-STRIP (stage 1–6 + ⚑ = the tab · My work = my flags)|P|{"width":390,"info":{"bad":[],"mine":["docStuck","waitStock"],"whMine":0}}
+CR7B-MOBILE (390 · orders · drawer · draft · submit result: no sideways scroll)|P|{"width":390,"info":{"overflow":[]}}
+CR7B-CONSOLE|P|{"width":390,"info":{"errors":[]}}

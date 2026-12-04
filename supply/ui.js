@@ -212,7 +212,7 @@
   U.table = function (host, o) {
     const st = TS[o.key] || (TS[o.key] = { sort: o.defaultSort || null, page: 1 });
     const psKey = 'cr5.ps.sup:' + o.key, savedSize = () => { try { return +localStorage.getItem(psKey) || 0; } catch (e) { return 0; } };   // CR-05 G2: 25 / 50 / 100 rows, remembered per table
-    let size = st.size || savedSize() || o.pageSize || 25;
+    let size = st.size || savedSize() || o.pageSize || UI_PAGE.rows;
     function sorted() {
       if (!st.sort) return o.rows.slice();
       const c = o.cols.find(x => x.k === st.sort.key); if (!c) return o.rows.slice();
@@ -226,7 +226,7 @@
       st.page = Math.min(Math.max(1, st.page), pages);
       // CR-01 F3: on phones a card list shows 20 cards + "load more" (same sort / filter); a new row set starts again at 20
       const cards = U.isMobile() && !!o.card;
-      if (cards && st.cardRows !== rows.length) { st.cardRows = rows.length; st.cardN = 25; }   // CR-05 G2: 25 cards a step
+      if (cards && st.cardRows !== rows.length) { st.cardRows = rows.length; st.cardN = UI_PAGE.rows; }   // CR-05 G2: 25 cards a step
       const slice = cards ? rows.slice(0, st.cardN) : rows.slice((st.page - 1) * size, st.page * size);
       let h;
       if (!rows.length) h = U.empty(o.empty || t('empty'), o.emptyHint || '', 'filter');
@@ -243,7 +243,7 @@
       }
       if (cards && rows.length > st.cardN) h += `<div class="pager more"><span>${t('rows_shown', { a: U.n(slice.length), n: U.n(rows.length) })}</span><button type="button" class="btn small" data-more>${t('load_more')}</button></div>`;   // CR-01 F3
       else if (!cards && rows.length > size) h += `<div class="pager"><span>${t('rows_of', { a: U.n((st.page - 1) * size + 1), b: U.n(Math.min(rows.length, st.page * size)), n: U.n(rows.length) })}</span>
-        <span class="pg"><button type="button" class="btn small" data-pg="-1" ${st.page <= 1 ? 'disabled' : ''}>${U.icon('left')}${t('page_prev')}</button><span class="tnum">${st.page} / ${pages}</span><button type="button" class="btn small" data-pg="1" ${st.page >= pages ? 'disabled' : ''}>${t('page_next')}${U.icon('right')}</button></span><label class="c5-size">${t('rows_per_page') === 'rows_per_page' ? '' : t('rows_per_page')}<select data-c5-psize aria-label="rows">${[25, 50, 100].map(x => `<option ${x === size ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;   // CR-05 G2: + rows per page
+        <span class="pg"><button type="button" class="btn small" data-pg="-1" ${st.page <= 1 ? 'disabled' : ''}>${U.icon('left')}${t('page_prev')}</button><span class="tnum">${st.page} / ${pages}</span><button type="button" class="btn small" data-pg="1" ${st.page >= pages ? 'disabled' : ''}>${t('page_next')}${U.icon('right')}</button></span><label class="c5-size">${t('rows_per_page') === 'rows_per_page' ? '' : t('rows_per_page')}<select data-c5-psize aria-label="rows">${UI_PAGE.sizes.map(x => `<option ${x === size ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;   // CR-05 G2: + rows per page
       host.innerHTML = h;
       host.querySelectorAll('th.sort').forEach(th => th.addEventListener('click', () => {
         const k = th.dataset.sort, s = st.sort, num = th.classList.contains('num');
@@ -251,7 +251,7 @@
         st.page = 1; draw();
       }));
       host.querySelectorAll('[data-pg]').forEach(b => b.addEventListener('click', () => { st.page += +b.dataset.pg; draw(); }));
-      host.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => { st.cardN += 25; draw(); }));   // CR-01 F3 · CR-05: + 25
+      host.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => { st.cardN += UI_PAGE.rows; draw(); }));   // CR-01 F3 · CR-05: + 25
       host.querySelectorAll('[data-c5-psize]').forEach(sel => sel.addEventListener('change', () => { size = st.size = +sel.value; try { localStorage.setItem(psKey, sel.value); } catch (e) { /* blocked */ } st.page = 1; draw(); }));   // CR-05 G2
       if (o.onRow) host.querySelectorAll('[data-row]').forEach(el => {
         const r = slice[+el.dataset.row];

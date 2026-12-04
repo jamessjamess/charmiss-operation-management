@@ -1,0 +1,73 @@
+{
+ "level": "suites",
+ "cr": null,
+ "build": "1.9.5",
+ "dir": "uat/headless/20261204-130338-suites",
+ "at": "2026-12-04T13:12:04",
+ "minutes": 8.9,
+ "workers": 4,
+ "passed": 202,
+ "checks": 202,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "cr06-1440": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 123.6,
+   "ready": 4.2,
+   "consoleErrors": 0
+  },
+  "cr06-390": {
+   "status": "PASS",
+   "pass": 17,
+   "of": 17,
+   "sec": 121.8,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "all": {
+   "status": "PASS",
+   "pass": 97,
+   "of": 97,
+   "sec": 504.9,
+   "ready": 4.3,
+   "consoleErrors": 0
+  },
+  "cr05-1440": {
+   "status": "PASS",
+   "pass": 24,
+   "of": 24,
+   "sec": 178.9,
+   "ready": 4.2,
+   "consoleErrors": 0
+  },
+  "cr05-390": {
+   "status": "PASS",
+   "pass": 24,
+   "of": 24,
+   "sec": 165.5,
+   "ready": 4.2,
+   "consoleErrors": 0
+  },
+  "mobile-390": {
+   "status": "PASS",
+   "pass": 11,
+   "of": 11,
+   "sec": 81.2,
+   "ready": 2.8,
+   "consoleErrors": 0
+  },
+  "smoke": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 21.8,
+   "ready": 3.2,
+   "consoleErrors": 0
+  }
+ }
+}

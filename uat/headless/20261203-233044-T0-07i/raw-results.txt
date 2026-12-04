@@ -1,0 +1,41 @@
+#cr07i-1440|1440|2026-11-26T03:00:55.302Z|1.7.9
+CR7I-RMA-REQUIRED (lot + expiry + reason · ≤ shipped · Sales Manager approves · not the requester)|P|{"width":1440,"info":{"noLot":true,"noWhy":true,"over":true,"saved":true,"self":true,"notYet":true,"approved":true,"form":true}}
+CR7I-INSPECT-SHELF (Good ≥ G7 / short → sell fast · Good + Bad = counted · nothing back before the CN)|P|{"width":1440,"info":{"sum":true,"reason":true,"noLot":true,"normal":true,"short":true,"noQuotaYet":true,"g7":146}}
+CR7I-CN-ACTUAL (CN = counted qty · quota back only after receipt + CN · Good → free · short → central · Bad no)|P|{"width":1440,"info":{"cn":true,"qty":true,"amount":true,"free":true,"back":true,"central":true,"flagOff":true,"once":true}}
+CR7I-AUTO-RETURN (bounce opened by the system · no approval · lots from picking · CN type bounce)|P|{"width":1440,"info":{"auto":true,"flag":true,"qty":true,"cn":true}}
+CR7I-IV-FIX (CN → held as Q-locked → new IV → Q-used · difference free · not after goods out)|P|{"width":1440,"info":{"used":true,"noChange":true,"more":true,"out":true,"held":true,"sweepKeeps":true,"done":true,"iv":["IV-261126-0006","IV-261126-0008"]}}
+CR7I-CN-TYPES (3 types · cancel / fix IV not inspected and not a return · CN list tab)|P|{"width":1440,"info":{"typed":true,"three":true,"cancel":true,"fix":true,"noInspect":true,"page":true,"layout":true}}
+CR7I-CONSIGN-NOCN (no RMA / CN for consignment · bounce received, never credited · read-only row)|P|{"width":1440,"info":{"pair":true,"kind":true,"noRma":true,"received":true,"refused":true,"ui":true}}
+CR7I-PIPELINE (RMA not in + bounce in transit + short Good · sell-by · total = sources · export)|P|{"width":1440,"info":{"rma":true,"bounce":true,"short":true,"notCredited":true,"total":true,"page":true,"layout":true,"rows":3,"sum":5}}
+CR7I-FEED (cn_type · lot · expiry · cancel / fix-IV CN not sent · short Good = Good)|P|{"width":1440,"info":{"rma":true,"bounce":true,"noCancel":true,"shortGood":true}}
+CR7I-INVARIANT (approved = free + reserved + locked + used)|P|{"width":1440,"info":{"bad":[]}}
+CR7I-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#cr07i-390|390|2026-11-26T03:00:55.223Z|1.7.9
+CR7I-RMA-REQUIRED (lot + expiry + reason · ≤ shipped · Sales Manager approves · not the requester)|P|{"width":390,"info":{"noLot":true,"noWhy":true,"over":true,"saved":true,"self":true,"notYet":true,"approved":true,"form":true}}
+CR7I-INSPECT-SHELF (Good ≥ G7 / short → sell fast · Good + Bad = counted · nothing back before the CN)|P|{"width":390,"info":{"sum":true,"reason":true,"noLot":true,"normal":true,"short":true,"noQuotaYet":true,"g7":146}}
+CR7I-CN-ACTUAL (CN = counted qty · quota back only after receipt + CN · Good → free · short → central · Bad no)|P|{"width":390,"info":{"cn":true,"qty":true,"amount":true,"free":true,"back":true,"central":true,"flagOff":true,"once":true}}
+CR7I-AUTO-RETURN (bounce opened by the system · no approval · lots from picking · CN type bounce)|P|{"width":390,"info":{"auto":true,"flag":true,"qty":true,"cn":true}}
+CR7I-IV-FIX (CN → held as Q-locked → new IV → Q-used · difference free · not after goods out)|P|{"width":390,"info":{"used":true,"noChange":true,"more":true,"out":true,"held":true,"sweepKeeps":true,"done":true,"iv":["IV-261126-0006","IV-261126-0008"]}}
+CR7I-CN-TYPES (3 types · cancel / fix IV not inspected and not a return · CN list tab)|P|{"width":390,"info":{"typed":true,"three":true,"cancel":true,"fix":true,"noInspect":true,"page":true,"layout":true}}
+CR7I-CONSIGN-NOCN (no RMA / CN for consignment · bounce received, never credited · read-only row)|P|{"width":390,"info":{"pair":true,"kind":true,"noRma":true,"received":true,"refused":true,"ui":true}}
+CR7I-PIPELINE (RMA not in + bounce in transit + short Good · sell-by · total = sources · export)|P|{"width":390,"info":{"rma":true,"bounce":true,"short":true,"notCredited":true,"total":true,"page":true,"layout":true,"rows":3,"sum":5}}
+CR7I-FEED (cn_type · lot · expiry · cancel / fix-IV CN not sent · short Good = Good)|P|{"width":390,"info":{"rma":true,"bounce":true,"noCancel":true,"shortGood":true}}
+CR7I-INVARIANT (approved = free + reserved + locked + used)|P|{"width":390,"info":{"bad":[]}}
+CR7I-CONSOLE|P|{"width":390,"info":{"errors":[]}}
+#smoke|1440|2026-11-26T03:00:52.158Z|1.7.9
+SUP-ANCHOR|P|{"selfCheck":"refs:PASS outright:PASS negative:PASS reconcile:PASS lots:PASS wh_flow:PASS abc:PASS wms:PASS delivered:PASS quota_ops:PASS so_keys:PASS","diff":[],"got":{"stockValue":50091183,"whV":39518371,"consV":10572812,"units":"514864/136418/651282","doc":73,"sellThrough":17.8,"status":"7/2/9/98/4/+7","risk3M":"547597/4489","recall":"519974/11/7194","quotaFit":"92/107/116","mape":13.5,"bias":-4.2,"fill":93.1,"achMTD":94.1}}
+OPS-GATE-director|P|{"denied":"","broken":[]}
+OPS-GATE-mgr-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-sa-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-admin|P|{"denied":"","broken":[]}
+OPS-GATE-finance|P|{"denied":"ecommerce,customers","broken":[]}
+OPS-GATE-warehouse|P|{"denied":"ecommerce,customers,soRequests,reports","broken":[]}
+OPS-GATE-planner|P|{"denied":"ecommerce,customers,stockoverview,soRequests","broken":[]}
+// time|cr07i-1440|0.4 min|PASS
+// time|cr07i-390|0.4 min|PASS
+// time|smoke|0.4 min|PASS
+// total|1.0 min

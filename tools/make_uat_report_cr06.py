@@ -15,7 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 def load(path):
     out, cur = {}, None
     for line in io.open(path, encoding='utf-8').read().splitlines():
-        if not line.strip():
+        if not line.strip() or line.startswith('//'):   # CR-07-0: tools/uat-headless.py adds '// time|…' lines at the end
             continue
         if line.startswith('#'):
             k, w, at, build = (line[1:].split('|') + ['', '', ''])[:4]
@@ -76,17 +76,21 @@ with io.open(os.path.join(OUT, 'UAT-all-cases.csv'), 'w', encoding='utf-8-sig', 
 with io.open(os.path.join(OUT, 'open-issues.csv'), 'w', encoding='utf-8-sig', newline='') as f:
     w = csv.writer(f); w.writerow(['id', 'area', 'item', 'note']); [w.writerow(x) for x in OPEN]
 
-# before / after pairs: uat/CR-06-screenshots/<nn>-<page>-<width>-before.jpg / -after.jpg
-sd, pairs = os.path.join(ROOT, 'uat', 'CR-05-screenshots'), {}
+# gallery: uat/CR-06-screenshots/<nn>-<what>-<width>.jpg (menu-<profile> · drawer-order · sku360 · menu-folded · chart …)
+WHAT = {'menu': 'เมนู', 'drawer-order': 'Drawer ออเดอร์', 'sku360': 'SKU 360', 'menu-folded': 'เมนูพับ (DC-17)', 'chart-fills-card': 'กราฟเต็มการ์ด (DC-19)', 'sku-bars-fill-card': 'กราฟ SKU ขาดรายสัปดาห์ (DC-19)', 'menu-admin-all': 'Admin เห็นทุกหน้า (DC-18)'}
+sd, shots = os.path.join(ROOT, 'uat', 'CR-06-screenshots'), []
 if os.path.isdir(sd):
     for fn in sorted(os.listdir(sd)):
         if not fn.lower().endswith(('.jpg', '.png')): continue
-        base = os.path.splitext(fn)[0]
-        k, side = (base.rsplit('-', 1) + [''])[:2]
-        if side not in ('before', 'after'): k, side = base, 'after'
-        pairs.setdefault(k, {})[side] = '../CR-05-screenshots/' + fn
+        parts = os.path.splitext(fn)[0].split('-')[1:]
+        width = parts.pop() if parts and parts[-1].isdigit() else ''
+        name = '-'.join(parts)
+        label = WHAT.get(name) or (('เมนู · ' + name[5:]) if name.startswith('menu-') else name)
+        shots.append({'src': '../CR-06-screenshots/' + fn, 'label': label + (' · %spx' % width if width else ''), 'w': width})
 acc_rows = []
 ap = os.path.join(OUT, 'raw', 'access-table.txt')
+if not os.path.exists(ap):   # CR-07-0: a headless run keeps it next to raw-results.txt (<run>/raw/access-table.txt)
+    ap = os.path.join(os.path.dirname(os.path.abspath(SRC)), 'raw', 'access-table.txt')
 if os.path.exists(ap):
     acc_rows = [l.split('|') for l in io.open(ap, encoding='utf-8').read().splitlines() if l.count('|') == 4]
     with io.open(os.path.join(OUT, 'access-before-after.csv'), 'w', encoding='utf-8-sig', newline='') as f:
@@ -99,6 +103,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1
 .pass{color:#067647;font-weight:700}.fail{color:#b42318;font-weight:700}.muted{color:#5b6b82}code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:12.5px}
 td.d{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#475467;word-break:break-all;max-width:560px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}.pair figure{margin:0;background:#fff;border:1px solid #dce4ef;border-radius:10px;padding:8px}.pair img{width:100%;border-radius:6px;display:block}.pair figcaption{font-size:12px;color:#5b6b82;margin-top:4px}.pair.narrow{grid-template-columns:repeat(2,minmax(0,280px))}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:10px 0 18px}.gal figure{margin:0;background:#fff;border:1px solid #dce4ef;border-radius:10px;padding:8px}.gal img{width:100%;border-radius:6px;display:block}.gal figcaption{font-size:12px;color:#5b6b82;margin-top:4px}
 @media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pair,.pair.narrow{grid-template-columns:1fr}}"""
 h = ['<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CR-06 UAT · Charmiss Operations Management v1.6.0</title><style>%s</style></head><body><main>' % css]
 h.append('<h1>CR-06 UAT — Charmiss Operations Management v1.6.0</h1><p class="muted">เมนูตาม Journey · ชื่อหน้าใหม่ · รวมหน้าที่ซ้ำ · Data Management · %s · build <code>%s</code> · %s</p>' % (e(summary['dataset']), e(build), DATE))
@@ -114,12 +119,12 @@ for key, title in SUITES:
     h.append('<h2>%s</h2><section><p class="muted">รันเมื่อ %s · Viewport %spx</p><table><thead><tr><th style="width:34%%">Case</th><th>ผล</th><th>รายละเอียด</th></tr></thead><tbody>%s</tbody></table></section>' % (
         e(title), e(str(s.get('at', ''))[:19].replace('T', ' ')), e(str(s.get('width', ''))),
         ''.join('<tr><td>%s</td><td class="%s">%s</td><td class="d">%s</td></tr>' % (e(r['id']), r['status'].lower(), r['status'], e(r['detail'])) for r in rs)))
-if pairs:
-    h.append('<h2>ภาพเมนูทุกบทบาท · Drawer ออเดอร์ / SKU 360</h2><section><p class="muted">Integrated demo · เดสก์ท็อป 1440px และมือถือ 390px</p>')
-    for k in sorted(pairs):
-        p = pairs[k]
-        figs = ''.join('<figure><a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>%s</figcaption></figure>' % (e(p[s]), e(p[s]), e(k + ' ' + s), 'ก่อน' if s == 'before' else 'หลัง') for s in ('before', 'after') if s in p)
-        h.append('<h3 style="font-size:15px;margin:14px 0 4px">%s</h3><div class="pair%s">%s</div>' % (e(k), ' narrow' if '-390' in k else '', figs))
+if shots:
+    fig = lambda s: '<figure><a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>%s</figcaption></figure>' % (e(s['src']), e(s['src']), e(s['label']), e(s['label']))
+    h.append('<h2>ภาพเมนูทุกบทบาท · Drawer ออเดอร์ / SKU 360</h2><section><p class="muted">Integrated demo · เดสก์ท็อป 1440px และมือถือ 390px · กดภาพเพื่อดูขนาดเต็ม</p>')
+    h.append('<h3 style="font-size:15px;margin:14px 0 4px">เมนูทุกบทบาท · เดสก์ท็อป (ถ่ายที่ 800px ให้เห็นรายการครบในภาพเดียว — แถบเมนูเดียวกับ 1440px)</h3><div class="gal">%s</div>' % ''.join(fig(s) for s in shots if s['w'] == '800'))
+    h.append('<h3 style="font-size:15px;margin:14px 0 4px">เมนูทุกบทบาท · Drawer ออเดอร์ / SKU 360 · มือถือ 390px</h3><div class="gal">%s</div>' % ''.join(fig(s) for s in shots if s['w'] == '390'))
+    h.append('<h3 style="font-size:15px;margin:14px 0 4px">Drawer ออเดอร์ / SKU 360 · เมนูพับ · กราฟเต็มการ์ด · เดสก์ท็อป 1440px</h3><div class="pair">%s</div>' % ''.join(fig(s) for s in shots if s['w'] not in ('800', '390')))
     h.append('</section>')
 if acc_rows:
     profs = list(dict.fromkeys(r[0] for r in acc_rows)); views = list(dict.fromkeys(r[1] for r in acc_rows)); cell = {(r[0], r[1]): r for r in acc_rows}

@@ -1,0 +1,52 @@
+{
+ "level": "shots",
+ "cr": null,
+ "build": "1.7.2",
+ "dir": "uat/CR-07b/shots",
+ "at": "2026-12-03T20:37:30",
+ "minutes": 0.2,
+ "workers": 4,
+ "passed": 0,
+ "checks": 0,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "orders-stage-390": {
+   "status": "PASS",
+   "file": "uat\\CR-07b\\shots\\shots\\orders-stage-390.png",
+   "consoleErrors": 0
+  },
+  "orders-stage-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07b\\shots\\shots\\orders-stage-1440.png",
+   "consoleErrors": 0
+  },
+  "submit-short-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07b\\shots\\shots\\submit-short-1440.png",
+   "consoleErrors": 0
+  },
+  "drawer-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07b\\shots\\shots\\drawer-1440.png",
+   "consoleErrors": 0
+  },
+  "submit-short-390": {
+   "status": "PASS",
+   "file": "uat\\CR-07b\\shots\\shots\\submit-short-390.png",
+   "consoleErrors": 0
+  },
+  "drawer-390": {
+   "status": "PASS",
+   "file": "uat\\CR-07b\\shots\\shots\\drawer-390.png",
+   "consoleErrors": 0
+  },
+  "draft-1440": {
+   "status": "PASS",
+   "file": "uat\\CR-07b\\shots\\shots\\draft-1440.png",
+   "consoleErrors": 0
+  }
+ }
+}

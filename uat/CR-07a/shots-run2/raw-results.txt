@@ -1,0 +1,4 @@
+
+// time|rights-director-1440|0.0 min|PASS
+// time|limits-director-1440|0.0 min|PASS
+// total|0.2 min

@@ -1,0 +1,9 @@
+
+// time|cycle-390|0.0 min|PASS
+// time|batch-1440|0.0 min|PASS
+// time|cycle-1440|0.0 min|PASS
+// time|batch-modal-1440|0.0 min|PASS
+// time|stage-1440|0.0 min|PASS
+// time|tabs-390|0.0 min|PASS
+// time|nonsale-1440|0.0 min|PASS
+// total|0.4 min

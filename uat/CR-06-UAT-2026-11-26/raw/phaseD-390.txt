@@ -1,4 +1,4 @@
-#phaseD-390|390|2026-11-26T04:04:58.974Z|1.6.0
+#phaseD-390|390|2026-11-26T04:44:06.676Z|1.6.0
 SUP-F1-CARD|P|{"card":"Quota Achievement MTD   94.1%   Sales In 180,046 / Quota 191,330 ชิ้น · สัปดาห์นี้ 48.1%   ▼ 17.7 pp   เทียบ MTD วันเดียวกันของเดือนก่อน","mtd":94.1,"prevMtd":111.77}
 SUP-F1-TABLE (mobile)|P|{"pairs":953,"mismatch":0}
 SUP-F1-REPORT|P|{}

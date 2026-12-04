@@ -1,5 +1,7 @@
 /* pages/calendar.js — ของเข้า & CN Calendar: PO จะเข้าเมื่อไร CN จะคืนเมื่อไร
-   Row 1: 4 KPI · Row 2: month calendar (phone = list by day) | the chosen day · Row 3: PO timeline (Order → ETA, Delayed red) · Row 4: PO / CN table */
+   Row 1: 4 KPI · Row 2: month calendar (phone = list by day) | the chosen day · Row 3: PO timeline (Order → ETA, Delayed red) · Row 4: PO / CN table
+   v1.9.11 (asked 4 Dec 2026): the page is "PO ขาเข้า" — the first tab of PO Supplier และ CN; every CN part (KPI · calendar · list) moved to the
+   CN tab (ops-cn.js: CN รับคืนจากคู่ค้า). KPI 2 = PO due in the next 14 days. */
 (function (global) {
   'use strict';
   const t = global.St;   // CR-01: Supply translator (the global `t` belongs to the Ops shell)
@@ -19,16 +21,16 @@
       const until = t('until', { d: U.date(I.hEnd - 1) });
       html += `<div class="kpis k4">
         ${Pages.kpiCard(t('k_po_in', { h: M.h + 'M' }), t('k_po_in_tip', { h: M.h + 'M' }), U.money(k.poV), t('k_sub_po_in', { n: U.n(k.poN), q: U.n(k.poQty) }), '', until)}
-        ${Pages.kpiCard(t('k_cn_in', { h: M.h + 'M' }), t('k_cn_in_tip', { h: M.h + 'M' }), `${U.n(k.cnQty)}<small>${t('u_qty')}</small>`, t('k_sub_cn_in', { n: U.n(k.cnN), g: U.n(k.cnGood), b: U.n(k.cnBad), v: U.moneyShort(k.cnBadV) }), '', until)}
+        ${(() => { const s14 = I.po.filter(p => p.open && p.day >= as && p.day < as + 14); return Pages.kpiCard(t('k_po_soon'), t('k_po_soon_tip'), `${U.n(s14.length)}<small>PO</small>`, t('k_sub_po_soon', { q: U.n(s14.reduce((a, p) => a + p.qty, 0)), v: U.moneyShort(s14.reduce((a, p) => a + p.value, 0)) }), '', t('until', { d: U.date(as + 13) })); })()}
         ${Pages.kpiCard(t('k_delay'), t('k_delay_tip'), `${U.n(k.delayN)}<small>PO</small>`, t('k_sub_delay', { v: U.money(k.delayV), q: U.n(k.delayQty) }), '', t('asof_note', { d: U.date(as) }))}
         ${Pages.kpiCard(t('k_ontime'), t('k_ontime_tip', { d: S.onTimeDays }), U.pct(k.onTime, 1), t('k_sub_ontime', { ok: U.n(k.onTimeOk), n: U.n(k.onTimeN), d: S.onTimeDays }), Pages.delta(k.onTime, k.onTimePrev, 'pp', 'up'), t('vs_prev_90', { d: S.onTimeDays }))}
       </div>`;
 
       // ---------- Row 2: calendar + day
-      ui.calShow = ui.calShow || 'all';
+      ui.calShow = 'po';   // v1.9.11: PO only (CN → the CN tab)
       const mk = ui.calMonth || Calc.monthKey(as);
       const m0 = Calc.dn(mk + '-01'), m1 = Calc.addMonths(m0, 1);
-      const evs = I.po.concat(I.cn).filter(e => (ui.calShow === 'all' || ui.calShow === e.type) && e.day >= m0 && e.day < m1);
+      const evs = I.po.filter(e => e.day >= m0 && e.day < m1);
       const byDay = Calc.eventsByDay(evs);
       if (ui.calDay == null || ui.calDay < m0 || ui.calDay >= m1) {
         const days = [...byDay.keys()].sort((a, b) => a - b);
@@ -36,9 +38,9 @@
       }
       const [y, m] = mk.split('-');
       const c = Charts.col();
-      const legend = `<span><i style="background:${c.po}"></i>${t('l_po_open')}</span><span><i style="background:${c.status.stockout}"></i>${t('l_po_delay')}</span><span><i style="background:${c.anchor}"></i>${t('l_po_rec')}</span><span><i style="background:${c.cn}"></i>${t('l_cn')}</span>`;
+      const legend = `<span><i style="background:${c.po}"></i>${t('l_po_open')}</span><span><i style="background:${c.status.stockout}"></i>${t('l_po_delay')}</span><span><i style="background:${c.anchor}"></i>${t('l_po_rec')}</span>`;
       const calTools = `<button type="button" class="icon-btn" data-cal="-1" aria-label="${t('prev_month')}">${U.icon('left')}</button><b class="cal-m">${I18N.monthLong(+m - 1)} ${y}</b>
-        <button type="button" class="icon-btn" data-cal="1" aria-label="${t('next_month')}">${U.icon('right')}</button>${U.seg('calShow', [['all', t('all')], ['po', 'PO'], ['cn', 'CN']], ui.calShow)}`;
+        <button type="button" class="icon-btn" data-cal="1" aria-label="${t('next_month')}">${U.icon('right')}</button>`;
       html += `<div class="grid2">
         ${Charts.card({ id: 'cal', title: t('c_cal'), tip: t('c_cal_tip'), tools: calTools, legend, body: `<div id="calHost">${U.isMobile() ? calList(byDay, as) : calGrid(m0, m1, byDay, as, ui.calDay)}</div>` })}
         <section class="card" id="card-day"><div class="card-head"><h3>${t('c_day', { d: U.date(ui.calDay) })}</h3></div>${dayList(byDay.get(ui.calDay), as)}</section>
@@ -52,16 +54,15 @@
         legend: gLegend, body: `<div id="ganttHost">${gantt(gRows, as, ui.ganttAll)}</div>` });
 
       // ---------- Row 4: PO / CN table
-      ui.evTab = ui.evTab || 'po'; ui.evOpen = ui.evOpen || 'open';
-      const list = (ui.evTab === 'po' ? I.po : I.cn).filter(e => ui.evOpen === 'all' || e.open);
-      html += `<section class="card" style="margin-top:16px"><div class="card-head"><h3>${t('c_evtable')}</h3><div class="card-tools">
-        ${U.seg('evTab', [['po', 'PO · ' + U.n(I.po.filter(e => ui.evOpen === 'all' || e.open).length)], ['cn', 'CN · ' + U.n(I.cn.filter(e => ui.evOpen === 'all' || e.open).length)]], ui.evTab)}
+      ui.evTab = 'po'; ui.evOpen = ui.evOpen || 'open';   // v1.9.11: PO only
+      const list = I.po.filter(e => ui.evOpen === 'all' || e.open);
+      html += `<section class="card" style="margin-top:16px"><div class="card-head"><h3>${t('c_potable')} <span class="chip">${U.n(list.length)}</span></h3><div class="card-tools">
         ${U.seg('evOpen', [['open', t('f_open')], ['all', t('f_all')]], ui.evOpen)}
         <button type="button" class="btn small" id="evXlsx">${U.icon('download')}${t('export_xlsx')}</button></div></div><div id="evHost"></div></section>`;
       main.innerHTML = html;
 
       Charts.bind('cal', { title: t('c_cal'), filename: 'calendar-' + mk, legendHTML: legend,
-        table: () => ({ cols: [t('col_date'), 'PO', 'PO ' + t('u_qty'), 'CN', 'CN ' + t('u_qty')], rows: [...byDay.entries()].sort((a, b) => a[0] - b[0]).map(([d, x]) => [U.date(d), x.po.length, Math.round(x.poQty), x.cn.length, Math.round(x.cnQty)]) }),
+        table: () => ({ cols: [t('col_date'), 'PO', 'PO ' + t('u_qty')], rows: [...byDay.entries()].sort((a, b) => a[0] - b[0]).map(([d, x]) => [U.date(d), x.po.length, Math.round(x.poQty)]) }),
         renderBig: box => { box.innerHTML = calGrid(m0, m1, byDay, as, ui.calDay); box.style.overflow = 'auto'; } });
       Charts.bind('gantt', { title: t('c_gantt'), filename: 'po-timeline',
         table: () => ({ cols: ['PO', t('col_sku'), t('col_qty'), t('col_order'), t('col_eta'), t('col_status')], rows: gRows.map(p => [p.no, p.sku, p.qty, Calc.iso(p.order), Calc.iso(p.eta), p.status]) }),

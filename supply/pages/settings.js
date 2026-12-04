@@ -8,7 +8,7 @@
   const GROUPS = [
     ['set_g_stock', [['overstockDoc', 'days'], ['reorderWindow', 'days'], ['coverDays', 'days'], ['projectionDays', 'days']]],
     ['set_g_expiry', [['expiryWindow', 'days']]],
-    ['set_g_quota', [['fitHigh', '%'], ['fitLow', '%']]],
+    ['set_g_quota', [['fitHigh', '%'], ['fitLow', '%'], ['paceFast', 'pt'], ['paceSlow', 'pt']]],   // CR-08 A4: sold % of forecast vs elapsed % of the cycle
     ['set_g_consign', [['consignDocHigh', 'days'], ['consignDocLow', 'days'], ['stLowW', '%'], ['stLowM', '%'], ['cnKeepDays', 'days']]],
     ['set_g_inbound', [['onTimeDays', 'days']]],
     ['set_g_cr03', [['staleW', 'w'], ['soCompleteW', 'w'], ['soLateDay', 'd']]],   // CR-03 R1 thresholds
@@ -17,7 +17,7 @@
     ['set_g_fva', [['tsLimit', 'ts'], ['fvaNegM', 'm']]],   // CR-03 R6
     ['set_g_sop', [['planLockDay', 'dom'], ['sopMoveDays', 'days']]]   // CR-03 R7 (A6)
   ];
-  const UNIT = u => ({ '%': '%', w: t('weeks_u'), d: t('day_u'), cv: 'CV', u: t('u_unit'), n: t('times_u'), x: t('x_cycle'), m: t('months_u'), ts: '', dom: t('dom_u') })[u] ?? t('days');   // CR-03
+  const UNIT = u => ({ '%': '%', pt: t('pt_u'), w: t('weeks_u'), d: t('day_u'), cv: 'CV', u: t('u_unit'), n: t('times_u'), x: t('x_cycle'), m: t('months_u'), ts: '', dom: t('dom_u') })[u] ?? t('days');   // CR-03
   const SL_ROWS = ['A', 'B', 'C'], SL_COLS = ['X', 'Y', 'Z'];   // CR-03 R4: service level table
   const OO_TYPES = ['pr', 'sample', 'internal', 'writeoff', 'other'];   // CR-03 R2
   const errText = e => {

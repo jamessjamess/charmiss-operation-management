@@ -1,0 +1,2 @@
+#cr07g-1440|1440|2026-11-26T03:00:36.451Z|1.7.7
+CRASH|F|{"info":"TypeError: global.opsDay is not a function\n    at Object.cr07g (http://127.0.0.1:56741/tools/uat-cr07.js?v=1795662032453:755:24)\n    at async Object.run (http://127.0.0.1:56741/tools/uat-run.js?t=1795662032377:16:17)"}
