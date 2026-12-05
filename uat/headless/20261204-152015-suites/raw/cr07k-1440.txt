@@ -1,7 +1,0 @@
-#cr07k-1440|1440|2026-11-26T03:00:28.005Z|1.9.11
-CR7K-MENU-ORDER (17 accounts · K1 order · only pages with the right · สต็อกและ Quota group · WMS stock in Supply)|P|{"width":1440,"info":{"bad":[],"director":{"id":"director","ok":true,"o2c":"orders orderEntry poTicket workQueue reviewQueue","quota":"sqStock,allocation,sqCount","flags":{"order":true,"seen":true,"old":true,"quota":true,"wms":true}}}}
-CR7K-REDIRECT (#payments · #shipping → Stage 4 · #soRequests → old SO tab · old ids open)|P|{"width":1440,"info":{"pay":true,"ship":true,"so":true,"legN":0,"ids":true}}
-CR7K-CONNECTIONS (6 systems × 4 modes · flag on the order at once · resend)|P|{"width":1440,"info":{"cn":{"six":true,"selects":true,"layout":true,"matrix":true,"ssoRow":true},"md":[],"tr":{"stuck":true,"row":true,"resend":true,"transient":true,"slow":true},"wm":{"stuck":true,"resend":true},"sp":{"stuck":true,"resend":true},"tk":{"stuck":true,"resend":true},"pf":{"stuck":true,"list":true,"resend":true},"so":{"refused":true,"admin":true}}}
-CR7K-RECON (clean = 0 · OMS change → quantity difference · fix recorded · Admin / Account only)|P|{"width":1440,"info":{"clean":true,"found":true,"ui":true,"noNote":true,"fix":true,"denied":true,"first":[],"second":[{"no":"IV261100007","kind":"qty","erp":2,"oms":3,"orderId":"OR261100009","id":"RC-IV261100007","fixed":{"by":"finance","at":1795662026987,"note":"UAT แก้จำนวนใน OMS"}}]}}
-CR7K-INVARIANT (approved = free + reserved + locked + used)|P|{"width":1440,"info":{"bad":[]}}
-CR7K-CONSOLE|P|{"width":1440,"info":{"errors":[]}}

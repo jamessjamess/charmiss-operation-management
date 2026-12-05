@@ -1,7 +1,0 @@
-
-// time|shipping-390|0.0 min|PASS
-// time|shipping-1440|0.0 min|PASS
-// time|drawer-docset-390|0.0 min|PASS
-// time|drawer-docset-1440|0.0 min|PASS
-// time|documents-docset-1440|0.0 min|PASS
-// total|0.3 min

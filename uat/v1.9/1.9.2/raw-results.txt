@@ -1,8 +1,0 @@
-
-// time|s192-poticket-list-1440|0.0 min|PASS
-// time|s192-entry-ns-1440|0.0 min|PASS
-// time|s192-poticket-paper-1440|0.0 min|PASS
-// time|s192-entry-1440|0.0 min|PASS
-// time|s192-orders-tabs-1440|0.0 min|PASS
-// time|s192-poticket-paper-390|0.0 min|PASS
-// total|0.5 min

@@ -1,4 +1,0 @@
-#cr08-1440|1440|2026-11-26T03:00:37.097Z|1.9.11
-CRASH|F|{"info":"TypeError: Cannot set properties of undefined (setting 'tab')\n    at page (http://127.0.0.1:62140/tools/uat-cr08.js?v=1795662035141:10:82)\n    at Object.cr08 (http://127.0.0.1:62140/tools/uat-cr08.js?v=1795662035141:17:50)\n    at async Object.run (http://127.0.0.1:62140/tools/uat-run.js?t=1795662035020:16:17)"}
-// time|cr08-1440|0.1 min|FAIL
-// total|0.6 min

@@ -1,2 +1,0 @@
-#cr07k-1440|1440|2026-11-26T03:00:36.776Z|1.7.11
-CRASH|F|{"info":"TypeError: global.canViewEcom is not a function\n    at http://127.0.0.1:56307/tools/uat-cr07.js?v=1795662033795:1095:212\n    at Array.every (<anonymous>)\n    at Object.cr07k (http://127.0.0.1:56307/tools/uat-cr07.js?v=1795662033795:1095:123)\n    at async Object.run (http://127.0.0.1:56307/tools/uat-run.js?t=1795662033741:16:17)"}

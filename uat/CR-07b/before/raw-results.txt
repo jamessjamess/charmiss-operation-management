@@ -1,6 +1,0 @@
-
-// time|before-orders-1440|0.0 min|PASS
-// time|before-orders-390|0.0 min|PASS
-// time|before-drawer-390|0.0 min|PASS
-// time|before-drawer-1440|0.0 min|PASS
-// total|0.2 min

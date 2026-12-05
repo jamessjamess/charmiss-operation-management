@@ -1,9 +1,0 @@
-#cr07e-390|390|2026-11-26T03:07:35.497Z|1.7.5
-CR7E-AUTO (synced order → Draft SO + Submit + approved by the system · SO · locked · stage 3)|P|{"width":390,"info":{"sync":true,"kind":true,"so":true,"stage3":true,"locked":true,"auto":true,"system":true}}
-CR7E-CHAT (Admin Ecom Submit → approved automatically like the web)|P|{"width":390,"info":{"submit":true,"auto":true,"so":true,"stage3":true,"locked":true}}
-CR7E-EXCEPTION (address · > 20,000 · new customer > 5,000 · Submit short → exceptions tab with the reason · approve · fix)|P|{"width":390,"info":{"addr":true,"big":true,"new":true,"short":true,"noDoc":true,"tab":true,"inQueue":true,"reasonUI":true,"layout":true,"approve":true,"fixed":true,"noReject":true}}
-CR7E-IV (Account IV after SO · batch · quota used at IV)|P|{"width":390,"info":{"inQ":true,"count":true,"invoice":true,"used":true,"stage4":true,"left":true}}
-CR7E-MARKETPLACE (no Draft · held at once · over quota allowed and shown · grey row · source filter · used at goods out)|P|{"width":390,"info":{"sync":true,"kind":true,"noDraft":true,"held":true,"over":true,"atp":true,"label":true,"overRow":true,"filter":true,"grey":true,"overUI":true,"used":true}}
-CR7E-PUBLISH (published = free quota · Marketplace = min(free, stock))|P|{"width":390,"info":{"web":true,"shopee":true,"published":true,"page":true}}
-CR7E-INVARIANT (approved = free + reserved + locked + used)|P|{"width":390,"info":{"bad":[]}}
-CR7E-CONSOLE|P|{"width":390,"info":{"errors":[]}}

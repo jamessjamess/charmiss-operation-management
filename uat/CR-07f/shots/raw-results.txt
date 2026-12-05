@@ -1,7 +1,0 @@
-
-// time|nonsale-390|0.0 min|PASS
-// time|review-nonsale-390|0.0 min|PASS
-// time|nonsale-1440|0.0 min|PASS
-// time|review-nonsale-1440|0.0 min|PASS
-// time|issue-form-1440|0.0 min|PASS
-// total|0.2 min

@@ -1,7 +1,0 @@
-
-// time|cancel-modal-390|0.0 min|PASS
-// time|cancel-modal-1440|0.0 min|PASS
-// time|drawer-cancel-390|0.0 min|PASS
-// time|drawer-cancel-1440|0.0 min|PASS
-// time|review-cancel-1440|0.0 min|PASS
-// total|0.3 min

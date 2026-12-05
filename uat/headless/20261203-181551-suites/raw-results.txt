@@ -1,3 +1,0 @@
-
-// time|watchdog-probe|0.0 min|TIMEOUT
-// total|1.0 min

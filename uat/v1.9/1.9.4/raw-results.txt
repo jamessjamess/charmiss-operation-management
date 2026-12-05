@@ -1,9 +1,0 @@
-
-// time|s194-ship-1440|0.0 min|PASS
-// time|s194-ship-dn-1440|0.0 min|PASS
-// time|s194-ship-label-1440|0.0 min|PASS
-// time|s194-ship-pick-1440|0.0 min|PASS
-// time|s194-entry-1440|0.0 min|PASS
-// time|s194-ship-390|0.0 min|PASS
-// time|s194-ship-track-1440|0.0 min|PASS
-// total|0.3 min

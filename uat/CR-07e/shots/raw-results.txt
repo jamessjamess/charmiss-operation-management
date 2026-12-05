@@ -1,8 +1,0 @@
-
-// time|online-exceptions-390|0.0 min|PASS
-// time|online-exceptions-1440|0.0 min|PASS
-// time|ecommerce-390|0.0 min|PASS
-// time|ecommerce-1440|0.0 min|PASS
-// time|orders-marketplace-1440|0.0 min|PASS
-// time|store-quota-1440|0.0 min|PASS
-// total|0.3 min
