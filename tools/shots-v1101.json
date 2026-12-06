@@ -1,0 +1,20 @@
+[
+ {
+  "name": "cr08-overview-1440",
+  "role": "planner",
+  "view": "overview",
+  "width": 1440,
+  "height": 1300,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!supReady();k++)await w(100);navigate('allocation');render();await w(300);Q8.exp.add(q8Model().rows[0].sku);render();await w(300);"
+ },
+ {
+  "name": "cr08-set-1440",
+  "role": "planner",
+  "view": "overview",
+  "width": 1440,
+  "height": 1300,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!supReady();k++)await w(100);navigate('allocation');Q8.tab='req';render();await w(300);document.querySelector('[data-q8=suggest]').click();await w(400);const b=q8Draft();const M=q8Model();const s=b.ids.find(x=>q8Info(b,x,M).changed);Q8.pg.exp=s;render();await w(300);"
+ }
+]
