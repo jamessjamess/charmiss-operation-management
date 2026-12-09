@@ -6,19 +6,21 @@
    Each tab is still its own page (same address, same rights, same links from other pages): the menu shows one entry per group — the first
    tab the user may open — the page title is the group's, and a tab bar under the title moves between them. A tab the user may not open is
    not shown; a group with one tab left shows no tab bar. */
-Object.assign(dict.th,{hubStock:'จัดการสต็อก (คลัง + ฝากขาย)',hubCatalog:'สินค้า',hubCustomers:'ลูกค้า',hubImport:'นำเข้าข้อมูล (Import data)',hubM_sqStock:'จัดการสต็อก',hubM_catalog:'สินค้า',hubM_customers:'ลูกค้า',hubM_supIntake:'นำเข้าข้อมูล',
- hubT_sqStock:'งานสต็อก',hubT_supStock:'สต็อกรวม & Projection',hubT_catalog:'รายการสินค้า',hubT_sqReview:'ทบทวนสถานะสินค้า',
+Object.assign(dict.th,{hubStock:'จัดการ Stock',hubCatalog:'สินค้า',hubCustomers:'ลูกค้า',hubImport:'นำเข้าข้อมูล (Import data)',hubM_sqStock:'จัดการ Stock',hubM_catalog:'สินค้า',hubM_customers:'ลูกค้า',hubM_supIntake:'นำเข้าข้อมูล',
+ hubT_sqStock:'สต็อกคลังสินค้า',hubT_sqsCons:'สต็อกฝากขาย',hubT_supStock:'สต็อกรวม & Projection',hubT_sqsLate:'ของเข้าล่าช้า',hubT_catalog:'รายการสินค้า',hubT_sqReview:'ทบทวนสถานะสินค้า',
  hubT_customers:'ลูกค้า',hubT_partners:'คู่ค้าและช่องทางขาย',hubT_ecommerce:'ร้านค้าออนไลน์',hubT_supIntake:'Sales Out',hubT_ccImport:'สต็อกฝากขาย'});
-Object.assign(dict.en,{hubStock:'Stock (warehouse + consignment)',hubCatalog:'Products',hubCustomers:'Customers',hubImport:'Import data',hubM_sqStock:'Stock control',hubM_catalog:'Products',hubM_customers:'Customers',hubM_supIntake:'Import data',
- hubT_sqStock:'Stock work',hubT_supStock:'Total stock & projection',hubT_catalog:'Product list',hubT_sqReview:'Product status review',
+Object.assign(dict.en,{hubStock:'Stock management',hubCatalog:'Products',hubCustomers:'Customers',hubImport:'Import data',hubM_sqStock:'Stock management',hubM_catalog:'Products',hubM_customers:'Customers',hubM_supIntake:'Import data',
+ hubT_sqStock:'Warehouse stock',hubT_sqsCons:'Consignment stock',hubT_supStock:'Total stock & projection',hubT_sqsLate:'Late inbound',hubT_catalog:'Product list',hubT_sqReview:'Product status review',
  hubT_customers:'Customers',hubT_partners:'Partners & channels',hubT_ecommerce:'Online stores',hubT_supIntake:'Sales Out',hubT_ccImport:'Consignment stock'});
-const HUB_DEF=[['sqStock','hubStock',['sqStock','supStock']],['catalog','hubCatalog',['catalog','sqReview']],
+// v1.10.14: จัดการ Stock = สต็อกคลังสินค้า · สต็อกฝากขาย (Phase 2) · สต็อกรวม & Projection
+const HUB_DEF=[['sqStock','hubStock',['sqStock','sqsCons','supStock']],['catalog','hubCatalog',['catalog','sqReview']],
  ['customers','hubCustomers',['customers','partners','ecommerce']],['supIntake','hubImport',['supIntake','ccImport']]];
+const HUB_PH2=['sqsCons'];   // v1.10.14: a Phase 2 tab inside a Phase 1 page carries the tag on its tab
 const HUB_OF={};HUB_DEF.forEach(([h,,vs])=>vs.forEach(v=>{HUB_OF[v]=h}));
 const hubDef=v=>HUB_DEF.find(d=>d[0]===HUB_OF[v]);
 function hubTitleOf(v){const d=hubDef(v);return d&&hubTabsOf(v).length>1?t(d[1]):t(v)}
 function hubMenuOf(v){const d=hubDef(v);return d&&hubTabsOf(v).length>1?t('hubM_'+d[0]):t(cr6MenuView(v))}
-function hubCan(v){try{if(v==='sqStock')return typeof sqsCan==='function'?!!sqsCan():true;if(typeof SQ_VIEWS!=='undefined'&&SQ_VIEWS.includes(v))return!!sqCan(v);
+function hubCan(v){try{if(typeof SQS_TAB!=='undefined'&&SQS_TAB[v])return!!sqsCan(v);if(typeof SQ_VIEWS!=='undefined'&&SQ_VIEWS.includes(v))return!!sqCan(v);
  if(v==='ccImport')return typeof ccCanSee==='function'?!!ccCanSee():true;if(/^sup/.test(v)&&typeof supCanVisit==='function')return!!supCanVisit(v);return!!workCanVisit(v)}catch(e){return false}}
 const hubTabsOf=v=>{const d=hubDef(v);return d?d[2].filter(hubCan):[]};
 /** the menu entry that stands for v's group: the group's own page, else its first page the user may open (null: v is not in a group of 2+) */
@@ -44,7 +46,7 @@ const hubNavBefore=supNavGroups;supNavGroups=function(){const h=hubNavBefore();i
 /* the page: group title + tab bar */
 function hubBadge(v){try{if(v==='sqReview')return sqRows('sqReview').filter(SQ_OPEN).length;if(v==='ecommerce')return(db.ecomQueue||[]).filter(q=>!q.internalOrder&&(typeof canUseEcomChannel!=='function'||canUseEcomChannel(q.channel))).length}catch(e){}return 0}
 function hubTabsHTML(v){const tabs=hubTabsOf(v);if(tabs.length<2)return'';
- return`<div class="hub-tabs orderTabs" role="tablist" aria-label="${esc(t(hubDef(v)[1]))}">${tabs.map(x=>{const c=hubBadge(x);return`<button type="button" role="tab" data-hub-tab="${x}" class="${x===v?'selected':''}" aria-selected="${x===v}">${esc(t('hubT_'+x))}${c?` <b>${n(c)}</b>`:''}</button>`}).join('')}</div>`}
+ return`<div class="hub-tabs orderTabs" role="tablist" aria-label="${esc(t(hubDef(v)[1]))}">${tabs.map(x=>{const c=hubBadge(x);return`<button type="button" role="tab" data-hub-tab="${x}" class="${x===v?'selected':''}" aria-selected="${x===v}">${esc(t('hubT_'+x))}${c?` <b>${n(c)}</b>`:''}${HUB_PH2.includes(x)?'<em class="ph2-tag" data-ph2>Phase 2</em>':''}</button>`}).join('')}</div>`}
 function hubDecorate(){const d=hubDef(view);if(!d||!session||hubTabsOf(view).length<2)return;const title=t(d[1]);
  const h1=document.querySelector('.content .pagehead h1, .sup .pagehead h1, main h1');if(h1&&!h1.dataset.hub){const tn=[...h1.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=title;else h1.insertAdjacentText('afterbegin',title);h1.dataset.hub='1'}
  document.querySelectorAll('.c5-crumb b, main header > .muted b').forEach(cb=>{cb.textContent=title});

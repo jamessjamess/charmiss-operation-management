@@ -1,0 +1,25 @@
+{
+ "level": "suites",
+ "cr": null,
+ "build": "1.10.19",
+ "dir": "uat/headless/20261209-095530-suites",
+ "at": "2026-12-09T09:55:44",
+ "minutes": 0.8,
+ "workers": 4,
+ "passed": 9,
+ "checks": 9,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "stk19-1440": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 13.2,
+   "ready": 3.2,
+   "consoleErrors": 0
+  }
+ }
+}

@@ -2,7 +2,7 @@
    Charmiss Ops shell. It replaces the SCM app.js shell: the Ops sidebar / header / login stay as they are; this file owns
    the Supply filter bar, the Supply part of the URL, the data loading and the page render.
 
-   URL  #/supply/<page>?asof=2026-11-23&view=M&ch=MT&acc=A01&brand=…&cat=…&q=…&rr=L3M&h=6&sku=CM-LP-001  (same query as SCM)
+   URL  #/supply/<page>?asof=2026-11-23&view=M&ch=MT&acc=A01&brand=…&cat=…&q=…&rr=L3M&h=6&sku=72001  (same query as SCM)
    Ops view ids  supOverview · supStock · supExpiry · supConsign · supCalendar · supReplen · supQuota · supProposals · supReview · supSetup
    Formulas stay in calc.js (not edited). Permissions and the department lock come from supply-planning.js through Supply.ctx. */
 (function (global) {
@@ -72,11 +72,11 @@
     let texts = null;
     if (location.protocol !== 'file:') {
       try {
-        texts = await Promise.all(TABLES.map(n => fetch('data/' + n + '.csv', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(n); return r.text(); })));
+        texts = await Promise.all(TABLES.map(n => fetch('data/' + n + '.csv?v=' + encodeURIComponent((typeof APP_VERSION !== 'undefined' && APP_VERSION.number) || ''), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(n); return r.text(); })));
       } catch (e) { texts = null; }
     }
     if (!texts) {
-      if (!global.SCM_BUNDLE) await loadScript('data/mock-bundle.js');
+      if (!global.SCM_BUNDLE) await loadScript('data/mock-bundle.js?v=' + encodeURIComponent((typeof APP_VERSION !== 'undefined' && APP_VERSION.number) || Date.now()));   // v1.10.11
       texts = TABLES.map(n => global.SCM_BUNDLE[n]);
     }
     const imports = await Data.Store.all();
@@ -92,8 +92,20 @@
   }
   /** CR-01 Phase B: App.base = the Integrated-demo tables (CSV / bundle + imports); App.raw = App.base + the Ops feed (supply-feed.js).
       The DB is rebuilt whenever the feed key changes (any Ops save or a new WMS read) — read-only, the same state gives the same tables. */
+  /** v1.10.21: a demo data set can read later than its files — every YYYY-MM-DD value moves by whole days (Supply.baseShift · a multiple of 7 keeps Monday weeks) */
+  function shiftedBase(d) {
+    if (App._shift && App._shift.d === d && App._shift.src === App.base) return App._shift.base;
+    const memo = new Map(), mv = v => { let r = memo.get(v); if (r === undefined) { r = Calc.iso(Calc.dn(v) + d); memo.set(v, r); } return r; };
+    const out = {};
+    Object.keys(App.base).forEach(k => { const a = App.base[k];
+      out[k] = !Array.isArray(a) ? a : a.map(row => { if (!row || typeof row !== 'object') return row; let c = null;
+        for (const f in row) { const v = row[f]; if (typeof v === 'string' && v.length === 10 && /^\d{4}-\d{2}-\d{2}$/.test(v)) { if (!c) c = Object.assign({}, row); c[f] = mv(v); } }
+        return c || row; }); });
+    App._shift = { d, src: App.base, base: out }; return out;
+  }
   function buildDB() {
-    const base = typeof Supply.intakeMerge === 'function' ? Supply.intakeMerge(App.base) : App.base;   // CR-03 R1: + received Sales Out reports
+    const sh = typeof Supply.baseShift === 'function' ? (Supply.baseShift() | 0) : 0, src = sh ? shiftedBase(sh) : App.base;   // v1.10.21
+    const base = typeof Supply.intakeMerge === 'function' ? Supply.intakeMerge(src) : src;   // CR-03 R1: + received Sales Out reports
     const f = typeof Supply.feed === 'function' ? Supply.feed(base) : null;
     App.feedMeta = f ? f.meta : null;
     App.raw = f ? f.raw : base;

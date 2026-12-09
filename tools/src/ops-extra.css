@@ -1177,7 +1177,9 @@ summary.od-head{cursor:pointer;list-style:none;margin:0}summary.od-head::-webkit
 .q8-h3{margin:10px 16px 6px;font-size:16px}
 .q8-empty{margin:10px 16px 16px;padding:22px;border:1px dashed var(--line);border-radius:10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}.q8-empty b{font-size:16px}.q8-empty .q8-btns{margin-top:8px;justify-content:center}
 .q8-wms{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:13px;color:var(--muted)}.q8-wms button{min-height:34px}
-@media(max-width:900px){.q8-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.q8-form,.q8-steps{grid-template-columns:1fr}}
+/* v1.10.7 Phase 1: 2–3 cards (no forecast cards) */
+.q8-kpis.q8-k3{grid-template-columns:repeat(3,minmax(0,1fr))}.q8-kpis.q8-k2{grid-template-columns:repeat(2,minmax(0,1fr))}.q8-kpi.k-noq{border-left-color:var(--q8b)}
+@media(max-width:900px){.q8-kpis,.q8-kpis.q8-k3{grid-template-columns:repeat(2,minmax(0,1fr))}.q8-form,.q8-steps{grid-template-columns:1fr}}
 @media(max-width:700px){
  .q8-pv thead{display:none}.q8-pv,.q8-pv tbody,.q8-pv tfoot{display:block}.q8-pv tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 8px;background:var(--panel)}
  .q8-pv td{display:flex;justify-content:space-between;gap:10px;border:0;padding:4px 2px;text-align:right}.q8-pv td[hidden]{display:none}
@@ -1213,3 +1215,216 @@ summary.od-head{cursor:pointer;list-style:none;margin:0}summary.od-head::-webkit
 .smv-mini em,.smv-btn em{font-style:normal;font-weight:400;font-size:10.5px;color:var(--muted);margin-left:4px}
 .smv-box{margin-top:10px;padding:9px 12px;border:1px dashed #b9a2ef;border-radius:10px;background:#faf8ff;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .smv-h{font-size:12px;font-weight:600;color:#6b3fd4}
+
+/* v1.10.4 · Phase 2 tag on the menu (ops-title.js) · the build keeps fonts at 12 px or more, so the tag stays 12 px */
+.ph2-tag{float:right;white-space:nowrap;margin:10px 0 0 6px;padding:0 6px;height:16px;line-height:14px;border-radius:8px;border:1px solid rgba(255,255,255,.24);color:rgba(255,255,255,.66);font-style:normal;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+aside nav button.ph2{color:rgba(255,255,255,.7)}
+aside nav button.ph2-2l{height:auto;padding-bottom:8px}
+aside nav button.ph2-2l .ph2-tag{float:none;display:block;width:max-content;margin:-6px 0 0 24px}
+aside .navhead .ph2-tag{float:none;display:inline-block;vertical-align:1px;margin:0 0 0 6px;font-size:12px;letter-spacing:0}
+body.cr6-fold aside .ph2-tag{display:none}
+
+/* v1.10.11 · Stock ↔ Quota (ops-stkq.js): the Quota column of ทุก SKU · the Quota block of the SKU drawer · WMS demo buttons on ระบบที่เชื่อมต่อ */
+.sqs-all .sqq-c{border-left:1px solid var(--line)}.sqs-all th,.sqs-all td{padding-left:6px;padding-right:6px}
+.sqq-tag{display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;line-height:1.6;white-space:nowrap;border:1px solid var(--line)}
+.sqq-tag.o{border-color:rgba(199,90,0,.45);background:rgba(199,90,0,.1);color:#c75a00}
+.sqq-tag.b{border-color:rgba(47,111,214,.4);background:rgba(47,111,214,.08);color:#2f6fd6}
+.sqq{margin:14px 0 4px;padding:10px 12px 4px;border:1px solid var(--line);border-radius:12px}
+.sqq h4{margin:0 0 6px}
+.sqq-t{width:100%;font-size:13px}.sqq-t td.num,.sqq-t th.num{text-align:right}.sqq-t tfoot td{font-weight:600;border-top:1px solid var(--line)}
+.sqq-t input{width:96px;text-align:right;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text)}
+.sqq-bal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 4px;font-size:13px}
+.sqq-bal [title]{cursor:help;border-bottom:1px dotted var(--muted)}
+.sqq-after{font-size:13px;color:var(--muted);margin:2px 0}
+.sqq-neg{color:#c8372d;font-weight:600}
+.sqq-err{color:#c8372d;font-size:13px}.sqq-err:empty{display:none}
+.sqq-set{margin:6px 0;font-size:13px}
+.sqq .sq-links{margin:10px 0 6px}
+.sqq .pill.q8-r{background:rgba(200,55,45,.1);color:#c8372d;border-color:rgba(200,55,45,.35)}.sqq .pill.q8-o{background:rgba(199,90,0,.1);color:#c75a00;border-color:rgba(199,90,0,.4)}
+.sqq .pill.q8-b{background:rgba(47,111,214,.08);color:#2f6fd6;border-color:rgba(47,111,214,.35)}.sqq .pill.q8-g{background:rgba(29,122,76,.1);color:#1d7a4c;border-color:rgba(29,122,76,.35)}
+.sqq .pill.q8-y{background:rgba(168,111,0,.1);color:#a86f00;border-color:rgba(168,111,0,.35)}.sqq .pill.q8-x{color:var(--muted)}
+:root[data-theme="dark"] .sqq-tag.o,:root[data-theme="dark"] .sqq .pill.q8-o{color:#ffb27a}:root[data-theme="dark"] .sqq-tag.b,:root[data-theme="dark"] .sqq .pill.q8-b{color:#9cc0ff}
+:root[data-theme="dark"] .sqq-neg,:root[data-theme="dark"] .sqq-err,:root[data-theme="dark"] .sqq .pill.q8-r{color:#ff9a90}:root[data-theme="dark"] .sqq .pill.q8-g{color:#7fe0b0}
+#cr6Conn .q8-wms{margin:6px 0 0}
+.sqq-t th,.sqq-t td{padding:6px 8px;height:auto}.sqq-t thead th{font-size:12px}
+.q8-wmsdw{background:rgba(127,127,127,.07);color:var(--text)}
+@media (max-width:760px){.sqq{padding:10px 8px 4px}.sqq-t th,.sqq-t td{padding:6px 3px}.sqq-t input{width:64px;padding:4px}.sqq .sq-links button{flex:1 1 auto}}
+
+/* v1.10.12 · จัดการสต็อก: product status + priority in their own columns on every work view · Series filter */
+.sqs-table td.sqs-stc,.sqs-table td.sqs-urc{white-space:nowrap}
+@media(min-width:761px){.sqs-tools select{flex:0 1 210px;min-width:0}}
+.sqs-table th,.sqs-table td{padding-left:6px;padding-right:6px}
+.sq-table.sqs-table .sqs-sku{min-width:160px}
+.sqs-table th.num{white-space:normal}.sqs-table th .sq-sub{white-space:nowrap}
+@media(max-width:640px){table.c5-ct td.sqs-stc>*,table.c5-ct td.sqs-urc>*{justify-self:start}}
+.sqs-table.sqs-all .sqs-sku{min-width:185px}
+
+/* v1.10.14 · จัดการ Stock = 3 tabs: the Phase 2 tag on a tab (สต็อกฝากขาย) and on that tab's note — light page, not the dark menu */
+.hub-tabs .ph2-tag,.sqs-ph2 .ph2-tag{float:none;display:inline-block;vertical-align:1px;margin:0 0 0 6px;border-color:var(--line);color:var(--muted)}
+.sqs-ph2{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted)}
+.sqs-ph2 .ph2-tag{margin:0;flex:none}
+
+/* v1.10.15 สต็อกคลังสินค้า — as-of line · card ⓘ · definition header · ⓘ pop-up · ⚙ definitions (ops-stkw.js) */
+.stw-asof{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;font-size:13px}
+.stw-asof b{font-weight:700}.stw-asof .muted{font-size:12.5px}
+.sqs-lw{position:relative;display:flex;min-width:0}
+.sqs-lw>.sqs-lens{flex:1 1 auto;min-width:0;padding-right:40px}
+.sqs-lens{grid-template-areas:"i t" "n n" "r r"}
+.sqs-lr{grid-area:r;font-size:11.5px;color:var(--muted);line-height:1.35}
+.sqs-ln em.nt{color:var(--text);font-weight:600}
+.sqs-ln em.amb{color:#a56f16}
+.stw-cards .sqs-lens .sqs-ln strong{font-size:20px}
+.stw-i{position:absolute;top:8px;right:8px;width:26px;min-width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;line-height:1;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.stw-i:hover,.stw-i[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+th .stw-i{position:static;width:20px;min-width:20px;height:20px;min-height:20px;font-size:12px;vertical-align:1px;margin-left:2px}
+.stw-head{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.stw-hi{font-size:18px;line-height:1.3}
+.stw-ht{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}.stw-ht b{font-size:14px}.stw-ht span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.stw-edit{flex:none;white-space:nowrap}
+.stw-pop{position:fixed;z-index:200;background:#2f3437;color:#f2f4f5;border-radius:10px;padding:10px 14px;box-shadow:0 12px 32px rgba(16,24,40,.30);font-size:13px;line-height:1.55}
+.stw-pop::before{content:'';position:absolute;top:-6px;left:var(--stw-ax,14px);width:12px;height:12px;background:#2f3437;transform:rotate(45deg);border-radius:2px}
+.stw-pop.up::before{top:auto;bottom:-6px}
+.stw-pop b{color:#fff}.stw-pop p{margin:6px 0 0}.stw-pop .stw-pr{color:#d9dde0;font-size:12.5px}
+table.stw-table thead th,table.stw-table thead th.num{white-space:nowrap}
+.stw-table .stw-tags{min-width:0;white-space:nowrap}.stw-table .stw-tags .sqs-chip{display:flex;width:max-content;margin:2px 0}
+.stw-table tr.stw-hot td.sqs-sku{box-shadow:inset 3px 0 0 #d92d20}
+.stw-lots{min-width:250px;font-size:12.5px;white-space:nowrap}.stw-lots div{line-height:1.6}
+.stw-dk4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stw-drisk{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}.stw-drisk li{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stw-dlots tr.stw-lhot td{background:rgba(217,45,32,.06)}
+.stw-dph2{display:flex;align-items:center;gap:6px;margin-top:12px}.stw-dph2 .ph2-tag{float:none;margin:0;flex:none;border-color:var(--line);color:var(--muted)}
+.stw-form{min-width:min(520px,92vw)}
+.stw-mrow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l i" "d d";gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.stw-ml{grid-area:l;display:flex;flex-direction:column}.stw-ml small{color:var(--muted)}
+.stw-mi{grid-area:i;display:flex;align-items:center;gap:6px}.stw-mi input{width:96px;text-align:right}
+.stw-mrow>small{grid-area:d}
+.stw-err{color:#b42318;font-weight:600}
+.stw-form .tools{display:flex;gap:8px;align-items:center;margin-top:12px}.stw-form .tools .spacer{flex:1}
+:where([data-theme="dark"]) .sqs-ln em.amb{color:#f0c27a}
+@media (max-width:760px){.stw-dk4{grid-template-columns:1fr 1fr}.stw-cards .sqs-ln{flex-wrap:wrap;gap:2px 8px}.stw-cards .sqs-ln strong{white-space:nowrap}.stw-cards .sqs-ln em{flex:1 1 100%}.hub-tabs button{flex:none}.stw-i{width:32px;min-width:32px;height:32px;min-height:32px}th .stw-i{width:24px;min-width:24px;height:24px;min-height:24px}}
+
+/* v1.10.16 · orders list: Stage · ชำระ · จัดส่ง · เลขที่เอกสาร in their own columns + the column chooser */
+table.ol-table thead th,table.ol-table thead th.num{white-space:nowrap}
+table.ol-table td{vertical-align:top}
+table.ol-table td small{display:block}
+.ol-id{white-space:nowrap}
+.ol-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ol-stage{min-width:200px;max-width:270px}
+.ol-stage .ol-flags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.ol-stage .jn-row{max-width:260px}
+.ol-stage .smv-row{display:flex;margin:6px 0 0}
+.ol-pay{white-space:nowrap}
+.pill.ol-paid{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.ol-ship{min-width:150px}
+.ol-ship .pill{white-space:nowrap}
+.ol-ship small.jn-due{margin-top:3px}
+.ol-trk{display:block;margin-top:5px}
+.ol-trk button.linkish{font-variant-numeric:tabular-nums;font-size:12.5px}
+.pill.ol-sh-none{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.ol-next{min-width:130px}
+.column-menu.ol-cols summary b{font-weight:600;color:var(--muted);margin-left:4px}
+.column-menu.ol-cols>div{min-width:300px;gap:12px;background:var(--panel);color:var(--text)}
+.ol-cols fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.ol-cols legend{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;padding:0}
+.ol-cols .ol-cols-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.ol-cols .ol-cols-foot small{color:var(--muted);font-size:11px}
+.ol-cols .ol-cols-foot button{white-space:nowrap}
+.jn-bar [data-cr4-tab="closed"]{margin-left:14px;position:relative}
+.jn-bar [data-cr4-tab="closed"]::before{content:'';position:absolute;left:-8px;top:28%;bottom:28%;border-left:1px solid var(--line)}
+@media (max-width:760px){.ol-cols fieldset{grid-template-columns:1fr}.column-menu.ol-cols>div{min-width:260px}.ol-stage,.ol-ship{min-width:0;max-width:none}}
+.column-menu.ol-cols summary{list-style:none}
+.column-menu.ol-cols summary::-webkit-details-marker{display:none}
+.ol-stage{min-width:180px;max-width:230px}
+.ol-stage .jn-row{max-width:225px}
+.ol-next{min-width:120px;max-width:190px;white-space:normal}
+.ol-next .c5-wait{display:block;white-space:normal;margin-bottom:4px}
+.ol-next .cr4-next{white-space:nowrap}
+
+/* v1.10.17 · จัดการ Stock — warehouse drawer (projection · movement · manage stock) · group + trend on the warehouse table · partner filter on consignment */
+.std-grp{margin-top:4px}.std-grp .grp-w .gl{display:none}.std-grp .grp-w .gs{display:inline}
+.std-tr{white-space:nowrap}.std-tr.dn{color:#b54708}
+.sqs-tools .std-grp-sel{flex:0 1 230px}
+.skc-acc{display:inline-flex;align-items:center;gap:4px;flex:0 1 280px;min-width:0}.sqs-tools .skc-acc select{flex:1 1 auto;min-width:0;max-width:100%}
+.skc-x{min-width:32px;height:32px;padding:0 8px}
+td.sqs-acc b.skc-pick{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}td.sqs-acc b.skc-pick:hover,td.sqs-acc b.skc-pick:focus-visible{color:var(--accent,#c2185b)}
+.std-dw .std-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px;align-items:center}.std-chips .sqs-chip{cursor:default}.std-chips .grp-w .gs{display:none}
+.std-nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;flex-wrap:wrap;margin:6px -18px 8px;padding:8px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.std-nav button{border-radius:999px;padding:4px 12px;font-size:13px;min-height:30px}
+.std-sec{scroll-margin-top:64px;margin:0 0 6px}
+.std-cw.sup{background:transparent;color:inherit;margin:10px 0}
+.std-cw .card{padding:12px 14px}.std-cw .card-head{margin-bottom:6px}.std-cw .card-head h3{font-size:14px;margin:0}
+.std-cw .chart-box{height:240px}.std-cw .foot-note{margin-top:6px}
+.std-ins{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}
+.std-ins li{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:start;font-size:13px;line-height:1.5}
+.std-ins li>span{color:var(--muted);text-align:center}
+.std-chg{display:inline-block;padding:0 6px;border-radius:6px;font-size:12px;background:var(--line);color:var(--text,inherit);font-weight:600}
+.std-meth{margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.std-meth summary{cursor:pointer;font-weight:600;font-size:13px}.std-meth .std-cw{margin:6px 0 0}
+.std-rec{border:1px solid var(--line);border-left:3px solid var(--accent,#c2185b);border-radius:10px;padding:10px 12px;margin:6px 0 10px}
+.std-rech{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.std-act{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(181,71,8,.1);color:#b54708}
+.std-dk{margin:8px 0 6px}
+.std-work{list-style:none;margin:6px 0;padding:0;display:grid;gap:8px}
+.std-work li{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.std-wb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.std-wb .sq-btns{margin:0}
+.skc-sec{margin:12px 0}.skc-dk{grid-template-columns:repeat(5,minmax(0,1fr))}
+.skc-oth tr.std-cur td{background:rgba(194,24,91,.06);font-weight:600}
+@media (max-width:760px){.std-nav{margin:6px -12px 8px;padding:8px 12px;flex-wrap:nowrap;overflow-x:auto}.std-nav button{flex:none}.std-cw .chart-box{height:220px}.skc-dk{grid-template-columns:1fr 1fr}.skc-acc,.sqs-tools .std-grp-sel{flex:1 1 100%}}
+[data-theme="dark"] .std-tr.dn,[data-theme="dark"] .std-act{color:#fdb022}
+.std-dw .tablewrap,.skc-sec .tablewrap{overflow-x:auto;max-width:100%}
+
+/* v1.10.18 · จัดการ Stock: the drawer takes 60% of the page (never narrower than the 720px drawer · full screen on a phone) · charts keep Supply's 320px (desktop) ·
+   the jump bar sticks to the very top of the drawer body (Chrome keeps a sticky box inside the scroller's 16px top padding, so content showed above it) */
+.cr6-dw.std-wide .cr6-dw-panel{width:min(max(60vw,720px),100vw)}
+.std-nav{top:-16px}
+
+/* v1.10.19 · จัดการ Stock ↔ Concept R3: พร้อมขาย · Quota <รอบ> · ตั้ง Quota · PO under ของหมด · old-data bar · definitions · the SKU panel ordered by task */
+.stw-table .stk-ready{white-space:nowrap}
+.stk-setq{border:1px solid #f59e0b;background:#fff7ed;color:#b45309;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;min-height:0;line-height:1.6}
+.stk-setq:hover{background:#ffedd5}
+.stk-po{white-space:nowrap}.stk-po.stk-ok{color:var(--muted)}
+.stk-stale{margin:6px 0 0;padding:7px 12px;border-radius:8px;background:#fef9c3;border:1px solid #fde047;color:#854d0e;font-size:13px}
+.stk-def{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto}.stk-def small{font-size:11px;white-space:nowrap}
+.stk-ro{margin:0 0 8px;padding:6px 10px;border-radius:6px;background:var(--soft,#f1f5f9);font-size:13px}
+.stk-top{position:sticky;top:-16px;z-index:3;margin:6px -18px 8px;padding:10px 18px 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.stk-top .std-nav{position:static;margin:8px 0 0;padding:0 0 8px;border:0;background:transparent}
+.stk-top .std-nav button.on{background:var(--brand,#2563eb);border-color:var(--brand,#2563eb);color:#fff}
+.stk-dk6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0}
+.stk-dk6>div{padding:7px 10px;min-width:0}.stk-dk6 b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stk-dk6 b small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.stk-todo{margin:8px 0 0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stk-todo>b{margin-right:4px}.stk-todo .linkish{font-weight:600}
+.stk-dw .std-sec{scroll-margin-top:calc(var(--stk-h,150px) + 8px)}
+.stk-why{margin:4px 0 2px 18px;padding:0;font-size:13px;list-style:disc}.std-work .stk-why li{margin:1px 0;padding:0;border:0;border-radius:0}.stk-what{font-size:13px;margin:2px 0}
+.stk-n{display:inline-block;padding:0 7px;border-radius:999px;background:var(--soft,#eef2ff);font-size:11px;color:var(--muted)}
+.stk-ph2{display:block;margin-top:4px}
+.stk-nn{margin:8px 0 2px;padding:6px 10px;border-radius:6px;background:#ecfdf5;color:#047857;font-weight:600;font-size:13px}
+.std-dk>div.ok b{color:#047857;font-size:14px}
+.sqq-t input.stk-bad{border-color:#dc2626;box-shadow:0 0 0 2px rgba(220,38,38,.15)}
+.sqq [data-sqq="add"]:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:760px){.stk-top{margin:6px -12px 8px;padding:8px 12px 0}.stk-dk6{grid-template-columns:repeat(6,minmax(92px,1fr));overflow-x:auto;padding-bottom:2px}.stk-def{align-items:flex-start;margin-left:0}}
+html[data-theme="dark"] .stk-stale,body.dark .stk-stale{background:#422006;border-color:#a16207;color:#fde68a}
+html[data-theme="dark"] .stk-nn,body.dark .stk-nn{background:#064e3b;color:#a7f3d0}
+html[data-theme="dark"] .stk-setq,body.dark .stk-setq{background:#431407;color:#fdba74;border-color:#c2410c}
+
+/* v1.10.20 · orders list: งานถัดไป = the step button + who it waits for */
+.ol-table td.ol-next{white-space:normal}.ol-table td.ol-next .cr4-next{white-space:nowrap}
+.ol-table td.ol-next .ol-who{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.35}
+
+/* v1.10.24 · save banner (browser storage full) · compressed-save note */
+#sv24Banner{margin:0 0 12px;border:1px solid #fec84b;background:#fffaeb;color:#93370d;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.55}
+.sv24-note{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.4}
+
+/* v1.10.25 · create page: tabs · draft save · tracking list */
+.e25-tabs{margin:6px 0 14px;font-size:15px}
+.e25-tabs button{padding:10px 18px}
+.e25-editing{margin:0 0 12px;padding:9px 14px;border:1px dashed var(--accent);border-radius:10px;font-size:13px;color:var(--accent)}
+.je-sum .e25-save{margin-right:6px}
+.e25-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:4px 18px 10px}
+.e25-dates{display:flex;gap:6px;flex-wrap:wrap}
+.e25-dates button{border-radius:999px;padding:5px 12px;font-size:12.5px}
+.e25-dates button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.e25-q{flex:1;min-width:220px;max-width:420px;margin-left:auto}
+.e25-st{padding:0 18px}
+.e25-sum{padding:8px 18px;font-size:12.5px;color:var(--muted)}
+.e25-more{padding:10px 18px;text-align:center}
+.e25-dpill{background:transparent;color:var(--muted);border:1px dashed currentColor}
+.e25-st{flex-wrap:nowrap;overflow-x:auto;gap:2px}
+.e25-st button{flex:0 0 auto;padding:9px 11px;font-size:13.5px}
+.e25-st button b{margin-left:4px}

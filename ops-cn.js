@@ -52,7 +52,7 @@ if(typeof HP!=='undefined'){
   ['Supplier POs coming to the warehouse: calendar by ETA · order → ETA timeline · PO list','Pick a day to see its POs · late POs are red','CNs / returns are on the CN tab']]}
 
 /* ---------------------------------------------------------------- the group: PO ขาเข้า + CN */
-HUB_DEF.push(['supCalendar','hubPoCn',['supCalendar','returns']]);HUB_OF.supCalendar='supCalendar';HUB_OF.returns='supCalendar';
+HUB_DEF.push(['supCalendar','hubPoCn',['supCalendar','sqsLate','returns']]);HUB_OF.supCalendar='supCalendar';HUB_OF.sqsLate='supCalendar';HUB_OF.returns='supCalendar';   // v1.10.14: ของเข้าล่าช้า moved here from จัดการ Stock (Phase 2)
 
 /* ---------------------------------------------------------------- credit CN requests (db.cnReqs) */
 const CN_WHY=['price','promo','short','kept','other'];

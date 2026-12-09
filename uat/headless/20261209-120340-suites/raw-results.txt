@@ -1,0 +1,77 @@
+#stk19-1440|1440|2026-11-26T03:01:21.129Z|1.10.25
+STK19-1 TABLE (คลัง + พร้อมขาย · Quota <รอบ>: ว่าง + ล็อก · ใช้แล้ว / อนุมัติ)|P|{"info":{"ready":true,"head":true,"cells":true,"qH":"Quota พ.ย. 2026ว่าง · ล็อก · ใช้แล้ว / อนุมัติ","n":8}}
+STK19-2 STOCKOUT-PO (ไม่มี PO / ขาดช่วงมากสุด ก่อน · PO เข้าก่อนหมด ✓ ท้าย)|P|{"info":{"order":true,"mono":true,"first":"ไม่มี PO","okAtEnd":true,"count":true,"n":18,"okN":8}}
+STK19-3 SET-QUOTA (ตั้ง Quota → Panel เปิดที่ Section Quota)|P|{"info":{"button":true,"open":true,"atQuota":true,"sku":"71001","made":true}}
+STK19-4 STALE-BAR (ข้อมูลเก่ากว่าวันโหลด 3 วัน → แถบเหลือง · 1 วัน → ไม่มี)|P|{"info":{"bar3":"⚠ ข้อมูลคลังเก่า 3 วัน · ตัวเลข DOC / ของหมด อาจคลาด"}}
+STK19-5 PANEL-HEAD (จาก Near Expiry → Lot · หัว 6 ช่อง + ควรทำ · ลำดับ งาน → Quota → Stock & PO → Lot → Movement → SKU 360)|P|{"info":{"row":true,"atLots":true,"six":true,"todo":true,"po":true,"order":true,"sku":"94002"}}
+STK19-6 MERGED-WORK (ฝากขายค้างนาน 1 ใบต่อคู่ค้า · เหตุผลเป็นรายการ · ไม่มีคำ CN · ดำเนินการ = Phase 2)|P|{"info":{"found":true,"merged":true,"reasons":true,"noCN":true,"ph2":true,"sku":"94002"}}
+STK19-7 QUOTA-MIN (ปรับเป็น < ล็อก + ใช้แล้ว → ขอบแดง · เพิ่มเข้าชุดจัดสรร กดไม่ได้)|P|{"info":{"found":true,"ok0":true,"red":true,"off":true,"msg":true,"cols":true,"back":true,"sku":"71001"}}
+STK19-8 ONE-QUOTA (ตาราง = ผลรวม Section Quota · งาน Quota บอกช่องทาง · ไม่ต้องสั่งเพิ่ม · PO ค้างรับ)|P|{"info":{"found":true,"same":true,"work":true,"nWork":1,"noNeed":true,"nnTxt":"✓ ไม่ต้องสั่งเพิ่ม · PO ค้างรับ 20,000 พอถึง 31 ก.ค. 2027","sku":"94002","nn":"94002"}}
+STK19-S SMOKE (Panel 3 SKU · 0 console error)|P|{"info":{"opened":3,"errs":[]}}
+#cr08-1440|1440|2026-11-26T03:02:18.836Z|1.10.25
+CR8-1 TABS-COLUMNS (ภาพรวม · คำขอและการโยก · รอบจัดสรร · Quota ไม่ขาย · columns · no WMS card)|P|{"info":{"tabs":["ov","req","cyc","ns"],"cols":true,"noCard":true}}
+CR8-2 FILTER-CARD (rows = card · definition box changes)|P|{"info":{"kx":"over","card":8,"rowsN":8,"def":["all","over"]}}
+CR8-3 FREE-FORMULA (คงเหลือ = ตั้งต้น − ใช้ไป · ใช้ไป = ล็อก + ใช้แล้ว · 3 SKUs)|P|{"info":[{"sku":"62003","q":780,"r":0,"l":0,"u":52,"used":52,"free":728},{"sku":"74004","q":1320,"r":0,"l":0,"u":869,"used":869,"free":451},{"sku":"96001","q":684,"r":0,"l":0,"u":498,"used":498,"free":186}]}
+CR8-4 SET-PROPOSAL (SKUs = short / above stock · same-total rows keep the sum · Phase 1 cuts fit the stock)|P|{"info":{"id":"QB-0001","skus":8,"shortN":8,"pool":8,"errors":[]}}
+CR8-5 MINIMUM-KEEP-TOTAL (send disabled · keep the total restores the sum)|P|{"info":{"sku":"61001","ch":"MT","disabled":true,"tot":5244,"base":5244}}
+CR8-6 SEND-FLAG-BACK (รออนุมัติ → flag → approve off → ส่งกลับแก้ไข)|P|{"info":{"id":"QB-0001","sentRow":"ชุดจัดสรรQB-0001ยอดขายจริงต่างจากแผน9 SKUMT, TT, ECOM → ส่วนกลาง11,477Sales Dire","okBefore":false,"okFlag":true,"status":"back","flagged":"62003"}}
+CR8-7 RESEND-APPROVE (same id · approved · overview quota changes)|P|{"info":{"id":"QB-0001","reopenF":"back","badge":true,"resent":true,"status":"applied","sku":"62003","before":"480/72/228/0","after":"0/3/49/0","plan":"0/3/49/0"}}
+CR8-8 SALES-REQUEST-PULL (no allocate UI · channel = old + requested)|P|{"info":{"noAlloc":true,"req":"QR-0001","sku":"61001","ch":"MT","old":3132,"now":3172,"status":"pulled"}}
+CR8-9 OLD-TABS (gap → ภาพรวม + ไม่พอขาย / เกินสต็อก · batch → คำขอและการโยก)|P|{"info":{"gap":{"view":"allocation","tab":"ov","f":"over"},"ba":{"view":"allocation","tab":"req"},"gap2":{"tab":"ov","f":"over"}}}
+CR8-QP1 POOL-SUM (pool MT = Σ MT accounts + Tester MT · selfcheck)|P|{"info":{"sku":"73001","pool":372,"sum":372,"chk":{"id":"qpPools","ok":true,"pools":329,"bad":0,"worst":""}}}
+CR8-QP2 POOL-ORDER (account with 0 own quota · passes from the MT pool · pool −3 · TT untouched)|P|{"info":{"pick":{"sku":"73001","pid":"A04","free":144},"result":"pass","pool":"MT","after":141,"tt":true,"order":"OR261100008"}}
+CR8-QP3 TESTER-POOL (sale 1 + tester free+5 → partial · tester gets free − 1)|P|{"info":{"free":141,"result":"partial","testerQuota":140,"testerAvail":140}}
+CR8-QP4 MOVE-MKT (MT −10 → MARCOM/KOL +10 · Director approves · KOL row)|P|{"info":{"sku":"61001","sent":true,"applied":true,"mt":-10,"mk":10,"kolRow":true}}
+CR8-QP5 KOL-POOL (KOL 10 + Affiliate 5 = 15 · KOL request 12 passes · pool −12)|P|{"info":{"free":15,"req":true,"result":"pass","after":3}}
+CR8-QP6 OWN-POOL (Marcom = MARCOM/KOL + can ask · Sales MT = MT · Planner = 4 pools)|P|{"info":{"marcom":"MARCOM/KOL","mAsk":true,"salesMT":"MT","planner":"MT,TT,ECOM,MARCOM/KOL"}}
+CR8-L1 FILTERS (Series + Product Status selects · rows and chip counts follow both · reset to all)|P|{"info":{"opts":true,"status":true,"series":"Charmiss Airy Cushion","rows":3,"same":true,"chip":true,"ps":"Active","both":true,"reset":true}}
+CR8-L2 STAGE-NAMES (6 stages named 1 รับออเดอร์ … 6 ส่งสำเร็จ · columns ขั้น · ออเดอร์ · Q-ล็อก · Q-ใช้แล้ว · ล็อก = reserved + locked)|P|{"info":{"six":true,"names":true,"head":true,"sums":true,"first":"1 · รับออเดอร์"}}
+CR8-L3 LOCK-ONLY (no จอง on the Quota page · ใช้ไป = ล็อก + ใช้แล้ว · legend one ล็อก · policy: no expiry days · words say ล็อก)|P|{"info":{"noJong":true,"usedSub":"ใช้ไปล็อก + ใช้แล้ว","legend":true,"policy":true,"dict":true}}
+CR8-L4 NO-EXPIRY (every hold has no expiry date · a sweep 90 days on keeps every live lock)|P|{"info":{"holds":2,"noDate":true,"sweep0":true}}
+CR8-L5 UAT-SKU (the UAT seed SKUs = the Supply SKU master · same names / status / WH stock · 5-digit · never on the Integrated demo)|P|{"info":{"n":true,"same":true,"fiveDigit":true,"wh":true,"aliasIn":true,"integrated":true}}
+CR8-L6 STOCK-TABS (every stock tab ≥5 SKUs · each row: name + SKU · status + risk column (warehouse) / Priority (S&OP tabs) · Series filter)|P|{"info":{"tabs":true,"series":true,"filter":true,"stTabs":{"all":{"skus":25,"rows":25,"ok":true},"short":{"skus":18,"rows":18,"ok":true},"excess":{"skus":6,"rows":6,"ok":true},"late":{"skus":10,"rows":10,"ok":true},"clow":{"skus":14,"rows":25,"ok":true},"caged":{"skus":19,"rows":25,"ok":true},"expiry":{"skus":6,"rows":6,"ok":true}},"seOpts":73,"se0":"Charmiss Airy Cushion","seRows":3}}
+CR8-L7 UNIQUE-NAMES (120 product names all differ · Supply list = Ops list = file:// bundle · a saved demo gets the new names, a typed name stays)|P|{"info":{"supply":true,"ops":true,"bundle":true,"renamed":true,"n71":"Charmiss Airy Cushion 03 Nude","bundleRows":120}}
+CR8-L8 STOCK-PAGE (จัดการ Stock: tabs คลังสินค้า · ฝากขาย Phase 2 · cards All SKUs · Stock-out Risk · Over Stock Risk · Near Expiry · ของเข้าล่าช้า on PO Supplier และ CN · old ids)|P|{"info":{"stockTabs":true,"title":true,"whCards":["all","short","excess","expiry"],"cons":true,"late":true,"oldIds":true,"badge":true,"stk":["sqStock","sqsCons"],"names":["All SKUs","Stock-out Risk","Over Stock Risk","Near Expiry"],"consCards":["clow","caged"],"poTabs":["supCalendar","sqsLate","returns"],"old8":{"sqLate":true,"sqConsLow":true,"sqShort":true,"sqExpiry":true},"badge8":25}}
+CR8-L9 WAREHOUSE-TAB (as-of on every stock tab · warehouse-only columns · ⓘ cards + Run Rate + DOC · definitions 30 / 180 / 50% match the data · planner edits → counts + log · drawer: warehouse figures, no consignment table)|P|{"info":{"asOf":true,"columns":true,"subtitle":true,"info":true,"defs":true,"edit":true,"drawer":true,"rights":true,"asOf9":{"sqStock":true,"sqsCons":true,"sqsLate":true},"heads9":{"all":8,"short":9,"excess":9,"expiry":9},"info9":{"cards":true,"card":true,"rr":true,"doc":true},"want0":{"short":18,"excess":6,"expiry":6},"want45":{"short":36,"excess":6,"expiry":6},"cards":{"short":0}}}
+CR8-L10 ORDER-LIST (Stage · ชำระ · จัดส่ง · เลขที่เอกสาร columns · stage names รับออเดอร์ … ส่งสำเร็จ · column chooser per account + reset · tracking no. → drawer · samples in every stage + Shipping tab)|P|{"info":{"names":true,"columns":true,"pick":true,"reset":true,"samples":true,"track":true,"h10":["","เลข Order (ระบบ)","เลขที่เอกสาร","ลูกค้า","Stage","จัดส่ง","วันที่สั่งซื้อ","งานถัดไป"],"smp10":{"built":true,"stages":true,"ship":true,"mark":true,"counts":true,"tabs":true,"clean":true},"n":76,"tkId":"OR261100039","cnt10":{"all":86,"s1":26,"s2":10,"s3":10,"s4":10,"s5":10,"s6":10,"closed":10,"flag":7}}}
+CR8-L11 STOCK-DRAWER (drawer 60% of the page · 2 tabs · สต็อกรวม = analysis page · group + filter + trend · warehouse drawer: projection = model · movement · proposal · work buttons refresh · Quota · lots · partner filter + name click · Movement at the partner · work link → warehouse drawer)|F|{"info":{"wide":true,"tabs":true,"group":true,"projection":true,"movement":true,"manage":false,"act":true,"partner":true,"partnerName":true,"consDrawer":true,"link":true,"pw11":864,"want11":864,"tabs11":["sqStock","sqsCons"],"x":"72004","work":2,"can11":2,"acc":"A06"}}
+CR8-10 CONSOLE (0 errors)|P|{"info":[]}
+#cr07f-1440|1440|2026-11-26T03:01:37.475Z|1.10.25
+CR7F-QUOTA-NONSALE (own pool · Admin sets · Director approves Tester · Marcom Lead approves KOL · no self-approval · sales quota untouched)|P|{"width":1440,"info":{"sku":true,"pending":true,"zero":true,"self":true,"dirKol":true,"dirOk":true,"leadTester":true,"leadOk":true,"free":true,"apart":true}}
+CR7F-REQUEST (Sales MT → single Tester · Marcom → KOL + PR Box · own types only · quick link · page)|P|{"width":1440,"info":{"tester":true,"free":true,"warn":true,"noKol":true,"noTT":true,"quick":true,"ui":true,"kol":true,"noTester":true,"marcomQuick":true,"marcomUi":true}}
+CR7F-SUBMIT (Draft TS: address + purpose · free lines · non-sale pool checked → Q-reserved · short not passed · no TS before approval)|P|{"width":1440,"info":{"draft":true,"pass":true,"reserved":true,"kind":true,"pool":true,"short":true,"noIssue":true,"kol":true,"needAddr":true,"selfBlock":true}}
+CR7F-APPROVE (Tester → Sales Manager · KOL → Marcom Lead · locked + TS)|P|{"width":1440,"info":{"tab":true,"inQ":true,"noKol":true,"ui":true,"ok":true,"leadQ":true,"kol":true}}
+CR7F-TS (TS no. · value at price list · reviewer · drawer info + PR Box)|P|{"width":1440,"info":{"no":true,"value":true,"payload":true,"lines0":true,"drawer":true}}
+CR7F-SHIP-USE (goods out → used · WMS out · other_out sample / pr · not a sale)|P|{"width":1440,"info":{"used":true,"pool":true,"sample":true,"pr":true,"wms":true,"notSale":true}}
+CR7F-ISSUE-LEGACY (PR / sample not offered · link to Free goods · old API kept)|P|{"width":1440,"info":{"form":true,"noPr":true,"others":true,"link":true,"api":true}}
+CR7F-INVARIANT (sales quota: approved = free + reserved + locked + used)|P|{"width":1440,"info":{"bad":[]}}
+CR7F-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#cr07b-1440|1440|2026-11-26T03:01:34.871Z|1.10.25
+CR7B-KIND (every order: kind + stage · counts kept · Appendix A)|P|{"width":1440,"info":{"before":{"orders":7,"docs":0,"returns":0},"after":{"orders":7,"docs":0,"returns":0},"map":[{"id":"OR261100005","kind":"mt-outright","st":1},{"id":"OR261100004","kind":"marketplace","st":1},{"id":"OR261100003","kind":"tt","st":1},{"id":"OR261100002","kind":"marketplace","st":5},{"id":"OR261100001","kind":"mt-outright","st":6},{"id":"OR261100006","kind":"tt","st":"closed"},{"id":"OR261100007","kind":"mt-outright","st":1}]}}
+CR7B-NOPAY (unpaid order drafts + submits · no pay button on list / page / drawer · #payments → all)|P|{"width":1440,"info":{"unpaidOK":true,"draft":true,"submit":"pass","stage":2,"list":true,"noPayTab":true,"page":true,"drawer":true,"payTab":"all","legacyCol":true}}
+CR7B-DRAFT (row button · tester price 0 · one action = Draft + check + lock (1.10.25) · edit / delete · no TRCLOUD command · rights)|P|{"width":1440,"info":{"rowBtn":true,"modal":true,"oneAction":true,"saved":true,"checkLock":true,"lockRes":"pass","edit":true,"badTester":true,"stage":true,"noQueue":true,"del":true,"financeDenied":true}}
+CR7B-SUBMIT (pass · partly · short · adjust → pass · modal numbers)|P|{"width":1440,"info":{"qf":1615,"freeNow":1612,"noQ":"72001","pass":true,"partial":true,"fail":true,"formula":true,"modal":true,"adjustOpens":true,"adjustPass":true,"wait":true}}
+CR7B-STAGE-TABS (9 tabs · stages add up to all · each tab = its orders · 7-kind filter · stage chip)|P|{"width":1440,"info":{"n":9,"sum":12,"all":12,"flag":1,"bad":[],"kindSel":true}}
+CR7B-DRAWER (every order · 6 stages · document set · flags · next step)|P|{"width":1440,"info":{"n":12,"bad":[],"nextOk":true}}
+CR7B-QUEUE (TRCLOUD numbers · idempotency · 3 retries · stuck → ⚑ → resend · mode audited)|P|{"width":1440,"info":{"stage2":true,"plan":"cr7Issue","ok":true,"idem":true,"transient":true,"down":true,"permanent":true,"panel":true,"resent":true,"audit":true,"modeDenied":true}}
+CR7B-HOME-STRIP (stage 1–6 + ⚑ = the tab · My work = my flags)|P|{"width":1440,"info":{"bad":[],"mine":["docStuck","waitStock"],"whMine":0}}
+CR7B-CONSOLE|P|{"width":1440,"info":{"errors":[]}}
+#smoke|1440|2026-11-26T03:01:32.592Z|1.10.25
+SUP-ANCHOR|P|{"selfCheck":"refs:PASS outright:PASS negative:PASS reconcile:PASS lots:PASS wh_flow:PASS abc:PASS wms:PASS delivered:PASS quota_ops:PASS so_keys:PASS","diff":[],"got":{"stockValue":50091183,"whV":39518371,"consV":10572812,"units":"514864/136418/651282","doc":73,"sellThrough":17.8,"status":"7/2/9/98/4/+7","risk3M":"547597/4489","recall":"519974/11/7194","quotaFit":"92/107/116","mape":13.5,"bias":-4.2,"fill":93.1,"achMTD":94.1}}
+OPS-GATE-director|P|{"denied":"","broken":[]}
+OPS-GATE-mgr-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-mgr-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-sa-mt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-tt|P|{"denied":"ecommerce,stockoverview","broken":[]}
+OPS-GATE-sa-ecom|P|{"denied":"stockoverview,soRequests","broken":[]}
+OPS-GATE-admin|P|{"denied":"","broken":[]}
+OPS-GATE-finance|P|{"denied":"ecommerce,customers","broken":[]}
+OPS-GATE-warehouse|P|{"denied":"ecommerce,customers,soRequests,reports","broken":[]}
+OPS-GATE-planner|P|{"denied":"ecommerce,customers,stockoverview,soRequests","broken":[]}
+// time|stk19-1440|0.6 min|PASS
+// time|cr08-1440|1.5 min|FAIL
+// time|cr07f-1440|0.3 min|PASS
+// time|cr07b-1440|0.8 min|PASS
+// time|smoke|0.8 min|PASS
+// total|2.3 min

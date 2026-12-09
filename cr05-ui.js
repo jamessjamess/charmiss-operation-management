@@ -78,10 +78,10 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-c5-about
 const C5_PG={};
 function c5TableKey(tb,i){return(C5_FAMILY[view]||view)+':'+i+':'+[...tb.querySelectorAll('thead th')].map(th=>th.textContent.trim()).join('|').slice(0,80)}
 function c5Tables(root,scope){if(!root)return;[...root.querySelectorAll('table')].forEach((tb,i)=>{if(tb.closest('.invoice,.c5-skip,.drp,.sup .clist')||tb.matches('.heat-tbl'))return;
- const heads=[...tb.querySelectorAll('thead th')].map(th=>th.textContent.replace(/[↕↑↓▲▼]/g,'').trim());
+ const heads=[...tb.querySelectorAll('thead th')].map(th=>{const c=th.cloneNode(true);c.querySelectorAll('.sq-sub').forEach(x=>x.remove());return c.textContent.replace(/[↕↑↓▲▼]/g,'').trim()});
  if(!tb.dataset.c5&&(heads.length||tb.tBodies[0]?.rows.length)){tb.dataset.c5='1';tb.classList.add('c5-ct');tb.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,k)=>{if(td.tagName==='TD'&&!td.dataset.label&&heads[k])td.dataset.label=heads[k]}));
   tb.querySelectorAll('tbody td, thead th').forEach(td=>{const c=[...td.childNodes].filter(n=>n.nodeType===1||n.textContent.trim());if(c.length===1&&c[0].matches?.('input[type="checkbox"]'))td.classList.add('c5-tap')})}
- if(!tb.closest('.sup'))c5Paginate(tb,(scope||'')+c5TableKey(tb,i));c5Sticky(tb)})}
+ if(!tb.closest('.sup,.c5-nopage'))c5Paginate(tb,(scope||'')+c5TableKey(tb,i));c5Sticky(tb)})}   /* 1.10.13: .c5-nopage = show every row (the version history) */
 function c5Paginate(tb,key){const body=tb.tBodies[0];if(!body)return;const all=[...body.rows].filter(r=>!r.classList.contains('c5-sub'));all.forEach(r=>{if(r.hasAttribute('data-c5-out'))r.hidden=true});const rows=all.filter(r=>!r.hasAttribute('data-c5-out'));const N=rows.length;
  const wrap=tb.closest('.tablewrap')||tb,old=wrap.nextElementSibling?.classList.contains('c5-pager')?wrap.nextElementSibling:null;if(old)old.remove();
  if(N<=UI_PAGE.pagerOver){rows.forEach(r=>r.hidden=false);return}

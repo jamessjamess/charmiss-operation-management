@@ -126,7 +126,7 @@ async function supResumeAfterReset(){
 }
 /* The Ops demo SKUs / partners → the Supply master (one SKU + account_id set, CR-01 6.2 / 6.4). Every id is replaced as a whole JSON string,
    so record ids that merely contain an old code (e.g. AL-DIRECT-…-16160) keep their name and their guards still find them. */
-const SUP_SKU_ALIAS={'11021':'JB-FD-001','32160':'JB-LP-007','16310':'JB-CH-001','51001':'CP-SK-001','12070':'TF-FD-001','16160':'CM-LP-004'};
+const SUP_SKU_ALIAS={'11021':'91001','32160':'92007','16310':'93001','51001':'86001','12070':'61001','16160':'72004'};
 const SUP_PARTNER_ALIAS={p1:'A01',p2:'A03',p6:'A02',p3:'A08',p4:'A09',p5:'A10','ec-shopee':'A10','ec-lazada':'A11','ec-tiktok':'A12','ec-linecommerce':'A13','ec-lineoa':'A14','ec-web':'A15'};
 function supIntegrate(raw){
  let s=JSON.stringify(db);for(const [a,b] of Object.entries({...SUP_SKU_ALIAS,...SUP_PARTNER_ALIAS}))s=s.split('"'+a+'"').join('"'+b+'"');db=JSON.parse(s);

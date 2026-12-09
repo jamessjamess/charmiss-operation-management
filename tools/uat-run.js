@@ -23,6 +23,6 @@
     dump() { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(U.prefix)) out.push(localStorage.getItem(k)); } return out.join('\n'); }
   };
   const s = document.createElement('script'); s.src = 'tools/uat-supply.js?v=' + Date.now();
-  s.onload = () => { const c = document.createElement('script'); c.src = 'tools/uat-cr07.js?v=' + Date.now(); c.onload = () => { const d = document.createElement('script'); d.src = 'tools/uat-cr08.js?v=' + Date.now(); document.head.appendChild(d); }; document.head.appendChild(c); };   // v1.10.1: CR-08 suite   // CR-07 suites add to SupUAT
+  s.onload = () => { const c = document.createElement('script'); c.src = 'tools/uat-cr07.js?v=' + Date.now(); c.onload = () => { const d = document.createElement('script'); d.src = 'tools/uat-cr08.js?v=' + Date.now(); d.onload = () => { const e = document.createElement('script'); e.src = 'tools/uat-stk19.js?v=' + Date.now(); document.head.appendChild(e); }; document.head.appendChild(d); }; document.head.appendChild(c); };   // v1.10.1: CR-08 suite · v1.10.19: stk19 suite   // CR-07 suites add to SupUAT
   document.head.appendChild(s);
 })(window);

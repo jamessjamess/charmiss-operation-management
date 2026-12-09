@@ -102,6 +102,8 @@ function fcExample(M) {
 function fcMethodsTable(M, X, cur) {
   return `<table class="fc-tbl"><thead><tr><th>${St('fc_title')}</th><th class="num">${St('fc_unit')}</th>${X.auto ? `<th class="num">${St('fc_wape')}</th>` : ''}</tr></thead><tbody>${X.rows.map(x => `<tr class="${x.b === cur ? 'on' : ''}"><td>${U.esc(St('fc_' + x.b))}${x.b === cur ? ` <span class="pill ok">${St('fc_inuse')}</span>` : ''}${x.b === 'AUTO' ? `<div class="small muted">${St('fc_picked', { m: St('fc_' + X.auto.pick) })}</div>` : ''}</td><td class="num">${U.n(x.w, 1)}</td>${X.auto ? `<td class="num">${X.auto.wape[x.b] != null ? U.n(X.auto.wape[x.b], 1) + '%' : '—'}</td>` : ''}</tr>`).join('')}</tbody></table>`;
 }
+/* v1.10.17: the same table for the Ops warehouse drawer (one SKU · the run-rate basis the stock page uses) */
+window.cr4MethodsHTML = (M, r, cur) => { const F0 = App.F; if (!F0) App.F = {}; Calc.skuIdxFocus = r.i; let X = null; try { X = fcExample(M); } finally { Calc.skuIdxFocus = null; if (!F0) App.F = F0; } return X && X.r === r ? fcMethodsTable(M, X, cur) : ''; };   // App.F is null until a Supply page has opened
 function fcOpen(anchor) {
   if (typeof cr4PopClose === 'function') cr4PopClose();
   const M = App.model(), X = fcExample(M), cur = App.F.rr || 'L4W', u = (App.F.rm || App.S.rrMode) === 'unconstrained', el = cr4PopEl();

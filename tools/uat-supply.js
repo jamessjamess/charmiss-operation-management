@@ -42,7 +42,7 @@
 
   /* CR-07-0 R0-10: EXPECT says WHICH Supply pages a profile sees; the ORDER comes from the central menu table (CR4_NAV, set by cr06-core.js) */
   /* v1.9.1: Consign · Expiry · Replen · Quota open from การวิเคราะห์ (supAnalysis) — shown when the profile has any analysis page */
-  const HUB4 = ['Consign', 'Expiry', 'Replen', 'Quota'], HUBV = ['Stock', 'Consign', 'Expiry', 'Calendar', 'Replen', 'Quota'];
+  const HUB4 = ['Stock', 'Consign', 'Expiry', 'Replen', 'Quota'],   /* v1.10.17: supStock left จัดการ Stock (no tab) · opens from การวิเคราะห์ */ HUBV = ['Stock', 'Consign', 'Expiry', 'Calendar', 'Replen', 'Quota'];
   const menuOf = k => { const L = (EXPECT[k] || '').split(',').filter(Boolean); return L.filter(x => !HUB4.includes(x)).concat(L.some(x => HUBV.includes(x)) ? ['Analysis'] : []); };
   const expectedMenu = k => { const at = CR4_NAV.flatMap(g => g[2]); return menuOf(k).filter(x => !(global.hubIsTab && global.hubIsTab('sup' + x))).sort((a, b) => at.indexOf('sup' + a) - at.indexOf('sup' + b)).join(','); };
   /* CR-07-0 R0-10: rows per page / "show more" step / pager threshold / size options come from UI_PAGE (version.js) like the app */
@@ -753,7 +753,7 @@
     const still = acts().filter(a => a.type === 'ew_wos' && isOpen(a)), back2 = still.every(a => !a.condGone) && still.length === wos0 - 1;
     step('CR3-ACTION-NOCLOSE (condition gone → flagged, still open · confirm close)', gone && pill && rc.ok && back2, { open: wos0, flagged: goneL.length, after: still.length });
     // 5) added in the meeting: Planner any account · Manager MT only MT (TT refused)
-    const m1 = sopAdd({ title: 'UAT: check the 7-Eleven promo', sku: 'CM-FD-001', acc: 'A01', sev: 'high', owner: 'mgr-mt' });
+    const m1 = sopAdd({ title: 'UAT: check the 7-Eleven promo', sku: '71001', acc: 'A01', sev: 'high', owner: 'mgr-mt' });
     await login('manager', 'mgr-mt'); const m2 = sopAdd({ title: 'UAT: TT account', acc: 'A08', sev: 'low' }), m3 = sopAdd({ title: 'UAT: Watsons shelf', acc: 'A02', sev: 'medium' });
     const mtSees = acts().filter(sopVisible), mtOk = mtSees.some(a => a.id === m1.id) && mtSees.some(a => a.id === m3.id) && mtSees.every(a => a.ch === 'MT' || sopMine(a));
     await login('manager', 'mgr-tt'); const ttSees = acts().filter(sopVisible), ttOk = !ttSees.some(a => a.id === m1.id || a.id === m3.id) && ttSees.every(a => a.ch === 'TT' || sopMine(a));
@@ -785,8 +785,8 @@
     sopTab = 'actions';
     // 9) plan lock day (A6 = 20): after it a next-month quota proposal / draft carries a warning and an audit entry · before it, none
     const nxt = Calc.monthKey(Calc.addMonths(Calc.monthStart(Calc.dn(dateKey(Date.now()))), 1)), day = +dateKey(Date.now()).slice(8, 10);
-    const qsku = 'CM-FD-002', pA = supPropose({ type: 'quota', sku: qsku, account: 'A02', period: nxt, qty: 120, detail: 'UAT lock' });
-    setS({ planLockDay: 28 }); const pB = supPropose({ type: 'quota', sku: 'CM-FD-004', account: 'A02', period: nxt, qty: 80, detail: 'UAT lock' }); setS({ planLockDay: 20 });
+    const qsku = '71002', pA = supPropose({ type: 'quota', sku: qsku, account: 'A02', period: nxt, qty: 120, detail: 'UAT lock' });
+    setS({ planLockDay: 28 }); const pB = supPropose({ type: 'quota', sku: '71004', account: 'A02', period: nxt, qty: 80, detail: 'UAT lock' }); setS({ planLockDay: 20 });
     step('CR3-LOCK (after day 20 → warning + audit · lock day 28 → none)', day > 20 ? (pA.ok && pA.lockWarn && db.logs.some(l => l.event === 'sopLockEvent' && l.ref.startsWith(pA.prop.id)) && pB.ok && !pB.lockWarn) : (pA.ok && !pA.lockWarn), { today: day, a: pA.lockWarn, b: pB.lockWarn });
     // 10) Supply Review: Monthly = 4 S&OP parts · Weekly = + open actions
     global.navigate('supReview'); await wait(1200); const wk = !!document.querySelector('#rp-actions');
@@ -989,8 +989,12 @@
     document.querySelector('[data-ofb-chip="q"]')?.click(); await wait(100); const chips1 = document.querySelectorAll('.ofb-chip').length;
     document.querySelector('[data-ofb-clear]')?.click(); await wait(100); const chips0 = document.querySelectorAll('.ofb-chip').length;
     global.ofbState('orders').d = 'all'; global.ofbApply('orders'); await wait(80);
+    // v1.10.20 hides ยอดรวมสุทธิ by default — turn the column on for the sort check, then put this account's choice back
+    const olKeep = typeof global.olKey === 'function' ? c5Store.get(global.olKey(), null) : null, olOn = typeof global.olSave === 'function' && !global.olCols().includes('total');
+    if (olOn) { global.olSave(global.olCols().concat('total')); global.render(); await wait(80); }
     document.querySelector('[data-ofb-sort="total"]')?.click(); await wait(80); const t1 = global.filteredDetailedOrders().map(o => orderSum(o)); const desc = t1.every((x, k) => k === 0 || t1[k - 1] >= x);
     document.querySelector('[data-ofb-sort="total"]')?.click(); await wait(80); const t2 = global.filteredDetailedOrders().map(o => orderSum(o)); const asc = t2.every((x, k) => k === 0 || t2[k - 1] <= x);
+    if (olOn) { c5Store.set(global.olKey(), olKeep); global.render(); await wait(80); }
     let sheet = null; if (phone) { document.querySelector('[data-ofb-sheet="orders"]')?.click(); await wait(80); sheet = !!document.querySelector('#cr4Pop.sheet'); global.cr4PopClose(); }
     await login('salesAdmin', 'sa-mt'); global.navigate('orders'); await wait(100); const dl = [...document.querySelectorAll('#ofbPl-orders option')].map(o => o.value), mtNames = db.partners.filter(global.visiblePartner).map(p => p.name);
     const scopeOk = dl.every(x => mtNames.includes(x)) && !db.partners.filter(p => !global.visiblePartner(p)).some(p => dl.includes(p.name));
@@ -1028,15 +1032,15 @@
 
     // CR4-SKU-SEARCH — old Ops code · barcode · partner code · name → the SKU · "เลือก 1 SKU" → SKU 360 (shareable) · same numbers as the drawer
     await login('planner'); await supReady('supOverview');
-    global.inCfg('A01').map['UAT-PC-001'] = 'JB-FD-001'; const pmB = (db.productMaster || []).find(p => p.barcode && App.DB.skuIdx.has(p.sku));
-    const sr = { alias: global.cr4SkuSearch('11021').includes('JB-FD-001'), partner: global.cr4SkuSearch('UAT-PC-001').includes('JB-FD-001'), barcode: pmB ? global.cr4SkuSearch(String(pmB.barcode)).includes(pmB.sku) : null, name: global.cr4SkuSearch(App.DB.skus[0].name.slice(0, 12)).includes(App.DB.skus[0].sku) };
+    global.inCfg('A01').map['UAT-PC-001'] = '91001'; const pmB = (db.productMaster || []).find(p => p.barcode && App.DB.skuIdx.has(p.sku));
+    const sr = { alias: global.cr4SkuSearch('11021').includes('91001'), partner: global.cr4SkuSearch('UAT-PC-001').includes('91001'), barcode: pmB ? global.cr4SkuSearch(String(pmB.barcode)).includes(pmB.sku) : null, name: global.cr4SkuSearch(App.DB.skus[0].name.slice(0, 12)).includes(App.DB.skus[0].sku) };
     delete global.inCfg('A01').map['UAT-PC-001'];
-    const fq = document.querySelector('#fQ'); fq.value = '11021'; fq.dispatchEvent(new Event('input')); await wait(80); document.querySelector('.ta-box [data-ta-one="JB-FD-001"]')?.click(); await wait(1200);
+    const fq = document.querySelector('#fQ'); fq.value = '11021'; fq.dispatchEvent(new Event('input')); await wait(80); document.querySelector('.ta-box [data-ta-one="91001"]')?.click(); await wait(1200);
     const s360 = { h1: document.querySelector('#main .pagehead h1')?.innerText, hash: location.hash, inline: !!document.querySelector('#s360Body .dr-head') };
-    const R = App.model().rows.find(r => r.sku === 'JB-FD-001'), kp = [...document.querySelectorAll('.s360-kpis .kpi .v')].map(x => x.innerText.trim());
+    const R = App.model().rows.find(r => r.sku === '91001'), kp = [...document.querySelectorAll('.s360-kpis .kpi .v')].map(x => x.innerText.trim());
     const sameNums = R && kp[0] === (R.stockoutDn == null ? '—' : global.U.date(R.stockoutDn)) && num(kp[2]) === Math.round(R.rop);
     App.setF({ q: '' }); await wait(600);
-    step('CR4-SKU-SEARCH', sr.alias && sr.partner && sr.barcode !== false && sr.name && s360.h1 === St('s360') && /q=JB-FD-001/.test(s360.hash) && s360.inline && sameNums, { sr, s360, kp });
+    step('CR4-SKU-SEARCH', sr.alias && sr.partner && sr.barcode !== false && sr.name && s360.h1 === St('s360') && /q=91001/.test(s360.hash) && s360.inline && sameNums, { sr, s360, kp });
 
     // CR4-PORTFOLIO — several SKUs: ฿ only · SKUs expected out / below ROP per week = a hand count from each SKU's projection (3 weeks)
     await supReady('supOverview'); const MP = App.model(), qBtn = document.querySelector('[data-unit="projUnit"] [data-v="q"]');
@@ -1391,7 +1395,7 @@
       const menu = new Set([...document.querySelectorAll('aside nav button[data-view]')].map(b => b.dataset.view)), oldGate = typeof cr6VisitV15 === 'function' ? cr6VisitV15 : cr6VisitBefore, diff = [], denied = [];   // v1.5 gate incl. Admin before DC-18
       for (const v of CR6_ALL_VIEWS()) {
         const was = oldGate(v), now = global.workCanVisit(v);
-        const reach = menu.has(v) || (['payments', 'shipping'].includes(v) && menu.has('orders')) || (v === 'stockoverview' && menu.has('allocation') && now) || (v === 'supProposals' && menu.has('supSop') && now) || (v === 'erp' && menu.has('erp')) || (v === 'documents' && menu.has('orders') && now) || (v === 'soRequests' && menu.has('reviewQueue') && now) || (['supConsign', 'supExpiry', 'supReplen', 'supQuota'].includes(v) && menu.has('supAnalysis') && now) || (!!global.hubIsTab && global.hubIsTab(v) && menu.has(global.hubEntryOf(v)) && now);   // v1.9.8: a page of a group opens from the group's tab bar   // v1.9.1: analysis hub   // CR-07k K3: old SO requests = review queue tab
+        const reach = menu.has(v) || (['payments', 'shipping'].includes(v) && menu.has('orders')) || (v === 'stockoverview' && menu.has('allocation') && now) || (v === 'supProposals' && menu.has('supSop') && now) || (v === 'erp' && menu.has('erp')) || (v === 'documents' && menu.has('orders') && now) || (v === 'soRequests' && menu.has('reviewQueue') && now) || (['supStock', 'supConsign', 'supExpiry', 'supReplen', 'supQuota'].includes(v) && menu.has('supAnalysis') && now) || (!!global.hubIsTab && global.hubIsTab(v) && menu.has(global.hubEntryOf(v)) && now);   // v1.9.8: a page of a group opens from the group's tab bar   // v1.9.1: analysis hub   // CR-07k K3: old SO requests = review queue tab
         const adminAll = r === 'admin' && !was && now;   // asked during CR-06: Admin opens every page (view only)
         if (r === 'admin' && !now) diff.push(v + ':admin should see every page');
         if (was !== now && !adminAll && !(v === 'supSop' && !was && oldGate('supProposals'))) diff.push(v + ':' + was + '→' + now);
@@ -1430,7 +1434,7 @@
     rd.props = { view, tab: document.querySelector('#page .orderTabs .selected')?.dataset.sopTab, menu: document.querySelector('aside nav button.active')?.dataset.view, hash: location.hash };
     location.hash = '#erp'; for (let k = 0; k < 20 && view !== 'erp'; k++) await wait(100); await wait(200);
     rd.erp = { view, rows: document.querySelectorAll('[data-cr6-sys]').length, menu: document.querySelector('aside nav button.active')?.dataset.view };
-    step('CR6-REDIRECT', rd.wms.view === 'stockoverview' && rd.wms.h1 === t('stockoverview') && rd.wms.tab === t('workActual') && rd.wms.menu === 'stockoverview' && rd.props.view === 'supSop' && rd.props.tab === 'props' && rd.props.menu === 'supSop' && rd.erp.view === 'erp' && rd.erp.rows === 6 && rd.erp.menu === 'erp', rd);
+    step('CR6-REDIRECT', rd.wms.view === 'stockoverview' && rd.wms.h1 === (global.hubTitleOf ? global.hubTitleOf('stockoverview') : t('stockoverview')) &&rd.wms.tab === t('workActual') && rd.wms.menu === 'stockoverview' && rd.props.view === 'supSop' && rd.props.tab === 'props' && rd.props.menu === 'supSop' && rd.erp.view === 'erp' && rd.erp.rows === 6 && rd.erp.menu === 'erp', rd);
 
     // CR6-INBOX-MATCH — home count = decision panel + proposals tab · a decision in the home drawer updates every place · audited
     await login('planner'); await supReady('supOverview'); const M0 = App.model(), pr = supPropose({ type: 'po', sku: M0.rows[3].sku, qty: 300, lt: 20 }); supPropAct(pr.prop.id, 'submit');

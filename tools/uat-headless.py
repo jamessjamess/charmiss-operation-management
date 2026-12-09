@@ -324,6 +324,7 @@ def build_fixture(exe, base):
         pg.goto(base + '/index.html', APP_READY)
         pg.eval(INJECT, wait=True, timeout=90)
         pg.eval("SupUAT.login('director')", wait=True)          # the old runs reset while signed in (audit line · resume session)
+        pg.eval("sessionStorage.setItem('uat.headless','1');'mark'")   # 1.10.23: the reloaded tab is a test tab (no sample build after the reset)
         pg.eval("setTimeout(()=>supResetDataset('integrated'),50);'reset'")
         time.sleep(2)
         end = time.time() + 180

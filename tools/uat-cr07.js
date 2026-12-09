@@ -13,7 +13,7 @@
   /* table 07a-1 written out here (the expectation — not read from CR7_PAGES) */
   const PAGES_07A = {
     'sales-mt': 'overview orders payments shipping returns customers allocation access', 'sales-tt': 'overview orders payments shipping returns customers access',
-    'sa-direct': 'overview orders payments shipping workQueue returns customers documents access', marcom: 'overview access', 'marcom-lead': 'overview access'
+    'sa-direct': 'overview orders payments shipping workQueue returns customers documents access', marcom: 'overview access allocation', 'marcom-lead': 'overview access allocation'   // v1.10.6: Marcom opens the Quota page for the MARCOM/KOL pool
   };
   /* table of new rights (07a): ceiling and default per profile id — written out here */
   const RIGHTS = {
@@ -204,14 +204,23 @@
     global.navigate('orders'); global.ofbState('orders').d = 'all'; global.ofbApply('orders'); await wait(200);
     const rb = document.querySelector(`[data-cr6-stage="cr7"][data-id="${dr.id}"]`); dt.rowBtn = !!rb && rb.dataset.act === 'cr7Draft' && rb.textContent.includes(t('cr7D_IV'));
     rb?.click(); await wait(250); const f = document.getElementById('cr7DraftForm'); dt.modal = !!f;
-    if (f) { f.querySelector('[data-cr7-add="tester"]').click(); await wait(120); const f2 = document.getElementById('cr7DraftForm'); f2.querySelector('#cr7Ref').value = 'PO-UAT-7B'; f2.querySelector('[data-cr7-save]').click(); await wait(200); }
+    // v1.10.25: the dialog has one action — make the Draft + check + lock Quota (no plain save). The check runs for real, then the order and the
+    // Quota holds go back to how they were (Draft kept, not submitted), so the steps below and the later anchors see the same Quota as before.
+    const k25 = { o: JSON.stringify(dr), h: JSON.stringify(db.quotaHolds || []), r: db.cr7HoldRev, b: JSON.stringify(db.allocationBatches || []) };
+    if (f) { f.querySelector('[data-cr7-add="tester"]').click(); await wait(120); const f2 = document.getElementById('cr7DraftForm'); f2.querySelector('#cr7Ref').value = 'PO-UAT-7B';
+      dt.oneAction = !f2.querySelector('[data-cr7-save]') && (f2.querySelector('[data-cr7-submit]')?.textContent || '') === t('e25DraftBtn'); f2.querySelector('[data-cr7-submit]').click(); await wait(300); }
     dt.saved = !!dr.draft && dr.draft.lines.length === 2 && dr.draft.lines[1].lineType === 'tester' && dr.draft.lines[1].price === 0 && dr.draft.ref === 'PO-UAT-7B' && dr.draft.docType === 'IV';
+    { const held = global.cr7Holds().filter(h => h.orderId === dr.id && h.state !== 'released').length, res = dr.submit && dr.submit.result;
+      dt.checkLock = !!res && (res === 'pass' ? global.cr7Stage(dr) === 2 && held > 0 : global.cr7Stage(dr) === 1 && held === 0); dt.lockRes = res || null;
+      const m = document.getElementById('modal'); if (m && m.open) m.close();
+      const keep = JSON.parse(JSON.stringify(dr.draft)); Object.keys(dr).forEach(k => { delete dr[k]; }); Object.assign(dr, JSON.parse(k25.o), { draft: keep });
+      db.quotaHolds = JSON.parse(k25.h); db.cr7HoldRev = k25.r; db.allocationBatches = JSON.parse(k25.b); global.persist(); }
     dt.edit = global.cr7DraftSave(dr, Object.assign({}, dr.draft, { lines: [Object.assign({}, dr.draft.lines[0], { qty: 9 }), dr.draft.lines[1]] })).ok && dr.draft.lines[0].qty === 9;
     dt.badTester = global.cr7DraftSave(dr, Object.assign({}, dr.draft, { lines: [dr.draft.lines[0], Object.assign({}, dr.draft.lines[1], { price: 5 })] })).error === 'cr7DraftBad';
     dt.stage = global.cr7Stage(dr) === 1; dt.noQueue = (db.cr7Queue || []).length === dq0;
     dt.del = global.cr7DraftDelete(dr).ok && !dr.draft;
     await login('finance'); dt.financeDenied = global.cr7DraftSave(dr, global.cr7DraftNew(dr)).error === 'denied'; await login('salesAdmin', 'sa-mt');
-    step('CR7B-DRAFT (row button · tester price 0 · save / edit / delete · no TRCLOUD command · rights)', Object.values(dt).every(Boolean), dt);
+    step('CR7B-DRAFT (row button · tester price 0 · one action = Draft + check + lock (1.10.25) · edit / delete · no TRCLOUD command · rights)', Object.entries(dt).every(([k, v]) => k === 'lockRes' || Boolean(v)), dt);
 
     // CR7B-SUBMIT — pass · partly · short · adjust then pass · the modal numbers = quota free (v1.6 way) + stock available
     const qf = global.cr7QuotaFree(base, SKU), noQ = (typeof masterSkus === 'function' ? masterSkus() : []).map(s => s.sku || s.id).concat(seedProducts.map(p => p[0])).find(s => s && s !== SKU && quotaFor(P, s) === 0 && wmsRow(s).usable > 0);
@@ -220,8 +229,8 @@
     global.cr7DraftSave(pa, { ...pa.draft, lines: [{ sku: SKU, qty: freeNow + 25, price: 199, lineType: 'sale' }] }); const rpa = global.cr7SubmitDomain(pa);
     const sh = noQ ? mk([{ sku: noQ, qty: 4, price: 99 }]) : null; let rsh = null; if (sh) { global.cr7DraftSave(sh, global.cr7DraftNew(sh)); rsh = global.cr7SubmitDomain(sh); }
     const su = { qf, freeNow, noQ, pass: rp.result === 'pass' && global.cr7Stage(sp) === 2, partial: rpa.result === 'partial' && global.cr7Stage(pa) === 1 && global.cr7Flags(pa).includes('short') && rpa.rows[0].avail === freeNow && rpa.rows[0].need === freeNow + 25, fail: !!rsh && rsh.result === 'fail' && global.cr7Flags(sh).includes('short') };
-    // the formula (07c): free of the pair (cr7QuotaState) − v1.6 orders still open (not the drafts of other orders)
-    su.formula = rpa.rows[0].quota === Math.max(0, global.cr7QuotaState(P, SKU).free - global.cr7LegacyOpen(P, SKU, pa.id, true)) && rpa.rows[0].atp === global.cr7Atp(SKU, pa.id);
+    // the formula (07c → v1.10.6): free of the channel pool (every account of the channel + its Tester rows) − v1.6 orders still open in the pool · never below the account's own free
+    su.formula = rpa.rows[0].quota === global.qpFree(pa, SKU) && rpa.rows[0].quota >= Math.max(0, global.cr7QuotaState(P, SKU).free - global.cr7LegacyOpen(P, SKU, pa.id, true)) && rpa.rows[0].atp === global.cr7Atp(SKU, pa.id);
     global.cr7SubmitModal(pa.id); await wait(200); const mrow = document.querySelector('#cr7SubmitResult [data-res="partial"]');
     su.modal = !!mrow && (mrow.innerText || '').includes(tp('cr7Part', { a: n(freeNow), b: n(freeNow + 25) })) && !!document.querySelector('#cr7SubmitResult [data-cr7-opt="adjust"]') && !!document.querySelector('#cr7SubmitResult [data-cr7-opt="wait"]') && !(document.querySelector('#cr7SubmitResult')?.innerText || '').includes('ATP');
     document.querySelector('#cr7SubmitResult [data-cr7-opt="adjust"]')?.click(); await wait(250); su.adjustOpens = !!document.getElementById('cr7DraftForm') && pa.draft.lines[0].qty === freeNow; closeModal();
@@ -307,9 +316,9 @@
     const need = Math.max(1, Math.min(global.cr7QuotaFree(A, SKU), global.cr7Atp(SKU, A.id)));
     global.cr7DraftSave(A, Object.assign(global.cr7DraftNew(A), { lines: [{ sku: SKU, qty: need, price: 199, lineType: 'sale' }] })); global.cr7DraftSave(B, global.cr7DraftNew(B));
     const rA = global.cr7SubmitDomain(A), rB = global.cr7SubmitDomain(B), qA = st(), hA = global.cr7OrderHolds(A.id)[0];
-    const ra = { need, a: rA.result, b: rB.result, bAvail: rB.rows && rB.rows[0].avail, heldA: held(A, 'reserved'), free: [q0.free, qA.free], reserved: [q0.reserved, qA.reserved], exp7: !!hA && Math.abs(hA.expiresAt - (hA.time + 7 * 864e5)) < 1000 };
+    const ra = { need, a: rA.result, b: rB.result, bAvail: rB.rows && rB.rows[0].avail, heldA: held(A, 'reserved'), free: [q0.free, qA.free], reserved: [q0.reserved, qA.reserved], noExp: !!hA && hA.expiresAt == null };
     A.status = 'cancelled'; persist(); const qAc = st();   // cancelling A gives the quota back
-    step('CR7C-RACE (2nd Submit of the same quota = short · hold 7 days · cancel releases)', ra.a === 'pass' && ra.b !== 'pass' && ra.bAvail === 0 && ra.heldA === need && qA.reserved === q0.reserved + need && qA.free === q0.free - need && ra.exp7 && held(A, 'released') === need && qAc.free === q0.free && qAc.reserved === q0.reserved, Object.assign(ra, { afterCancel: qAc.free }));
+    step('CR7C-RACE (2nd Submit of the same quota = short · lock with no expiry (v1.10.8) · cancel releases)', ra.a === 'pass' && ra.b !== 'pass' && ra.bAvail === 0 && ra.heldA === need && qA.reserved === q0.reserved + need && qA.free === q0.free - need && ra.noExp && held(A, 'released') === need && qAc.free === q0.free && qAc.reserved === q0.reserved, Object.assign(ra, { afterCancel: qAc.free }));
     B.status = 'cancelled'; persist();
 
     // CR7C-LOCK — review passes → every hold locked · stage 3 · free unchanged · drawer shows it
@@ -334,13 +343,17 @@
     G.ship = 'shipped'; G.shippedAt = Date.now(); persist(); og.usedOut = held(G, 'used') === 4 && !held(G, 'locked');
     step('CR7C-USE-OUT (consignment: locked at SO · used at goods out)', og.kind === 'mt-consign' && og.issued && og.doc === 'SO-consign' && og.lockedAtSO && og.usedOut, og);
 
-    // CR7C-EXPIRE — a hold near expiry shows in Admin's My work · past expiry: released · stage 1 · ⚑ short "hold expired" · timeline · resubmit works
-    const H = mk([{ sku: SKU, qty: 3, price: 199 }]), fH = st().free; sub(H); global.cr7OrderHolds(H.id).forEach(h => { h.expiresAt = Date.now() + 12 * 3600e3; }); persist();
-    global.navigate('overview'); await wait(500); const ex = { soon: !!document.querySelector(`[data-cr7-work="holdSoon"][data-hm-order="${H.id}"]`) };
-    const nSw = global.cr7QuotaSweep(Date.now() + 8 * 864e5);
-    Object.assign(ex, { swept: nSw >= 1, released: held(H, 'released') === 3 && !held(H, 'reserved'), stage1: global.cr7Stage(H) === 1, flag: global.cr7Flags(H).includes('short') && global.cr7FlagChips(H).includes(t('cr7HoldExpired')), event: (H.events || []).some(e => e.key === 'cr7EvExpire'), free: st().free === fH });
-    const rH = global.cr7SubmitDomain(H); ex.again = rH.result === 'pass' && held(H, 'reserved') === 3 && global.cr7Stage(H) === 2;
-    step('CR7C-EXPIRE (warning 1 day before · expiry releases · stage 1 + ⚑ · timeline · resubmit)', Object.values(ex).every(Boolean), ex);
+    // CR7C-NO-EXPIRE (v1.10.8 replaces CR7C-EXPIRE) — Submit locks the quota with no expiry date · an old-style date is cleared · a sweep 30 days on releases nothing
+    // · no My-work warning · stage stays 2 · no ⚑ / timeline expiry · the drawer and labels say ล็อก (never จอง) · resubmit still works
+    const H = mk([{ sku: SKU, qty: 3, price: 199 }]), fH = st().free; sub(H); const ex = { noDate: global.cr7OrderHolds(H.id).length > 0 && global.cr7OrderHolds(H.id).every(h => h.expiresAt == null) };
+    global.cr7OrderHolds(H.id).forEach(h => { h.expiresAt = Date.now() + 12 * 3600e3; }); persist(); ex.cleared = global.cr7OrderHolds(H.id).every(h => h.expiresAt == null);
+    global.navigate('overview'); await wait(500); ex.noSoon = !document.querySelector(`[data-cr7-work="holdSoon"][data-hm-order="${H.id}"]`);
+    global.cr7OrderHolds(H.id).forEach(h => { h.expiresAt = Date.now() - 1000; }); const nSw = global.cr7QuotaSweep(Date.now() + 30 * 864e5);
+    const dr = global.cr7QuotaHTML(H);
+    Object.assign(ex, { kept: held(H, 'reserved') === 3 && !held(H, 'released'), stage2: global.cr7Stage(H) === 2, noFlag: !global.cr7FlagChips(H).includes(t('cr7HoldExpired')), noEvent: !(H.events || []).some(e => e.key === 'cr7EvExpire'), free: st().free === fH - 3,
+      label: t('cr7Q_reserved') === t('cr7Q_locked'), drawer: !/จอง|reserved/i.test(dr.replace(/data-cr7-hold="[a-z]+"/g, '').replace(/cr7-q-[a-z]+/g, '')) && !dr.includes(t('cr7QExpire')) });
+    const rH = global.cr7SubmitDomain(H); ex.noDouble = held(H, 'reserved') + held(H, 'locked') === 3 && global.cr7Stage(H) >= 2;
+    step('CR7C-NO-EXPIRE (Submit = ล็อก no expiry · sweep +30 days keeps it · stage 2 · no warning / ⚑ · drawer says ล็อก · resubmit never locks twice)', Object.values(ex).every(Boolean), Object.assign(ex, { nSw, re: rH.result }));
 
     // CR7C-LEGACY — documents made before 07c keep the v1.6 deduction (quotaStage SO = at SO · IV = at IV) · the policy page is read-only by document type
     const L = mk([{ sku: SKU, qty: 2, price: 199 }]), cl0 = consumedFor(P, SKU);
@@ -356,8 +369,8 @@
     const row = document.querySelector(`[data-stock-receive="${P}"][data-stock-sku="${SKU}"]`)?.closest('tr'), qs = st();
     const sm = { cols: document.querySelectorAll('#page th [data-cr7-qcol]').length === 4, row: !!row, table: !!row && ['reserved', 'locked', 'used', 'free'].every(k => Number(row.querySelector(`[data-cr7-q="${k}"] b`)?.textContent.replace(/[^\d-]/g, '')) === qs[k]) };
     if (W < 768) sm.noScroll = document.documentElement.scrollWidth <= innerWidth + 1;
-    const M = mk([{ sku: SKU, qty: 1, price: 199 }]); sm.check = orderQuota(M).find(r => r.sku === SKU)?.left === qs.free;
-    step('CR7C-SAME (quota table columns · drawer · order check = cr7QuotaState)', Object.values(sm).every(Boolean), Object.assign(sm, { qs }));
+    const M = mk([{ sku: SKU, qty: 1, price: 199 }]); sm.check = orderQuota(M).find(r => r.sku === SKU)?.left === global.qpFreeOf(P, SKU);   // v1.10.6: an order checks the channel pool
+    step('CR7C-SAME (quota table columns · drawer · order check = channel pool)', Object.values(sm).every(Boolean), Object.assign(sm, { qs }));
 
     // CR7C-FEED — Supply quota: reserved = reserved + locked · committed = used · selfCheck 9 (quota_ops) still passes
     const fr = global.feedReserved(P, SKU), qf = st(), fd = { reserved: fr === qf.reserved + qf.locked, committed: Math.max(0, consumedFor(P, SKU) - fr) === qf.used };
@@ -634,16 +647,19 @@
     const rK = global.cr7NsRequest({ type: 'kol', name: 'คุณเอ (KOL UAT)', phone: '081-777-0001', address: addr, campaign: 'PR Box ธ.ค. UAT', prBox: true, lines: [{ sku, qty: 3 }] }), oK = rK.order;
     rq.kol = !!rK.ok && oK.partner === 'ns-kol' && oK.prBox === true && global.canAccessOrder(oK); rq.noTester = !global.cr7NsCanRequest('testerMT');
     global.navigate('overview'); await wait(250); rq.marcomQuick = !!document.querySelector('aside nav button[data-view="orderEntry"]') && !global.workCanVisit('nonsale');
-    global.navigate('nonsale'); await wait(250); rq.marcomUi = view === 'orderEntry' && !!JE && JE.mode === 'ns' && !!document.querySelector(`[data-o2c-mine-row="${oK && oK.id}"] [data-cr7-prbox]`) && (W < 768 ? noScroll() : fit());
+    global.navigate('nonsale'); await wait(250); const onEntry = view === 'orderEntry' && !!JE && JE.mode === 'ns'; if (typeof global.jeSetTab === 'function') { global.jeSetTab('track'); global.render(); await wait(200); }   // 1.10.25: your orders are in the tab "ติดตามคำสั่งซื้อที่สร้าง"
+    rq.marcomUi = onEntry && !!document.querySelector(`[data-o2c-mine-row="${oK && oK.id}"] [data-cr7-prbox]`) && (W < 768 ? noScroll() : fit());
+    if (typeof global.jeSetTab === 'function') global.jeSetTab('new');
     step('CR7F-REQUEST (Sales MT → single Tester · Marcom → KOL + PR Box · own types only · quick link · page)', Object.values(rq).every(Boolean), rq);
 
     // CR7F-SUBMIT — Admin makes the Draft TS (address + purpose · free lines) · Submit checks the non-sale pool → Q-reserved (non-sale · type) · short → not passed
     await login('salesAdmin', 'sa-mt');
     const d1 = global.cr7DraftSave(oT, global.cr7DraftNew(oT)), s1 = global.cr7SubmitDomain(oT);
     const sb = { draft: !!d1.ok && oT.draft.docType === 'TS', pass: s1.result === 'pass', reserved: held(oT, 'reserved') === 4, kind: global.cr7OrderHolds(oT.id).every(h => h.kind === 'nonsale' && h.nonsaleType === 'testerMT'), pool: global.cr7NsState('testerMT', sku).reserved === 4 && global.cr7NsState('testerMT', sku).free === 16 };
-    const rS = global.cr7NsRequest({ type: 'testerMT', partner: store.id, address: addr, campaign: 'เกิน Quota UAT', lines: [{ sku, qty: 17 }] }), oS = rS.order;
+    const mtFree = global.qpFreeOf(store.id, sku);   // v1.10.6: a Tester MT order draws from the MT pool (MT accounts + Tester MT rows) — short = over the pool
+    const rS = global.cr7NsRequest({ type: 'testerMT', partner: store.id, address: addr, campaign: 'เกิน Quota UAT', lines: [{ sku, qty: mtFree + 1 }] }), oS = rS.order;
     global.cr7DraftSave(oS, global.cr7DraftNew(oS)); const s2 = global.cr7SubmitDomain(oS);
-    sb.short = s2.result !== 'pass' && !held(oS, 'reserved') && (s2.rows || []).some(r => r.quota === 16);
+    sb.short = s2.result !== 'pass' && !held(oS, 'reserved') && (s2.rows || []).some(r => r.quota === mtFree);
     sb.noIssue = global.cr7Issue(oT).error === 'cr7NsNeedOk' && !global.cr7NsCanApprove(oT);
     await login('salesAdmin', 'sa-ecom');
     const dK = global.cr7DraftSave(oK, global.cr7DraftNew(oK)), sK = global.cr7SubmitDomain(oK);
@@ -1050,12 +1066,12 @@
     fo.keep = st(two.rich, two.sku).reserved === fr.reserved && st(two.rich, two.sku).locked === fr.locked && st(two.rich, two.sku).used === fr.used && st(two.rich, two.sku).free === fr.free - 2;
     step('CR7J-BATCH-FREEONLY (only free moves · reserved / locked / used untouched)', all(fo), fo);
 
-    // CR7J-AUTO-DRAFT — Submit short of quota → a draft batch from the channel partner with the most free quota · once per order
-    await login('salesAdmin', 'sa-tt'); const need = st(two.poor, two.sku).free + 3, A = mk(two.poor, two.sku, need), sA = global.cr7SubmitDomain(A), sA2 = global.cr7SubmitDomain(A);
+    // CR7J-AUTO-DRAFT — v1.10.6 pools: an account short of its OWN quota orders from the channel pool → passes · no draft batch (a move inside one pool adds nothing) · the scan still runs once
+    await login('salesAdmin', 'sa-tt'); const need = Math.max(0, st(two.poor, two.sku).free) + 3, poolFree = global.qpFreeOf(two.poor, two.sku), A = mk(two.poor, two.sku, need), sA = global.cr7SubmitDomain(A), sA2 = global.cr7SubmitDomain(A);
     const bA = global.cr7Batches().filter(b => b.autoKey === 'submit:' + A.id);
-    const ad = { short: sA.result !== 'pass', made: bA.length === 1 && bA[0].why === 'submit' && bA[0].status === 'draft' && bA[0].lines[0].to === two.poor && bA[0].lines[0].qty >= 3, once: sA2.batch === bA[0].id };
+    const ad = { roomy: poolFree >= need, pass: sA.result === 'pass', noDraft: bA.length === 0 && !sA2.batch, noSuggest: global.cr7BaSuggestFrom(two.poor, two.sku, 5) === null };
     await login('admin'); const sc1 = global.cr7BaScan(), sc2 = global.cr7BaScan(); ad.scanOnce = !!sc1.ok && sc2.made === 0;
-    step('CR7J-AUTO-DRAFT (Submit short → draft batch · no duplicate per reason)', all(ad), Object.assign(ad, { scan: sc1.made }));
+    step('CR7J-AUTO-DRAFT (pool: short of own quota → pass · no draft batch · scan once)', all(ad), Object.assign(ad, { need, poolFree, scan: sc1.made }));
 
     // CR7J-NONSALE — the non-sale tab shows the same numbers as the free-goods page (3 states) · v1.9.4: the tab IS that table (approved · reserved + locked · used · free)
     await login('admin'); const qn = global.cr7NsQuotaSet('testerTT', two.sku, 20, 'UAT 7J').quota; await login('director'); global.cr7NsQuotaDecide(qn.id, true);

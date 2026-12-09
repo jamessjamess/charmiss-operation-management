@@ -42,7 +42,13 @@
    "cr04-ops.js",
    "cr05-*.js",
    "cr06-*.js",
-   "cr07-*.js"
+   "cr07-*.js",
+   "ops-pool.js",
+   "ops-lock.js",
+   "ops-stkq.js",
+   "ops-uatsku.js",
+   "data/uat-sku.js",
+   "ops-sku5.js"
   ],
   "supply": [
    "supply/**/*.js",
@@ -670,12 +676,36 @@
    "watch": [
     "@ops",
     "ops-q8.js",
+    "ops-pool.js",
+    "ops-lock.js",
+    "ops-stkq.js",
+    "ops-uatsku.js",
     "tools/uat-cr08.js"
    ],
    "est": 3
+  },
+  "stk19-1440": {
+   "call": "SupUAT.stk19()",
+   "width": 1440,
+   "tags": [
+    "ui",
+    "data"
+   ],
+   "cr": "stk19",
+   "watch": [
+    "@ops",
+    "ops-stkw.js",
+    "ops-stkd.js",
+    "ops-stkq.js",
+    "ops-stk19.js",
+    "ops-q8.js",
+    "tools/uat-stk19.js"
+   ],
+   "est": 2
   }
  },
  "order": [
+  "stk19-1440",
   "cr08-1440",
   "cr07k-1440",
   "cr07k-390",

@@ -55,6 +55,8 @@ MIX = {  # brand → category → number of SKUs (120 in total)
     "TF": {"LP": 6, "SK": 12, "FD": 3, "CH": 2, "PW": 1, "EY": 1},
     "JB": {"LP": 8, "CH": 6, "EY": 5, "FD": 2, "PW": 2, "SK": 2},
 }
+SKU5_BR = {"CM": "7", "CP": "8", "JB": "9", "TF": "6"}
+SKU5_CT = {"FD": "1", "LP": "2", "CH": "3", "EY": "4", "PW": "5", "SK": "6"}
 SHADES = ["01 Rose", "02 Coral", "03 Nude", "04 Berry", "05 Peach", "06 Brick", "07 Mauve", "08 Cherry",
           "N1 Ivory", "N2 Natural", "N3 Sand", "N4 Honey"]
 SIZES = ["30ml", "50ml", "100ml", "15g", "200ml"]
@@ -103,6 +105,7 @@ def double_day_in_week(ws):  # 9.9, 10.10, 11.11, 12.12 … mega-sale days for E
 
 # ----------------------------------------------------------------------------------------------- SKUs
 skus = []
+used_names = set()   # v1.10.13: every product name is unique
 n = 0
 for bcode, cats in MIX.items():
     for ccode, cnt in cats.items():
@@ -113,17 +116,24 @@ for bcode, cats in MIX.items():
             if ccode == "SK":
                 variant = SIZES[(i // len(c["lines"])) % len(SIZES)]
             else:
-                variant = SHADES[(i * 5 + n) % len(SHADES)]
+                # v1.10.13: (i*5+n) repeats every 4th SKU of a line (30 of 120 names were copies) → take the next free shade
+                k = (i * 5 + n) % len(SHADES)
+                while f"{BRANDS[bcode]} {line} {SHADES[k]}" in used_names:
+                    k = (k + 1) % len(SHADES)
+                variant = SHADES[k]
+            used_names.add(f"{BRANDS[bcode]} {line} {variant}")
             cost = round(rng.uniform(*c["cost"]), 2)
             price = int(round(cost * rng.uniform(2.8, 3.6) / 10.0)) * 10 - 1
             d = min(3500, max(40, math.exp(rng.gauss(math.log(330), 0.8))))
             moq = next((m for m in (1000, 2000, 3000, 5000, 10000) if m >= d * 6), 10000)
             skus.append(dict(
-                sku=f"{bcode}-{ccode}-{len([s for s in skus if s['sku'].startswith(bcode + '-' + ccode)]) + 1:03d}",
+                # v1.10.10: 5-digit codes = brand digit + category digit + serial (CM-FD-001 → 71001)
+                sku=f"{SKU5_BR[bcode]}{SKU5_CT[ccode]}{len([s for s in skus if s['bcode'] == bcode and s['ccode'] == ccode]) + 1:03d}",
                 name=f"{BRANDS[bcode]} {line} {variant}", brand=BRANDS[bcode], bcode=bcode, category=c["name"], ccode=ccode,
                 uom="pcs", unit_cost=cost, std_price=price, shelf_life_months=c["sl"], moq=moq,
                 lead_time_days=rng.choice([45, 60, 60, 75, 90, 105]), safety_days=rng.choice([14, 21, 21, 30]),
                 status="Active", d=d, slope=rng.uniform(-0.25, 0.3), idx=n))
+assert len({s["name"] for s in skus}) == len(skus), "two SKUs share a product name"
 
 # ---------- scenario assignment (deterministic)
 pool = list(range(len(skus)))

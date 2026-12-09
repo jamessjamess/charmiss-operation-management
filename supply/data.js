@@ -98,6 +98,7 @@
   const Store = {
     async all() {
       let out = {};
+      if (global.SKU5_IDB) { try { await global.SKU5_IDB; } catch (e) { /* go on */ } }   // v1.10.11: old SKU codes rewritten first (ops-sku5.js)
       try {
         const db = await idb();
         out = await new Promise((res, rej) => {

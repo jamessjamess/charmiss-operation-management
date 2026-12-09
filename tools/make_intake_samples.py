@@ -78,11 +78,11 @@ wb.save(os.path.join(OUT, 'sales-out-watsons-A02-2026-11-16.xlsx'))
 # 3) a file with mistakes (each line shows one rule)
 with open(os.path.join(OUT, 'sales-out-errors-example.csv'), 'w', encoding='utf-8-sig', newline='') as f:
     w = csv.writer(f); w.writerow(['date', 'sku', 'qty'])
-    w.writerows([['2026-11-16', 'CM-CH-001', 12],      # fine
-                 ['2026-11-18', 'CM-CH-002', 5],       # Wednesday (fine only with "round to Monday")
-                 ['2027-01-04', 'CM-CH-003', 8],       # future week
-                 ['16/13/2026', 'CM-CH-004', 3],       # unreadable date
+    w.writerows([['2026-11-16', '73001', 12],      # fine
+                 ['2026-11-18', '73002', 5],       # Wednesday (fine only with "round to Monday")
+                 ['2027-01-04', '73003', 8],       # future week
+                 ['16/13/2026', '73004', 3],       # unreadable date
                  ['2026-11-16', 'XX-NOPE-01', 4],      # unknown SKU
-                 ['2026-11-16', 'CM-CH-005', -6],      # negative
-                 ['2026-11-16', 'CM-CH-006', 'สิบ']])  # not a number
+                 ['2026-11-16', '73005', -6],      # negative
+                 ['2026-11-16', '73006', 'สิบ']])  # not a number
 print('samples:', os.listdir(OUT), 'A01 rows', len(rows), 'units', sum(r[3] for r in rows))

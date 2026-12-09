@@ -154,5 +154,6 @@ const cr7QHomeV16=homeData;homeData=function(profile){const D=cr7QHomeV16(profil
 if(typeof feedReserved==='function')feedReserved=function(pid,sku){return(typeof soHold==='function'?soHold(pid,sku):0)+cr7HoldSum(pid,sku,['reserved','locked'])};
 
 /* open the app = run the sweep once (expired holds of a closed laptop) */
-try{if(db&&Array.isArray(db.quotaHolds)&&db.quotaHolds.length&&cr7QuotaSweep())cr7QPersistV16()}catch(e){console.error(e)}
+/* v1.10.8: after every script has loaded, so later rules (ops-lock.js: no expiry) apply to this first sweep too */
+setTimeout(()=>{try{if(db&&Array.isArray(db.quotaHolds)&&db.quotaHolds.length&&cr7QuotaSweep()){cr7QPersistV16();if(session&&!document.querySelector('dialog[open]'))render()}}catch(e){console.error(e)}},0);
 render();

@@ -12,9 +12,9 @@ function stkExpCell(exp,as,last){if(exp==null||!isFinite(exp))return'<td class="
  return`<td class="${d<=60?'sqs-red':''}">${actDate(exp)}<div class="sq-sub">${d<0?t('sqsExpGone'):tp('sqsExpLeft',{n:n(d)})}${last!=null&&isFinite(last)?' · '+tp('sqsExpLast',{d:actDate(last)}):''}</div></td>`}
 const stkLensTable=sqsLensTable;sqsLensTable=function(lens,X){if(lens!=='expiry')return stkLensTable(lens,X);
  const list=sqsItems('expiry',X),open=list.filter(SQ_OPEN),closed=list.filter(a=>!SQ_OPEN(a));
- if(!list.length)return`<div class="empty">${SQS.q||SQS.st?t('sqsNoMatch'):t('sqsNone')}</div>`;const{shown,rest}=sqsPaged('expiry',open),rows=shown.concat(closed);
+ if(!list.length)return`<div class="empty">${SQS.q||SQS.st||SQS.se?t('sqsNoMatch'):t('sqsNone')}</div>`;const{shown,rest}=sqsPaged('expiry',open),rows=shown.concat(closed);
  const tr=(a,cells)=>`<tr data-sq-row="${a.id}" data-sev="${a.sev}" data-st="${a.status}" data-type="${a.type}" class="sqs-sev-${a.sev}${SQ_OPEN(a)?'':' sq-gone'}">${cells}<td>${sqEndCell(a)}</td></tr>`;
- const H=`<thead><tr>${sqsTh(t('sqsC_lot'))}${sqsTh(t('sqsC_sku'),'sqs-sku')}${sqsTh(t('sqsC_lotQty'),'num')}${sqsTh(t('sqsC_risk'),'num')}${sqsTh(t('sqsC_exp'))}${sqsTh(t('sqsC_tot'),'num')}${sqsTh(sqsRrH(),'num')}${sqsTh(t('sqsC_act'))}${sqsTh('')}</tr></thead>`;
+ const H=`<thead><tr>${sqsTh(t('sqsC_lot'))}${sqsItemH()}${sqsTh(t('sqsC_lotQty'),'num')}${sqsTh(t('sqsC_risk'),'num')}${sqsTh(t('sqsC_exp'))}${sqsTh(t('sqsC_tot'),'num')}${sqsTh(sqsRrH(),'num')}${sqsTh(t('sqsC_act'))}${sqsTh('')}</tr></thead>`;
  const B=rows.map(a=>{const r=X.row.get(a.sku),I=sqInfo(a,X);
   if(a.type==='rma'){const T=(db.returns||[]).find(x=>x.id===a.ref),l=T&&(T.lines||[]).find(x=>String(x.sku)===a.sku),pn=T&&typeof partner==='function'&&partner(T.partner)?partner(T.partner).name:'',exp=l&&l.expiry?Calc.dn(String(l.expiry).slice(0,10)):null;
    return tr(a,`<td class="sqs-po"><b>${esc(a.ref||'—')}</b><div class="sq-sub">${t('sqsRma')}${pn?' · '+esc(pn):''}</div></td>${sqsItemCell(a,r,a.sku)}<td class="num">${l?n(+l.good||0):'—'}<div class="sq-sub">${t('sqsRmaGood')}</div></td><td class="num muted">—</td>${stkExpCell(exp,X.as,null)}${sqsStockCell(r)}<td class="num">${r?sqsRr(r.rrTot):'—'}</td>`+sqsDoCell(a,I))}

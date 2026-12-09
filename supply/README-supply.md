@@ -15,7 +15,7 @@ Web prototype สำหรับ Weekly / Monthly Report ของทีม Supp
 - **Local server** — `python -m http.server 8780` ในโฟลเดอร์นี้ แล้วเปิด http://localhost:8780 (อ่าน `data/*.csv`)
 - **GitHub Pages** — push ทั้งโฟลเดอร์ขึ้น repo → Settings › Pages › Deploy from branch (`main` / root) ใช้ได้ทันที ไม่ต้อง build
 
-ลิงก์จำ Filter ไว้ใน URL เช่น `#/stock?asof=2026-11-16&view=M&ch=MT&rr=W&h=6&sku=TF-FD-003` — แชร์ลิงก์แล้วเห็นมุมมองเดียวกัน (รวม Drawer ของ SKU)
+ลิงก์จำ Filter ไว้ใน URL เช่น `#/stock?asof=2026-11-16&view=M&ch=MT&rr=W&h=6&sku=61003` — แชร์ลิงก์แล้วเห็นมุมมองเดียวกัน (รวม Drawer ของ SKU)
 
 ## โครงไฟล์
 
@@ -57,7 +57,7 @@ tools/generate_mock.py  สร้าง Mock data ใหม่: python tools/gen
 คอลัมน์ที่เพิ่มจาก Spec: `stock_lot.snapshot_date` (วันที่ของ Snapshot — ถ้าไม่มีจะใช้วันจันทร์หลังสัปดาห์สุดท้ายของยอดขาย) และ `po_inbound.received_date` (วันที่รับจริง ใช้คำนวณ Stock ย้อนหลังและ PO On-time % ใน Phase 2)
 
 Mock data: 120 SKU (4 Brand · 6 Category) · 12 คู่ค้า (MT 7 รายฝากขาย · TT 2 · ECOM 3 ขายขาด) · Sales In/Out รายสัปดาห์ 52 สัปดาห์ · PO ล่วงหน้า 6 เดือน · CN รับแล้ว + วางแผน · Quota 18 เดือน
-Scenario ที่ใส่ไว้: SKU ขายดีจาก TikTok จนเสี่ยงขาด (TF-SK-003, CM-FD-003, CP-PW-001, JB-SK-002) · หยุดสั่งตั้งแต่สัปดาห์ 40 · Overstock + ใกล้หมดอายุที่ Big C (TF-FD-003) · MOQ ใหญ่เกินยอดขาย (JB-FD-002 …) · Quota สูงเกิน / ต่ำเกิน · PO Delayed · NPD ทั้งที่เพิ่งเปิดขาย มีของแต่ยังไม่ขาย และมีแค่ PO · Recall CN
+Scenario ที่ใส่ไว้: SKU ขายดีจาก TikTok จนเสี่ยงขาด (66003, 71003, 85001, 96002) · หยุดสั่งตั้งแต่สัปดาห์ 40 · Overstock + ใกล้หมดอายุที่ Big C (61003) · MOQ ใหญ่เกินยอดขาย (91002 …) · Quota สูงเกิน / ต่ำเกิน · PO Delayed · NPD ทั้งที่เพิ่งเปิดขาย มีของแต่ยังไม่ขาย และมีแค่ PO · Recall CN
 
 ## สูตร (ทั้งหมดอยู่ใน `js/calc.js`)
 

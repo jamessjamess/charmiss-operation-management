@@ -8,10 +8,10 @@
    shows in "รอบ S&OP และ Action log" and the other way round. New conditions (excess · late PO · PO without ETA · count gap · quota gap · status review ·
    returned stock near expiry) are added to sopConditions(); their numbers come from the same Calc model as the planning pages (nothing typed by hand). */
 Object.assign(dict.th,{navSWork:'งาน Supply',navPlan:'การวางแผน (ผู้บริหาร / Planner)',sqG_wh:'คลังและการผลิต',sqG_cs:'สินค้าฝากขาย',sqG_sell:'การขายและ Quota',sqG_data:'ข้อมูลสินค้า',
- sqShort:'ใกล้ขาดสต็อก',sqExcess:'สต็อกเกินในคลัง',sqLate:'ของเข้าล่าช้า',sqConsLow:'ฝากขายใกล้หมด',sqConsAged:'ฝากขายค้างนาน',sqCount:'ตรวจนับไม่ตรง',sqExpiry:'ใกล้หมดอายุ / รับคืน',sqQuota:'Quota ไม่สมดุล',sqData:'ข้อมูลไม่ครบ',sqReview:'ทบทวนสถานะสินค้า',
+ sqShort:'Stock-out Risk',sqExcess:'Over Stock Risk',sqLate:'ของเข้าล่าช้า',sqConsLow:'ฝากขายใกล้หมด',sqConsAged:'ฝากขายค้างนาน',sqCount:'ตรวจนับไม่ตรง',sqExpiry:'Near Expiry',sqQuota:'Quota ไม่สมดุล',sqData:'ข้อมูลไม่ครบ',sqReview:'ทบทวนสถานะสินค้า',
  supAnalysis:'การวิเคราะห์ (Planner)',supOverview:'ภาพรวมสำหรับผู้บริหาร',supStock:'สต็อกรวม (คลัง + ฝากขาย)',supCalendar:'PO Supplier และ CN',supSop:'รอบ S&OP และ Action log',
- sqT_sqShort:'สินค้าใกล้ขาดสต็อก → สั่งผลิต / เร่งรัด PO',sqT_sqExcess:'สต็อกส่วนเกินในคลัง → ปรับลด / เลื่อน PO · เร่งระบาย',sqT_sqLate:'สินค้าเข้าล่าช้า → ประสานงาน Supplier',sqT_sqConsLow:'สินค้าฝากขายใกล้หมด → เติมสินค้า',
- sqT_sqConsAged:'สินค้าฝากขายค้างนาน → เรียกคืน / โอนย้าย',sqT_sqCount:'ผลตรวจนับไม่ตรงกับระบบ → ตรวจสอบ / ปรับยอด',sqT_sqExpiry:'สินค้าใกล้หมดอายุ / สินค้ารับคืน → เร่งระบาย',sqT_sqQuota:'Quota ไม่เพียงพอ / ใช้ไม่ทัน → โยก Quota',
+ sqT_sqShort:'Stock-out Risk → สั่งผลิต / เร่งรัด PO',sqT_sqExcess:'Over Stock Risk → ปรับลด / เลื่อน PO · เร่งระบาย',sqT_sqLate:'สินค้าเข้าล่าช้า → ประสานงาน Supplier',sqT_sqConsLow:'สินค้าฝากขายใกล้หมด → เติมสินค้า',
+ sqT_sqConsAged:'สินค้าฝากขายค้างนาน → เรียกคืน / โอนย้าย',sqT_sqCount:'ผลตรวจนับไม่ตรงกับระบบ → ตรวจสอบ / ปรับยอด',sqT_sqExpiry:'Near Expiry → เร่งระบาย',sqT_sqQuota:'Quota ไม่เพียงพอ / ใช้ไม่ทัน → โยก Quota',
  sqT_sqData:'ข้อมูลไม่ครบถ้วน → แก้ไขข้อมูล',sqT_sqReview:'ทบทวนสถานะสินค้า',
  sqW_sqShort:'สต็อกคงเหลือรวมสินค้าที่กำลังเข้า ไม่เพียงพอต่อการขายจนกว่าสินค้าล็อตใหม่จะเข้าคลัง',sqW_sqExcess:'สต็อกรวมสินค้าที่กำลังเข้า รองรับการขายเกินเกณฑ์ {d} วัน ทำให้เงินทุนจมและเสี่ยงต่อการหมดอายุ',
  sqW_sqLate:'PO เลยกำหนดวันเข้าคลัง หรือ Supplier แจ้งเลื่อน ETA',sqW_sqConsLow:'สาขาของคู่ค้ามีสินค้าไม่ครบ (In-stock ต่ำ) · ไม่ได้เติมของตามรอบ · ของหมดแต่ยังขายอยู่',
@@ -29,10 +29,10 @@ Object.assign(dict.th,{navSWork:'งาน Supply',navPlan:'การวาง�
  sqHealth:'ความคืบหน้าของงาน Supply',sqHealthSub:'ตัวเลขเดียวกับหน้างาน Supply · กดชื่อคิวเพื่อเปิด',sqHQ:'รายการงาน',sqHOwn:'ผู้รับผิดชอบ (เสนอ)',
  sopT_excess:'สต็อกเกินในคลัง',sopT_poLate:'ของเข้าล่าช้า',sopT_poNoEta:'PO ไม่มี ETA',sopT_count:'ตรวจนับไม่ตรง',sopT_quota:'Quota ไม่สมดุล',sopT_review:'ทบทวนสถานะสินค้า',sopT_rma:'สินค้ารับคืนใกล้หมดอายุ',sopT_trend:'ยอดขายลดลงต่อเนื่อง'});
 Object.assign(dict.en,{navSWork:'SUPPLY WORK',navPlan:'PLANNING (MANAGEMENT / PLANNER)',sqG_wh:'Warehouse & production',sqG_cs:'Consignment',sqG_sell:'Sales & quota',sqG_data:'Product data',
- sqShort:'Stock-out risk',sqExcess:'Excess warehouse stock',sqLate:'Late inbound',sqConsLow:'Low consignment stock',sqConsAged:'Slow consignment stock',sqCount:'Count variance',sqExpiry:'Near expiry / returns',sqQuota:'Quota imbalance',sqData:'Incomplete data',sqReview:'Product status review',
+ sqShort:'Stock-out Risk',sqExcess:'Over Stock Risk',sqLate:'Late inbound',sqConsLow:'Low consignment stock',sqConsAged:'Slow consignment stock',sqCount:'Count variance',sqExpiry:'Near Expiry',sqQuota:'Quota imbalance',sqData:'Incomplete data',sqReview:'Product status review',
  supAnalysis:'Analysis (Planner)',supOverview:'Management overview',supStock:'Total stock (warehouse + consignment)',supCalendar:'Supplier POs & CN',supSop:'S&OP cycle & action log',
- sqT_sqShort:'Stock-out risk → produce / expedite PO',sqT_sqExcess:'Excess warehouse stock → reduce / defer PO · sell faster',sqT_sqLate:'Late inbound → follow up with the supplier',sqT_sqConsLow:'Low consignment stock → replenish',
- sqT_sqConsAged:'Slow consignment stock → recall / transfer',sqT_sqCount:'Count variance → investigate / adjust',sqT_sqExpiry:'Near-expiry / returned stock → sell faster',sqT_sqQuota:'Quota short / underused → reallocate',
+ sqT_sqShort:'Stock-out Risk → produce / expedite PO',sqT_sqExcess:'Over Stock Risk → reduce / defer PO · sell faster',sqT_sqLate:'Late inbound → follow up with the supplier',sqT_sqConsLow:'Low consignment stock → replenish',
+ sqT_sqConsAged:'Slow consignment stock → recall / transfer',sqT_sqCount:'Count variance → investigate / adjust',sqT_sqExpiry:'Near Expiry → sell faster',sqT_sqQuota:'Quota short / underused → reallocate',
  sqT_sqData:'Incomplete data → correct it',sqT_sqReview:'Product status review',
  sqW_sqShort:'On-hand plus inbound stock will not cover sales until the next lot arrives',sqW_sqExcess:'Stock plus inbound covers more than {d} days, tying up cash and raising expiry risk',
  sqW_sqLate:'The PO is past its due date or the supplier moved the ETA',sqW_sqConsLow:'Partner branches are missing stock (low in-stock) · not replenished on cycle · out of stock while still selling',
@@ -267,16 +267,16 @@ const sqWsNavBefore=workspaceNav;workspaceNav=function(){let h=sqWsNavBefore();
  return h};
 const sqNavGroupsBefore=supNavGroups;supNavGroups=function(){let h;sqNavHide=true;try{h=sqNavGroupsBefore()}finally{sqNavHide=false}
  SQ_GROUPS.forEach(([g,vs])=>{const f=vs.find(v=>h.includes(`<button data-view="${v}"`));if(f)h=h.replace(`<button data-view="${f}"`,`<div class="sq-navsub" data-sq-sub="${g}">${esc(t('sqG_'+g))}</div><button data-view="${f}"`)});return h};
-const sqMenuViewBefore=cr6MenuView;cr6MenuView=function(v){return SQ_MENU_HIDE.includes(v)?'supAnalysis':SQS_OF[v]?'sqStock':sqMenuViewBefore(v)};   // a hub page lights the hub entry
+const sqMenuViewBefore=cr6MenuView;cr6MenuView=function(v){return SQ_MENU_HIDE.includes(v)?'supAnalysis':SQS_OF[v]?sqsTabOf(SQS_OF[v]):sqMenuViewBefore(v)};   // a hub page lights the hub entry
 
 /* ---------------------------------------------------------------- page plumbing (Ops views: hash · gate · page · head) */
-[...SQ_VIEWS,'sqStock','supAnalysis'].forEach(v=>{if(!OPS_VIEWS_CR6.includes(v))OPS_VIEWS_CR6.push(v)});
-const sqVisitBefore=workCanVisit;workCanVisit=function(v){if(v==='sqStock')return sqsCan();if(SQ_DEF[v])return sqCan(v);if(v==='supAnalysis')return sqHubCan();return sqVisitBefore(v)};
-const sqPageBefore=page;page=function(){if(SQS_OF[view]){SQS.lens=SQS_OF[view];view='sqStock'}
- if(SQ_DEF[view]||view==='supAnalysis'||view==='sqStock'){if(!workCanVisit(view))return`<section class="panel"><div class="empty">${t('workDenied')}</div></section>`;
-  try{return view==='supAnalysis'?sqHubPage():view==='sqStock'?sqsPage():sqPage(view)}catch(e){console.error(e);return`<section class="panel"><div class="empty">${esc(String(e&&e.message||e))}</div></section>`}}
+[...SQ_VIEWS,'sqStock','sqsCons','sqsLate','supAnalysis'].forEach(v=>{if(!OPS_VIEWS_CR6.includes(v))OPS_VIEWS_CR6.push(v)});
+const sqVisitBefore=workCanVisit;workCanVisit=function(v){if(SQS_TAB[v])return sqsCan(v);if(SQ_DEF[v])return sqCan(v);if(v==='supAnalysis')return sqHubCan();return sqVisitBefore(v)};
+const sqPageBefore=page;page=function(){if(SQS_OF[view]){SQS.lens=SQS_OF[view];view=sqsTabOf(SQS.lens)}
+ if(SQ_DEF[view]||view==='supAnalysis'||SQS_TAB[view]){if(!workCanVisit(view))return`<section class="panel"><div class="empty">${t('workDenied')}</div></section>`;
+  try{return view==='supAnalysis'?sqHubPage():SQS_TAB[view]?sqsPage():sqPage(view)}catch(e){console.error(e);return`<section class="panel"><div class="empty">${esc(String(e&&e.message||e))}</div></section>`}}
  const html=sqPageBefore();if(view==='supOverview'&&supCanVisit('supOverview')){try{return sqHealthHTML()+html}catch(e){console.error(e)}}return html};
-const sqBindBefore=bind;bind=function(){sqBindBefore();if(!SQ_DEF[view]&&view!=='supAnalysis'&&view!=='sqStock')return;const sv=view==='sqStock',lv=sv?((SQS_LENS.find(x=>x[0]===sqsLens())||['',''])[1]):view,wk=sv||!!SQ_DEF[view];
+const sqBindBefore=bind;bind=function(){sqBindBefore();if(!SQ_DEF[view]&&view!=='supAnalysis'&&!SQS_TAB[view])return;const sv=!!SQS_TAB[view],lv=sv?((SQS_LENS.find(x=>x[0]===sqsLens())||['',''])[1]):view,wk=sv||!!SQ_DEF[view];
  const h=document.querySelector('.pagehead .heading h1'),m=document.querySelector('.pagehead .heading .muted'),eb=document.querySelector('.pagehead .heading .eyebrow');
  if(h)h.textContent=sv&&!lv?t('sqsAllT'):wk?t('sqT_'+lv):t('supAnalysis');if(m)m.textContent=sv&&!lv?t('sqsAllW'):wk?sqWhy(lv):t('sqHubSub');if(eb&&/^CHARMISS \//.test(eb.textContent))eb.textContent='CHARMISS / '+t(wk?'navSWork':'navPlan').toUpperCase()};
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-sq-do],[data-sq-no],[data-sq-as],[data-sq-more],[data-sq-log],[data-sq-go],[data-sq-360],[data-sq-row]');if(!el)return;const d=el.dataset;
@@ -295,25 +295,33 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
    (rights · drawer titles · health card); opening one of them lands on sqStock with that view. */
 const SQS_LENS=[['all',''],['short','sqShort'],['excess','sqExcess'],['late','sqLate'],['clow','sqConsLow'],['caged','sqConsAged']];
 const SQS_OF=Object.fromEntries(SQS_LENS.filter(x=>x[1]).map(([l,v])=>[v,l]));   // sqShort → short …
+/* v1.10.14 (asked 8 Dec 2026: "ใน Phase 1 ยังไม่จัดการ Consignment stock … ปรับชื่อเป็น จัดการ Stock … Late inbound ย้ายไป Phase 2")
+   the views live on 3 pages (tabs): sqStock = สต็อกคลังสินค้า (Phase 1: All SKUs · Stock-out Risk · Over Stock Risk · Near Expiry) ·
+   sqsCons = สต็อกฝากขาย (Phase 2 · a tab of จัดการ Stock) · sqsLate = ของเข้าล่าช้า (Phase 2 · a tab of PO Supplier และ CN, next to the PO list).
+   Same S&OP items, rights and owners as before; an old queue id (sqConsLow · sqLate …) opens its own tab. */
+const SQS_TAB={sqStock:['all','short','excess','expiry'],sqsCons:['clow','caged'],sqsLate:['late']};
+const sqsTabOf=l=>Object.keys(SQS_TAB).find(k=>SQS_TAB[k].includes(l))||'sqStock';
 const SQS_ST=['NPD','Active','Clearance','Discontinue'],SQS_RR={d:1,w:7,m:30.4375};
-const SQS={lens:'',q:'',st:'',rr:'w',more:{}};
-Object.assign(dict.th,{sqStock:'จัดการสต็อก',sqG_stock:'สต็อกและฝากขาย',sqsAll:'ทุก SKU',sqsAllT:'จัดการสต็อก (คลัง + ฝากขาย)',
- sqsAllW:'สต็อกคลัง + ฝากขาย + PO กำลังเข้า เทียบกับ Run Rate และคาดการณ์ 1 / 3 / 6 เดือน · เลือกมุมมองงานด้านบนเพื่อจัดการ',sqsLensAria:'มุมมอง',
+const SQS={lens:'',q:'',st:'',se:'',rr:'w',more:{}};
+Object.assign(dict.th,{sqStock:'จัดการ Stock',sqG_stock:'สต็อกและฝากขาย',sqsAll:'All SKUs',sqsAllT:'จัดการ Stock',sqsCons:'สต็อกฝากขาย',sqsLate:'ของเข้าล่าช้า',
+ sqsPh2Cons:'Phase 1 ยังไม่จัดการสต็อกฝากขาย — แสดงไว้ดูภาพรวม งานในหน้านี้เริ่มใน Phase 2',
+ sqsAllW:'สต็อกคลัง · ฝากขาย · PO กำลังเข้า · Quota — กดแถวเพื่อดูรายละเอียดและจัดการ Quota',sqsProjTip:'Proj = สต็อกคลัง + ฝากขาย + PO กำลังเข้า − Run Rate · ข้อมูล ณ {d}',sqsRrTip:'Run Rate จากยอดขาย 4 สัปดาห์ล่าสุด',sqsLensAria:'มุมมอง',
  sqsVerb_all:'ดูสต็อกทุกที่',sqsVerb_short:'สั่งผลิต / เร่ง PO',sqsVerb_excess:'ลด / เลื่อน PO · ระบาย',sqsVerb_late:'ประสาน Supplier',sqsVerb_clow:'เติมสินค้า',sqsVerb_caged:'เรียกคืน / โอนย้าย',
  sqsN:'{n} รายการ',sqsNHot:'ด่วน {n}',sqsSku:'{n} SKU',sqsQ:'ค้นหา SKU · ชื่อสินค้า · แบรนด์ · คู่ค้า · PO',sqsStAll:'ทุกสถานะสินค้า',sqsRrLbl:'Run Rate',
  sqsU_d:'/วัน',sqsU_w:'/สัปดาห์',sqsU_m:'/เดือน',sqsSt_NPD:'สินค้าใหม่ ยังขายไม่ครบรอบ',sqsSt_Active:'ขายปกติ',sqsSt_Clearance:'ขายเคลียร์ ไม่สั่งผลิตเพิ่ม',sqsSt_Discontinue:'เลิกขาย',
- sqsC_sku:'สินค้า',sqsC_st:'สถานะสินค้า',sqsC_wh:'คลัง',sqsC_cons:'ฝากขาย',sqsC_tot:'รวม',sqsC_po:'PO กำลังเข้า',sqsC_rr:'Run Rate',sqsC_doc:'DOC (วัน)',sqsC_out:'ของหมด',sqsC_iss:'งานที่เปิดอยู่',
+ sqsC_sku:'สินค้า',sqsC_st:'สถานะสินค้า',sqsSeAll:'ทุก Series',sqsC_pri:'Priority',sqsNoName:'ไม่พบชื่อในรายการสินค้า',sqsC_wh:'คลัง',sqsC_cons:'ฝากขาย',sqsC_tot:'รวม',sqsC_po:'PO กำลังเข้า',sqsC_rr:'Run Rate',sqsC_doc:'DOC (วัน)',sqsC_docSub:'พอขายกี่วัน',sqsC_stS:'สถานะ',sqsC_docTip:'Days of Cover = สต็อกรวม (คลัง + ฝากขาย) ÷ Run Rate ต่อวัน · ไม่นับ PO ที่กำลังเข้า',sqsC_out:'ของหมด',sqsC_iss:'งานที่เปิดอยู่',
  sqsC_act:'แนะนำ',sqsC_due:'ครบกำหนด',sqsC_urg:'ความเร่งด่วน',sqsC_acc:'คู่ค้า (ฝากขาย)',sqsC_at:'ที่คู่ค้า',sqsC_so:'ขายออก',sqsC_wos:'WOS (สัปดาห์)',sqsC_outAcc:'หมดที่คู่ค้า',sqsC_whR:'คลังพร้อมเติม',
  sqsC_poNo:'PO · Supplier',sqsC_qty:'จำนวน',sqsC_eta:'ETA',sqsC_ex:'ส่วนเกิน',sqsC_what:'สถานการณ์',sqsTotal:'รวม · {n} SKU',sqsBy:'สั่งภายใน {d}',sqsByLate:'เลยวันสั่งผลิต {n} วัน',sqsBefore:'หมดก่อนของเข้า {n} วัน',
  sqsLimit:'เกณฑ์ {n}',sqsNone:'ไม่มีงานในมุมมองนี้',sqsNoMatch:'ไม่พบรายการที่ตรงกับตัวกรอง',sqsMore:'แสดงอีก {n}',sqsOpenWork:'งานที่เปิดอยู่ของ SKU นี้',sqsNoWork:'ไม่มีงานค้าง',
  sqsWhere:'สต็อกตามที่อยู่',sqsWhLoc:'คลังสินค้า',sqsSellWh:'ขายจากคลัง',sqsProj:'คาดการณ์สต็อกคงเหลือ (รวม PO กำลังเข้า)',sqsPoOpen:'PO ที่ยังไม่เข้าคลัง',sqsNoPo:'ไม่มี PO ค้างรับ',sqsOpen:'เปิด',
  sqsStockPage:'ดูกราฟใน สต็อกรวม (Planner)',sqsAsOf:'ข้อมูล ณ {d} · Run Rate จากยอดขาย 4 สัปดาห์ล่าสุด · Proj = สต็อกคลัง + ฝากขาย + PO กำลังเข้า − Run Rate'});
-Object.assign(dict.en,{sqStock:'Stock control',sqG_stock:'Stock & consignment',sqsAll:'All SKUs',sqsAllT:'Stock control (warehouse + consignment)',
- sqsAllW:'Warehouse + consignment + inbound PO against the run rate, projected 1 / 3 / 6 months · pick a work view above to act',sqsLensAria:'Views',
+Object.assign(dict.en,{sqStock:'Stock management',sqG_stock:'Stock & consignment',sqsAll:'All SKUs',sqsAllT:'Stock management',sqsCons:'Consignment stock',sqsLate:'Late inbound',
+ sqsPh2Cons:'Phase 1 does not manage consignment stock yet — shown for reference; the work here starts in Phase 2',
+ sqsAllW:'Warehouse · consignment · inbound PO · quota — click a row for details and to manage its quota',sqsProjTip:'Proj = warehouse + consignment + inbound PO − run rate · data as of {d}',sqsRrTip:'Run rate from the last 4 weeks of sales',sqsLensAria:'Views',
  sqsVerb_all:'See stock everywhere',sqsVerb_short:'Produce / expedite PO',sqsVerb_excess:'Cut / defer PO · clear',sqsVerb_late:'Contact the supplier',sqsVerb_clow:'Refill',sqsVerb_caged:'Recall / transfer',
  sqsN:'{n} items',sqsNHot:'{n} urgent',sqsSku:'{n} SKUs',sqsQ:'Search SKU · product · brand · account · PO',sqsStAll:'All product statuses',sqsRrLbl:'Run rate',
  sqsU_d:'/day',sqsU_w:'/week',sqsU_m:'/month',sqsSt_NPD:'New product, not a full cycle yet',sqsSt_Active:'Selling',sqsSt_Clearance:'Clearing, no new production',sqsSt_Discontinue:'Discontinued',
- sqsC_sku:'Product',sqsC_st:'Product status',sqsC_wh:'Warehouse',sqsC_cons:'Consignment',sqsC_tot:'Total',sqsC_po:'Inbound PO',sqsC_rr:'Run rate',sqsC_doc:'DOC (days)',sqsC_out:'Stock-out',sqsC_iss:'Open work',
+ sqsC_sku:'Product',sqsC_st:'Product status',sqsSeAll:'All series',sqsC_pri:'Priority',sqsNoName:'Not in the product list',sqsC_wh:'Warehouse',sqsC_cons:'Consignment',sqsC_tot:'Total',sqsC_po:'Inbound PO',sqsC_rr:'Run rate',sqsC_doc:'DOC (days)',sqsC_docSub:'days it lasts',sqsC_stS:'Status',sqsC_docTip:'Days of cover = total stock (warehouse + consignment) ÷ run rate per day · incoming POs not counted',sqsC_out:'Stock-out',sqsC_iss:'Open work',
  sqsC_act:'Recommended',sqsC_due:'Due',sqsC_urg:'Urgency',sqsC_acc:'Account (consignment)',sqsC_at:'At account',sqsC_so:'Sell-out',sqsC_wos:'WOS (weeks)',sqsC_outAcc:'Out at account',sqsC_whR:'Warehouse ready',
  sqsC_poNo:'PO · supplier',sqsC_qty:'Qty',sqsC_eta:'ETA',sqsC_ex:'Excess',sqsC_what:'Situation',sqsTotal:'Total · {n} SKUs',sqsBy:'order by {d}',sqsByLate:'order date passed {n} days ago',sqsBefore:'out {n} days before the PO lands',
  sqsLimit:'limit {n}',sqsNone:'Nothing to work in this view',sqsNoMatch:'Nothing matches the filters',sqsMore:'Show {n} more',sqsOpenWork:'Open work on this SKU',sqsNoWork:'No open work',
@@ -321,11 +329,11 @@ Object.assign(dict.en,{sqStock:'Stock control',sqG_stock:'Stock & consignment',s
  sqsStockPage:'Charts in Total stock (planner)',sqsAsOf:'Data as of {d} · run rate from the last 4 weeks of sales · Proj = warehouse + consignment + inbound PO − run rate'});
 
 /* who sees which view: a work view = the right on its queue · "ทุก SKU" = the planning stock page or a company-wide role */
-function sqsLenses(){if(!session)return[];const L=SQS_LENS.filter(([l,v])=>v&&sqCan(v)).map(x=>x[0]);if(!L.length)return[];
- return(sqSupVisitRaw('supStock')||['director','ceo','admin','planner'].includes(session.role))?['all',...L]:L}
-function sqsCan(){return sqsLenses().length>0}
+function sqsLenses(tv){if(!session)return[];const T=SQS_TAB[tv]||SQS_TAB[view]||SQS_TAB.sqStock;const L=SQS_LENS.filter(([l,v])=>v&&T.includes(l)&&sqCan(v)).map(x=>x[0]);if(!L.length)return[];
+ return T.includes('all')&&(sqSupVisitRaw('supStock')||['director','ceo','admin','planner'].includes(session.role))?['all',...L]:L}
+function sqsCan(tv){return sqsLenses(tv||'sqStock').length>0}
 function sqsLens(){const L=sqsLenses();return L.includes(SQS.lens)?SQS.lens:(L[0]||'all')}
-function sqsCount(){let o=[];SQS_LENS.forEach(([l,v])=>{if(v&&sqCan(v))o=o.concat(sqRows(v).filter(SQ_OPEN))});return{n:o.length,hot:o.filter(a=>a.sev==='high').length}}
+function sqsCount(tv){let o=[];const T=SQS_TAB[tv||'sqStock'];SQS_LENS.forEach(([l,v])=>{if(v&&T.includes(l)&&sqCan(v))o=o.concat(sqRows(v).filter(SQ_OPEN))});return{n:o.length,hot:o.filter(a=>a.sev==='high').length}}
 
 /* numbers */
 const sqsN=x=>x==null?'—':isFinite(x)?n(Math.round(x)):'∞';
@@ -334,18 +342,21 @@ const sqsUnit=()=>t('sqsU_'+SQS.rr);
 function sqsStPill(st){const s=SQS_ST.includes(st)?st:'Active';return`<span class="sqs-st st-${s.toLowerCase()}" title="${esc(t('sqsSt_'+s))}">${s}</span>`}
 function sqsProjCell(v){return`<td class="num${v!=null&&v<=0.5?' sqs-neg':''}">${sqsN(Math.max(0,v||0))}</td>`}
 function sqsOutCell(r,X){if(!r||r.stockoutDn==null||!isFinite(r.stockoutDn))return'<td class="muted">—</td>';const d=r.stockoutDn-X.as,hot=['stockout','reorder'].includes(r.status);
- return`<td class="${hot?'sqs-red':''}">${actDate(r.stockoutDn)}${hot&&r.orderByDn!=null?`<div class="sq-sub">${r.orderByDn<X.as?tp('sqsByLate',{n:n(X.as-r.orderByDn)}):tp('sqsBy',{d:actDate(r.orderByDn)})}</div>`:d<=90?`<div class="sq-sub">${n(Math.max(0,d))} ${sqL('วัน','days')}</div>`:''}</td>`}
+ return`<td class="${hot?'sqs-red':''}">${actDate(r.stockoutDn)}${hot&&r.orderByDn!=null?(r.orderByDn<X.as?'':`<div class="sq-sub">${tp('sqsBy',{d:actDate(r.orderByDn)})}</div>`):d<=90?`<div class="sq-sub">${n(Math.max(0,d))} ${sqL('วัน','days')}</div>`:''}</td>`}
 function sqsSkuCell(r,sku){const name=r?r.name:sqSkuName(sku)||sku;return`<td class="sqs-sku"><b>${esc(name)}</b><div class="sq-sub">${esc([sku,r&&r.brand].filter(Boolean).join(' · '))}</div></td>`}
 function sqsActCell(I){return`<td>${esc(I.act||'—')}${I.qty?`<div class="sq-sub">${tp('sqQty',{n:esc(I.qty)})}</div>`:''}${I.val>0&&sqMoneyOk()?`<div class="sq-sub">${tp('sqRisk',{v:n(Math.round(I.val))})}</div>`:''}</td>`}
 const sqsAcc=(X,id)=>{const j=X.DB.accIdx.get(id);return j==null?null:j};
 
 /* the rows of one view (filters applied) */
-function sqsMatch(X,r,sku,extra){if(SQS.st&&(r?r.skuStatus:'Active')!==SQS.st)return false;const q=SQS.q.trim().toLowerCase();if(!q)return true;
+const sqsSe=nm=>typeof q8Series==='function'?q8Series(nm):String(nm||'');
+function sqsSeOpts(X){const m=new Map();X.M.rows.forEach(r=>{const s=sqsSe(r.name),e=m.get(s)||{b:r.brand||'—',n:0};e.n++;m.set(s,e)});const by={};m.forEach((e,s)=>{(by[e.b]=by[e.b]||[]).push([s,e.n])});
+ return Object.keys(by).sort().map(b=>`<optgroup label="${esc(b)}">${by[b].sort((x,y)=>x[0].localeCompare(y[0])).map(([s,c])=>`<option value="${esc(s)}" ${SQS.se===s?'selected':''}>${esc(s)} (${n(c)})</option>`).join('')}</optgroup>`).join('')}
+function sqsMatch(X,r,sku,extra){if(SQS.st&&(r?r.skuStatus:'Active')!==SQS.st)return false;if(SQS.se&&sqsSe(r?r.name:sqSkuName(sku)||sku)!==SQS.se)return false;const q=SQS.q.trim().toLowerCase();if(!q)return true;
  return[sku,r&&r.name,r&&r.brand,r&&r.category,...(extra||[])].some(x=>x&&String(x).toLowerCase().includes(q))}
 function sqsItems(lens,X){const v=SQS_LENS.find(x=>x[0]===lens)[1];return sqSort(sqRows(v)).filter(a=>{const r=X.row.get(a.sku),ex=[];
  if(a.acc){const j=sqsAcc(X,a.acc);if(j!=null)ex.push(X.DB.accounts[j].name,X.DB.accounts[j].channel)}if(a.ref){ex.push(a.ref);const p=X.po.get(a.ref);if(p&&p.supplier)ex.push(p.supplier)}
  return sqsMatch(X,r,a.sku,ex)})}
-function sqsOpenBySku(){const m=new Map();SQS_LENS.forEach(([l,v])=>{if(!v||!sqCan(v))return;sqRows(v).filter(SQ_OPEN).forEach(a=>{if(!a.sku)return;const e=m.get(a.sku)||[];e.push([l,a]);m.set(a.sku,e)})});return m}
+function sqsOpenBySku(T){const m=new Map();SQS_LENS.forEach(([l,v])=>{if(!v||!sqCan(v)||(T&&!T.includes(l)))return;sqRows(v).filter(SQ_OPEN).forEach(a=>{if(!a.sku)return;const e=m.get(a.sku)||[];e.push([l,a]);m.set(a.sku,e)})});return m}
 
 /* ---------------------------------------------------------------- the page */
 function sqsPage(){
@@ -353,54 +364,60 @@ function sqsPage(){
  sopSync();const X=sqCtx(),lens=sqsLens(),L=sqsLenses();SQS.lens=lens;
  const cards=L.map(l=>{const v=SQS_LENS.find(x=>x[0]===l)[1];let main,sub='',hot=0;
   if(l==='all'){main=tp('sqsSku',{n:n(X.M.rows.length)})}else{const c=sqCount(v);main=tp('sqsN',{n:n(c.n)});hot=c.hot;if(hot)sub=tp('sqsNHot',{n:n(hot)})}
-  return`<button type="button" role="tab" class="sqs-lens${l===lens?' on':''}${l==='all'?' see':''}" data-sqs-lens="${l}" aria-selected="${l===lens}"><span class="sqs-li">${l==='all'?'▦':SQ_DEF[v].icon}</span><span class="sqs-lt"><b>${esc(l==='all'?t('sqsAll'):t(v))}</b><small>→ ${esc(t('sqsVerb_'+l))}</small></span><span class="sqs-ln"><strong>${main}</strong>${sub?`<em>${sub}</em>`:''}</span></button>`}).join('');
+  return`<button type="button" role="tab" class="sqs-lens${l===lens?' on':''}${l==='all'?' see':''}" data-sqs-lens="${l}" aria-selected="${l===lens}"><span class="sqs-li">${l==='all'?'▦':SQ_DEF[v].icon}</span><span class="sqs-lt"><b>${esc(l==='all'?t('sqsAll'):t(v))}</b></span><span class="sqs-ln"><strong>${main}</strong>${sub?`<em>${sub}</em>`:''}</span></button>`}).join('');
  const v=SQS_LENS.find(x=>x[0]===lens)[1];
  const tools=`<div class="sqs-tools"><input id="sqsQ" type="search" value="${esc(SQS.q)}" placeholder="${esc(t('sqsQ'))}" aria-label="${esc(t('sqsQ'))}">
   <select id="sqsSt" aria-label="${esc(t('sqsC_st'))}"><option value="">${t('sqsStAll')}</option>${SQS_ST.map(s=>`<option value="${s}" ${SQS.st===s?'selected':''}>${s} · ${esc(t('sqsSt_'+s))}</option>`).join('')}</select>
+  <select id="sqsSe" aria-label="Series"><option value="">${t('sqsSeAll')}</option>${sqsSeOpts(X)}</select>
   <span class="sqs-seg" role="group" aria-label="${esc(t('sqsRrLbl'))}"><span>${t('sqsRrLbl')}</span>${['d','w','m'].map(u=>`<button type="button" class="${SQS.rr===u?'on':''}" data-sqs-rr="${u}" aria-pressed="${SQS.rr===u}">${t('sqsU_'+u)}</button>`).join('')}</span></div>`;
- const meta=`<div class="sq-meta" data-sq-page="sqStock"><span>${tp('sqsAsOf',{d:actDate(X.as)})}</span>${v?`<span class="sq-own">👤 ${tp('sqOwner',{r:esc(sqOwnTxt(v))})}</span><span>${t('sqLogNote')}${workCanVisit('supSop')?` · <button type="button" class="linkish" data-sq-log="">${t('sqOpenLog')} ↗</button>`:''}</span>`:''}</div>`;
+ const meta=v?`<div class="sq-meta" data-sq-page="${view}"><span class="sq-own">👤 ${tp('sqOwner',{r:esc(sqOwnTxt(v))})}</span>${workCanVisit('supSop')?`<span><button type="button" class="linkish" data-sq-log="" title="${esc(t('sqLogNote'))}">${t('sqOpenLog')} ↗</button></span>`:''}</div>`:'';
  let body;try{body=lens==='all'?sqsAllTable(X):sqsLensTable(lens,X)}catch(e){console.error(e);body=`<div class="empty">${esc(String(e&&e.message||e))}</div>`}
- return`${meta}<div class="sqs-lenses" role="tablist" aria-label="${esc(t('sqsLensAria'))}">${cards}</div><section class="panel sqs-panel" data-sqs="${lens}">${tools}${body}</section>`}
+ const ph2=view==='sqsCons'?`<p class="sqs-ph2"><em class="ph2-tag" data-ph2>Phase 2</em>${esc(t('sqsPh2Cons'))}</p>`:'';
+ return`${ph2}${meta}<div class="sqs-lenses" role="tablist" aria-label="${esc(t('sqsLensAria'))}">${cards}</div><section class="panel sqs-panel" data-sqs="${lens}">${tools}${body}</section>`}
 
-const sqsTh=(k,c)=>`<th${c?` class="${c}"`:''}>${k}</th>`,sqsRrH=()=>`${t('sqsC_rr')} ${sqsUnit()}`;
+const sqsTh=(k,c)=>`<th${c?` class="${c}"`:''}>${k}</th>`,sqsItemH=()=>sqsTh(t('sqsC_sku'),'sqs-sku')+sqsTh(t('sqsC_stS'))+sqsTh(t('sqsC_pri')),sqsDocH=()=>`${t('sqsC_doc')}<div class="sq-sub" title="${esc(t('sqsC_docTip'))}">${t('sqsC_docSub')}</div>`,sqsRrH=()=>`<span title="${esc(t('sqsRrTip'))}">${t('sqsC_rr')} ${sqsUnit()}</span>`,sqsPjH=m=>{const X=sqX&&sqX.X;return`<span title="${esc(tp('sqsProjTip',{d:X?actDate(X.as):'—'}))}">Proj ${m}</span>`};
 function sqsPaged(lens,list){const all=SQS.more[lens],shown=all?list:list.slice(0,SQ_PAGE);return{shown,rest:list.length-shown.length}}
 function sqsMoreBtn(lens,rest){return rest>0?`<div class="sq-more"><button type="button" data-sqs-more="${lens}">${tp('sqsMore',{n:n(rest)})}</button></div>`:''}
 
 /* ทุก SKU — the stock angle: where it is · how fast it sells · where it goes · what is open on it */
-function sqsAllTable(X){const open=sqsOpenBySku(),SV={high:0,medium:1,low:2};
+/* 1.10.12 · the all tab shows Priority too: the most urgent open item of the SKU (— = nothing open) */
+const sqsPriAll=v=>v<3?sqUrg(['high','medium','low'][v]):'<span class="muted">—</span>';
+function sqsAllTable(X){const open=sqsOpenBySku(SQS_TAB.sqStock),SV={high:0,medium:1,low:2},QC=typeof sqqOn==='function'&&sqqOn();
  const worst=sku=>(open.get(sku)||[]).reduce((m,[,a])=>Math.min(m,SV[a.sev]??3),3);
  const list=X.M.rows.filter(r=>sqsMatch(X,r,r.sku)).sort((a,b)=>(worst(a.sku)-worst(b.sku))||((a.stockoutDn??1e9)-(b.stockoutDn??1e9))||String(a.sku).localeCompare(String(b.sku)));
  if(!list.length)return`<div class="empty">${t('sqsNoMatch')}</div>`;const{shown,rest}=sqsPaged('all',list);
  const chips=r=>{const by={};(open.get(r.sku)||[]).forEach(([l,a])=>{const e=by[l]||(by[l]={n:0,sev:3,id:a.id});e.n++;if((SV[a.sev]??3)<e.sev){e.sev=SV[a.sev];e.id=a.id}});
   const ks=Object.keys(by);return ks.length?ks.map(l=>{const e=by[l],v=SQS_LENS.find(x=>x[0]===l)[1];return`<button type="button" class="sqs-chip s${e.sev}" data-sqs-chip="${l}" data-sqs-sku="${esc(r.sku)}" ${e.n===1?`data-sqs-open="${esc(e.id)}"`:''}>${SQ_DEF[v].icon} ${esc(t(v))}${e.n>1?` ×${e.n}`:''}</button>`}).join(''):`<span class="muted">—</span>`};
  const sum=k=>list.reduce((s,r)=>s+(+(typeof k==='function'?k(r):r[k])||0),0),pj=i=>sum(r=>Math.max(0,(r.projAll||[])[i]||0));
- return`<div class="tablewrap sqs-wrap"><table class="sqs-table sqs-all"><thead><tr>${sqsTh(t('sqsC_sku'),'sqs-sku')}${sqsTh(t('sqsC_st'))}${sqsTh(t('sqsC_wh'),'num')}${sqsTh(t('sqsC_cons'),'num')}${sqsTh(t('sqsC_tot'),'num')}${sqsTh(t('sqsC_po'),'num')}${sqsTh(sqsRrH(),'num')}${sqsTh(t('sqsC_doc'),'num')}${sqsTh('Proj 1M','num sqs-pj')}${sqsTh('Proj 3M','num sqs-pj')}${sqsTh('Proj 6M','num sqs-pj')}${sqsTh(t('sqsC_out'))}</tr></thead>
- <tbody>${shown.map(r=>`<tr data-sqs-row="${esc(r.sku)}" data-st="${esc(r.skuStatus||'')}"><td class="sqs-sku"><b>${esc(r.name)}</b><div class="sq-sub">${esc([r.sku,r.brand].filter(Boolean).join(' · '))}</div>${(open.get(r.sku)||[]).length?`<div class="sqs-chips">${chips(r)}</div>`:''}</td><td>${sqsStPill(r.skuStatus)}</td><td class="num">${sqsN(r.wh)}</td><td class="num">${sqsN(r.consAll)}</td><td class="num"><b>${sqsN(r.totalAll)}</b></td><td class="num">${r.openPO>0?sqsN(r.openPO):'—'}</td><td class="num">${sqsRr(r.rrTot)}</td><td class="num">${sqsN(r.doc)}</td>${(r.projAll||[null,null,null]).map(sqsProjCell).join('')}${sqsOutCell(r,X)}</tr>`).join('')}</tbody>
- <tfoot><tr><td class="sqs-sku">${tp('sqsTotal',{n:n(list.length)})}</td><td></td><td class="num">${sqsN(sum('wh'))}</td><td class="num">${sqsN(sum('consAll'))}</td><td class="num">${sqsN(sum('totalAll'))}</td><td class="num">${sqsN(sum('openPO'))}</td><td class="num">${sqsRr(sum('rrTot'))}</td><td></td><td class="num">${sqsN(pj(0))}</td><td class="num">${sqsN(pj(1))}</td><td class="num">${sqsN(pj(2))}</td><td></td></tr></tfoot></table></div>${sqsMoreBtn('all',rest)}`}
+ return`<div class="tablewrap sqs-wrap"><table class="sqs-table sqs-all"><thead><tr>${sqsTh(t('sqsC_sku'),'sqs-sku')}${sqsTh(t('sqsC_stS'))}${sqsTh(t('sqsC_pri'))}${sqsTh(t('sqsC_wh'),'num')}${sqsTh(t('sqsC_cons'),'num')}${sqsTh(t('sqsC_tot'),'num')}${sqsTh(t('sqsC_po'),'num')}${sqsTh(sqsRrH(),'num')}${sqsTh(sqsDocH(),'num')}${sqsTh(sqsPjH('1M'),'num sqs-pj')}${sqsTh(sqsPjH('3M'),'num sqs-pj')}${sqsTh(sqsPjH('6M'),'num sqs-pj')}${sqsTh(t('sqsC_out'))}${QC?sqqHead():''}</tr></thead>
+ <tbody>${shown.map(r=>`<tr data-sqs-row="${esc(r.sku)}" data-st="${esc(r.skuStatus||'')}"><td class="sqs-sku"><b>${esc(r.name)}</b><div class="sq-sub">${esc([r.sku,r.brand].filter(Boolean).join(' · '))}</div>${(open.get(r.sku)||[]).length?`<div class="sqs-chips">${chips(r)}</div>`:''}</td><td class="sqs-stc">${sqsStPill(r.skuStatus)}</td><td class="sqs-urc">${sqsPriAll(worst(r.sku))}</td><td class="num">${sqsN(r.wh)}</td><td class="num">${sqsN(r.consAll)}</td><td class="num"><b>${sqsN(r.totalAll)}</b></td><td class="num">${r.openPO>0?sqsN(r.openPO):'—'}</td><td class="num">${sqsRr(r.rrTot)}</td><td class="num">${sqsN(r.doc)}</td>${(r.projAll||[null,null,null]).map(sqsProjCell).join('')}${sqsOutCell(r,X)}${QC?sqqCell(r.sku):''}</tr>`).join('')}</tbody>
+ <tfoot><tr><td class="sqs-sku">${tp('sqsTotal',{n:n(list.length)})}</td><td></td><td></td><td class="num">${sqsN(sum('wh'))}</td><td class="num">${sqsN(sum('consAll'))}</td><td class="num">${sqsN(sum('totalAll'))}</td><td class="num">${sqsN(sum('openPO'))}</td><td class="num">${sqsRr(sum('rrTot'))}</td><td></td><td class="num">${sqsN(pj(0))}</td><td class="num">${sqsN(pj(1))}</td><td class="num">${sqsN(pj(2))}</td><td></td>${QC?sqqFoot(list):''}</tr></tfoot></table></div>${sqsMoreBtn('all',rest)}`}
 
 /* the 5 work views — the manage angle: one row = one S&OP item, with the stock columns that decide it (fits 1440: urgency = row stripe + pill under the name · stock = total with warehouse · consignment under it · recommendation + due in one cell) */
-function sqsItemCell(a,r,sku){return`<td class="sqs-sku"><b>${esc(r?r.name:sqSkuName(sku)||sku)}</b><div class="sq-sub sqs-tags">${sqUrg(a.sev)} ${sqsStPill(r&&r.skuStatus)} <span>${esc([sku,r&&r.brand].filter(Boolean).join(' · '))}</span></div></td>`}
+function sqsItemCell(a,r,sku){const nm=r?r.name:sqSkuName(sku),known=!!nm&&nm!==sku;
+ return`<td class="sqs-sku"><b>${esc(known?nm:sku)}</b><div class="sq-sub">${known?esc([sku,r&&r.brand].filter(Boolean).join(' · ')):esc(t('sqsNoName'))}</div></td><td class="sqs-stc">${r?sqsStPill(r.skuStatus):'<span class="muted">—</span>'}</td><td class="sqs-urc">${sqUrg(a.sev)}</td>`}
 function sqsStockCell(r){return r?`<td class="num"><b>${sqsN(r.totalAll)}</b><div class="sq-sub">${sqL('คลัง','WH')} ${sqsN(r.wh)}</div><div class="sq-sub">${sqL('ฝาก','Cons.')} ${sqsN(r.consAll)}</div></td>`:'<td class="num">—</td>'}
 function sqsDoCell(a,I,what){return`<td class="sqs-do">${what?`<div class="sq-sub">${esc(what)}</div>`:''}<b>${esc(I.act||'—')}</b>${I.qty?` <span class="sq-sub">· ${tp('sqQty',{n:esc(I.qty)})}</span>`:''}${I.val>0&&sqMoneyOk()?`<div class="sq-sub">${tp('sqRisk',{v:n(Math.round(I.val))})}</div>`:''}${SQ_OPEN(a)?`<div class="sq-sub">${sqDueTxt(a)}</div>`:''}</td>`}
 function sqsLensTable(lens,X){const list=sqsItems(lens,X),open=list.filter(SQ_OPEN),closed=list.filter(a=>!SQ_OPEN(a));
- if(!list.length)return`<div class="empty">${SQS.q||SQS.st?t('sqsNoMatch'):t('sqsNone')}</div>`;const{shown,rest}=sqsPaged(lens,open),rows=shown.concat(closed);
+ if(lens==='short'){const out=a=>{const r=X.row.get(a.sku),d=r&&r.stockoutDn;return d!=null&&isFinite(d)?d:1e9};open.sort((a,b)=>out(a)-out(b))}   // v1.10.9: ของหมดใกล้สุดก่อน
+ if(!list.length)return`<div class="empty">${SQS.q||SQS.st||SQS.se?t('sqsNoMatch'):t('sqsNone')}</div>`;const{shown,rest}=sqsPaged(lens,open),rows=shown.concat(closed);
  const tr=(a,cells)=>`<tr data-sq-row="${a.id}" data-sev="${a.sev}" data-st="${a.status}" class="sqs-sev-${a.sev}${SQ_OPEN(a)?'':' sq-gone'}">${cells}<td>${sqEndCell(a)}</td></tr>`;
  const head=x=>`<thead><tr>${x}${sqsTh(t('sqsC_act'))}${sqsTh('')}</tr></thead>`;let H='',B='';
  if(lens==='short'||lens==='excess'){const thr=X.S.overstockDoc||180;
-  H=head(sqsTh(t('sqsC_sku'),'sqs-sku')+sqsTh(t('sqsC_tot'),'num')+sqsTh(t('sqsC_po'),'num')+sqsTh(sqsRrH(),'num')+sqsTh(t('sqsC_doc'),'num')+(lens==='short'?sqsTh(t('sqsC_out'))+sqsTh('Proj 1M','num sqs-pj')+sqsTh('Proj 3M','num sqs-pj'):sqsTh(t('sqsC_ex'),'num')+sqsTh('Proj 3M','num sqs-pj')+sqsTh('Proj 6M','num sqs-pj')));
-  B=rows.map(a=>{const r=X.row.get(a.sku),I=sqInfo(a,X);if(!r)return tr(a,sqsItemCell(a,null,a.sku)+'<td colspan="7" class="muted">—</td>'+sqsDoCell(a,I));const P=r.projAll||[];
+  H=head(sqsItemH()+sqsTh(t('sqsC_tot'),'num')+sqsTh(t('sqsC_po'),'num')+sqsTh(sqsRrH(),'num')+sqsTh(sqsDocH(),'num')+(lens==='short'?sqsTh(t('sqsC_out'))+sqsTh(sqsPjH('1M'),'num sqs-pj')+sqsTh(sqsPjH('2M'),'num sqs-pj')+sqsTh(sqsPjH('3M'),'num sqs-pj'):sqsTh(t('sqsC_ex'),'num')+sqsTh(sqsPjH('3M'),'num sqs-pj')+sqsTh(sqsPjH('6M'),'num sqs-pj')));
+  B=rows.map(a=>{const r=X.row.get(a.sku),I=sqInfo(a,X);if(!r)return tr(a,sqsItemCell(a,null,a.sku)+`<td colspan="${lens==='short'?8:7}" class="muted">—</td>`+sqsDoCell(a,I));const P=r.projAll||[];
    const ex=Math.max(0,Math.round(r.totalAll-(r.rrTot||0)*thr));
    return tr(a,sqsItemCell(a,r,a.sku)+sqsStockCell(r)+`<td class="num">${r.openPO>0?sqsN(r.openPO):'—'}</td><td class="num">${sqsRr(r.rrTot)}</td>`
-    +(lens==='short'?`<td class="num${r.doc<(r.lt||0)?' sqs-red':''}">${sqsN(r.doc)}</td>${sqsOutCell(r,X)}${sqsProjCell(P[0])}${sqsProjCell(P[1])}`
+    +(lens==='short'?`<td class="num${r.doc<(r.lt||0)?' sqs-red':''}">${sqsN(r.doc)}</td>${sqsOutCell(r,X)}${sqsProjCell(P[0])}${sqsProjCell(r.proj2All)}${sqsProjCell(P[1])}`
      :`<td class="num sqs-amb">${sqsN(r.doc)}<div class="sq-sub">${tp('sqsLimit',{n:n(thr)})}</div></td><td class="num">${sqsN(ex)}${sqMoneyOk()&&ex?`<div class="sq-sub">${sqBaht(ex*(r.cost||0))}</div>`:''}</td>${sqsProjCell(P[1])}${sqsProjCell(P[2])}`)+sqsDoCell(a,I))}).join('')}
  else if(lens==='late'){
-  H=head(sqsTh(t('sqsC_poNo'))+sqsTh(t('sqsC_sku'),'sqs-sku')+sqsTh(t('sqsC_eta'))+sqsTh(t('sqsC_tot'),'num')+sqsTh(sqsRrH(),'num')+sqsTh(t('sqsC_doc'),'num')+sqsTh(t('sqsC_out')));
+  H=head(sqsTh(t('sqsC_poNo'))+sqsItemH()+sqsTh(t('sqsC_eta'))+sqsTh(t('sqsC_tot'),'num')+sqsTh(sqsRrH(),'num')+sqsTh(sqsDocH(),'num')+sqsTh(t('sqsC_out')));
   B=rows.map(a=>{const p=X.po.get(a.ref)||{},r=X.row.get(a.sku),I=sqInfo(a,X),gap=r&&p.eta!=null&&r.stockoutDn!=null&&isFinite(r.stockoutDn)?p.eta-r.stockoutDn:0;
    return tr(a,`<td class="sqs-po"><b>${esc(a.ref||'—')}</b><div class="sq-sub">${esc(p.supplier||'')}</div><div class="sq-sub">${sqsN(p.qty)} ${sqL('ชิ้น','units')}</div></td>${sqsItemCell(a,r,a.sku)}
     <td>${p.eta!=null?actDate(p.eta):'—'}${p.late>0?`<div class="sq-sub sq-late">${tp('sqOver',{n:p.late})}</div>`:p.status==='Delayed'?`<div class="sq-sub">${sqL('Supplier แจ้งเลื่อน','Supplier delay')}</div>`:''}</td>
     ${sqsStockCell(r)}<td class="num">${r?sqsRr(r.rrTot):'—'}</td><td class="num">${r?sqsN(r.doc):'—'}</td>${gap>0?`<td class="sqs-red">${actDate(r.stockoutDn)}<div class="sq-sub">${tp('sqsBefore',{n:n(gap)})}</div></td>`:sqsOutCell(r,X)}`+sqsDoCell(a,I))}).join('')}
  else{
-  H=head(sqsTh(t('sqsC_acc'))+sqsTh(t('sqsC_sku'),'sqs-sku')+sqsTh(t('sqsC_at'),'num')+sqsTh(`${t('sqsC_so')} ${sqsUnit()}`,'num')+sqsTh(t('sqsC_wos'),'num')+sqsTh(t('sqsC_outAcc'))+sqsTh(t('sqsC_whR'),'num'));
+  H=head(sqsTh(t('sqsC_acc'))+sqsItemH()+sqsTh(t('sqsC_at'),'num')+sqsTh(`${t('sqsC_so')} ${sqsUnit()}`,'num')+sqsTh(t('sqsC_wos'),'num')+sqsTh(t('sqsC_outAcc'))+sqsTh(t('sqsC_whR'),'num'));
   B=rows.map(a=>{const r=X.row.get(a.sku),j=sqsAcc(X,a.acc),A=j!=null?X.DB.accounts[j]:null,I=sqInfo(a,X),at=r&&j!=null?r.cons[j]||0:null,rr=r&&j!=null?r.rr[j]||0:0;
    const wos=at==null?null:rr>0?at/(rr*7):(at>0?Infinity:0),out=at!=null&&rr>0?X.as+Math.floor(at/rr):null;
    return tr(a,`<td class="sqs-acc"><b>${esc(A?A.name:a.acc||'—')}</b><div class="sq-sub">${esc(A?A.channel||'':'')}</div></td>${sqsItemCell(a,r,a.sku)}<td class="num">${sqsN(at)}</td><td class="num">${sqsRr(rr)}</td>
@@ -417,7 +434,7 @@ function sqsSkuDrawer(sku){const X=sqCtx();if(!X)return;const r=X.row.get(sku);i
  const P=r.projAll||[],k=[[t('sqsC_wh'),sqsN(r.wh)],[t('sqsC_cons'),sqsN(r.consAll)],[t('sqsC_po'),r.openPO>0?sqsN(r.openPO):'—'],[`${t('sqsC_rr')} ${U}`,sqsRr(r.rrTot)],[t('sqsC_doc'),sqsN(r.doc)],[t('sqsC_out'),r.stockoutDn!=null&&isFinite(r.stockoutDn)?actDate(r.stockoutDn):'—']];
  const links=[];if(workCanVisit('supOverview'))links.push(`<button type="button" data-s360="${esc(sku)}">${t('sqLink360')}</button>`);if(workCanVisit('supStock'))links.push(`<button type="button" data-sq-go="supStock" data-sq-sku="${esc(sku)}">${t('sqsStockPage')} ↗</button>`);
  const html=`<div class="sq-dw sqs-dw" data-sqs-dw="${esc(sku)}"><div class="sq-sub">${esc([sku,r.brand,r.category].filter(Boolean).join(' · '))} · ${sqsStPill(r.skuStatus)}</div><h3>${esc(r.name)}</h3>
-  <div class="sqs-dk">${k.map(([l,x])=>`<div><small>${esc(l)}</small><b>${x}</b></div>`).join('')}</div>
+  <div class="sqs-dk">${k.map(([l,x])=>`<div><small>${esc(l)}</small><b>${x}</b></div>`).join('')}</div>${typeof sqqDrawer==='function'?sqqDrawer(sku):''}
   <h4>${t('sqsProj')}</h4><div class="sqs-dk sqs-dk3">${['1M','3M','6M'].map((m,i)=>`<div class="${(P[i]||0)<=0.5?'neg':''}"><small>Proj ${m}</small><b>${sqsN(Math.max(0,P[i]||0))}</b></div>`).join('')}</div>
   <h4>${t('sqsWhere')}</h4><div class="tablewrap"><table class="sqs-loc"><thead><tr><th></th><th class="num">${t('sqsC_at')}</th><th class="num">${t('sqsC_so')} ${U}</th><th class="num">WOS</th></tr></thead><tbody>${loc.join('')}</tbody></table></div>
   <h4>${t('sqsPoOpen')}</h4>${pos.length?`<ul class="sq-hist">${pos.map(p=>`<li><b>${esc(p.no)}</b> · ${sqsN(p.qty)} · ETA ${p.eta!=null?actDate(p.eta):'—'}${p.late>0?` · <span class="sq-late">${tp('sqOver',{n:p.late})}</span>`:''}${p.supplier?' · '+esc(p.supplier):''}</li>`).join('')}</ul>`:`<p class="sq-sub">${t('sqsNoPo')}</p>`}
@@ -426,16 +443,16 @@ function sqsSkuDrawer(sku){const X=sqCtx();if(!X)return;const r=X.row.get(sku);i
  cr6DwOpen({key:'sqs:'+sku,title:esc(t('sqStock')),html})}
 
 /* ---------------------------------------------------------------- wiring: the 5 old queue ids open the merged page on their view */
-const sqsNavBefore=navigate;navigate=function(v,...rest){if(SQS_OF[v]){SQS.lens=SQS_OF[v];v='sqStock';SQS.q=''}else if(v==='sqStock'&&view!=='sqStock'){SQS.lens='';SQS.q=''}if(v==='sqStock')SQS.more={};return sqsNavBefore(v,...rest)};
+const sqsNavBefore=navigate;navigate=function(v,...rest){if(SQS_OF[v]){SQS.lens=SQS_OF[v];v=sqsTabOf(SQS.lens);SQS.q=''}else if(SQS_TAB[v]&&view!==v){SQS.lens='';SQS.q=''}if(SQS_TAB[v])SQS.more={};return sqsNavBefore(v,...rest)};
 let sqsQT=0;
-document.addEventListener('click',e=>{if(view!=='sqStock')return;const el=e.target.closest&&e.target.closest('[data-sqs-lens],[data-sqs-rr],[data-sqs-more],[data-sqs-chip],[data-sqs-open],[data-sqs-row]');if(!el)return;const d=el.dataset;
+document.addEventListener('click',e=>{if(!SQS_TAB[view])return;const el=e.target.closest&&e.target.closest('[data-sqs-lens],[data-sqs-rr],[data-sqs-more],[data-sqs-chip],[data-sqs-open],[data-sqs-row]');if(!el)return;const d=el.dataset;
  if(d.sqsLens){SQS.lens=d.sqsLens;return render()}
  if(d.sqsRr){SQS.rr=d.sqsRr;render();const w=document.getElementById('cr6Drawer');if(w&&!w.hidden&&/^sqs:/.test(w.dataset.key||''))sqsSkuDrawer(w.dataset.key.slice(4));return}
  if(d.sqsMore){SQS.more[d.sqsMore]=true;return render()}
  if(d.sqsOpen){e.stopPropagation();return sqDrawer(d.sqsOpen)}
  if(d.sqsChip){e.stopPropagation();SQS.lens=d.sqsChip;SQS.q=d.sqsSku||'';return render()}
  if(d.sqsRow){if(e.target.closest('button,a,input,select,textarea'))return;return sqsSkuDrawer(d.sqsRow)}});
-document.addEventListener('input',e=>{if(view!=='sqStock'||e.target.id!=='sqsQ')return;SQS.q=e.target.value;clearTimeout(sqsQT);sqsQT=setTimeout(()=>{render();const i=document.getElementById('sqsQ');if(i){i.focus();const L=i.value.length;try{i.setSelectionRange(L,L)}catch(x){}}},220)});
-document.addEventListener('change',e=>{if(view!=='sqStock'||e.target.id!=='sqsSt')return;SQS.st=e.target.value;render()});
+document.addEventListener('input',e=>{if(!SQS_TAB[view]||e.target.id!=='sqsQ')return;SQS.q=e.target.value;clearTimeout(sqsQT);sqsQT=setTimeout(()=>{render();const i=document.getElementById('sqsQ');if(i){i.focus();const L=i.value.length;try{i.setSelectionRange(L,L)}catch(x){}}},220)});
+document.addEventListener('change',e=>{if(!SQS_TAB[view]||!['sqsSt','sqsSe'].includes(e.target.id))return;SQS[e.target.id==='sqsSt'?'st':'se']=e.target.value;render()});
 /* breadcrumb group: an analysis page sits under การวางแผน (its menu entry = การวิเคราะห์) · an old queue id under งาน Supply */
-if(typeof c5GroupOf==='function'){const sqGrpBefore=c5GroupOf;c5GroupOf=function(v){return sqGrpBefore(SQ_MENU_HIDE.includes(v)?'supAnalysis':SQS_OF[v]?'sqStock':v)}}
+if(typeof c5GroupOf==='function'){const sqGrpBefore=c5GroupOf;c5GroupOf=function(v){return sqGrpBefore(SQ_MENU_HIDE.includes(v)?'supAnalysis':SQS_OF[v]?sqsTabOf(SQS_OF[v]):v)}}

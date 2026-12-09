@@ -23,3 +23,6 @@ const rootCanWork=sopCanWork;sopCanWork=function(a){if(isRoot())return!!a&&fuCan
 /* the name in the user menu / home */
 if(typeof hmProfile==='function'){const rootProfile=hmProfile;hmProfile=function(){const p=rootProfile();return isRoot()?Object.assign({},p,{name:t('rootName')}):p}}
 const rootRender=render;render=function(){rootRender();if(!isRoot())return;const s=document.querySelector('.c5-uhead small');if(s&&!s.dataset.root){s.dataset.root='1';s.textContent=t('rootTip')}};
+/* v1.10.3 (asked 5 Dec 2026: "เมื่อเปิด Link ไป ยังไม่มี Root Admin เลย") · app.js draws the sign-in page while the page is still loading —
+   before this file adds Root Admin — so a first visit showed no Root Admin and opened on Sales Director. Draw it again once every script is in. */
+document.addEventListener('DOMContentLoaded',()=>{if(!session&&document.getElementById('loginRole'))render()});

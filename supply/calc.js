@@ -795,6 +795,7 @@
     out._p = P; if (rrM) out.rrMethod = rrM;   // CR-04 R9
     out.proj = [1, 3, 6].map(m => { const t = Math.min(H, addMonths(as, m) - as) - 1; return P.whA[t] * share + P.consSelA[t] + P.itSelA[t]; });   // CR-01: + in-transit
     out.projAll = [1, 3, 6].map(m => P.totA[Math.min(H, addMonths(as, m) - as) - 1]);
+    out.proj2All = P.totA[Math.min(H, addMonths(as, 2) - as) - 1];   // v1.10.9: Proj 2M on the stock-out view
     out.hDays = addMonths(as, ctx.h) - as;
     out.lostSelH = P.lostSel[out.hDays - 1];
     const noReorder = s.status === 'Discontinue' || s.status === 'Clearance';   // CR-01 (F9): Clearance = sell what is left, never re-order

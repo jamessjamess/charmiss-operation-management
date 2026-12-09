@@ -1,0 +1,10 @@
+{
+ "at": "2026-12-09T10:54:24",
+ "elapsedMin": 2.0,
+ "done": {},
+ "running": {
+  "cr04-1440": 2.0
+ },
+ "queued": 0,
+ "quietMin": 2.0
+}
