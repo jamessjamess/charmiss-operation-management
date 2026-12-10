@@ -1,0 +1,10 @@
+#role-1440|1440|2026-11-26T03:01:35.814Z|1.11.5
+ROLE-1 WORDS (ไม่มีคำ Override · Direct · 2 วันทำการ ทุกแท็บ · การ์ดบทบาทไม่ซ้ำ · ไม่มีการ์ด Director / Manager เดิม)|P|{"info":{"bad":{},"cards":1,"old":0}}
+ROLE-2 TEAM (โครงสร้างทีม 5 แถว MT · TT · ECOM · KOL & Affiliate · Other · Other เขียน ไม่มี Quota)|P|{"info":{"rows":"MT,TT,ECOM,KA,OT","other":"Other ChannelSales Director (ราคา)ผู้ดูแล OtherAdmin สิทธิ์ Otherไม่มี Quota · ล็อกแค่ของ","me":"Root Admin · ทุกช่องทาง","head":"โครงสร้างทีม"}}
+ROLE-3 CHAIN (ตาราง สายอนุมัติต่อ Flow 8 แถว · MT ฝากขาย A2 Case 1 = — · Other Quota = ไม่มี · ปุ่ม Excel)|P|{"info":{"rows":8,"mtc":"—","otQ":"ไม่มี (ล็อกแค่ของ)","mtcA1":"Sales MT* → สร้าง SO ทันที","xl":"⤓ Excel"}}
+ROLE-4 LOCK-AGE (อายุล็อก 3 → 3 วันทำการ · ล้างค่า → ไม่หมดอายุ · ไม่ Hardcode)|P|{"info":{"set3":true,"n3":"อายุล็อก: 3 วันทำการ","clr":true,"n0":"อายุล็อก: ไม่หมดอายุ"}}
+ROLE-5 MATRIX (9 คอลัมน์บทบาท · ไม่มีแถว Override / สร้าง Draft / งานค้าง · บัญชี ✓ A2 Case 1 · Sales Director ไม่มี ✓ ที่ A1 / A2 Case 1 · หัวตรึง)|P|{"info":{"cols":"dir,sm,sales,adm,acct,mk,plan,wh,sys","bad":[],"acct":"on","sdA1":"fix-off","sdC1":"fix-off","sdC2":"on","back":"fix-on","sticky":"sticky"}}
+ROLE-6 BOOK-RIGHT (ปิด จองรถ / จองใหม่ ของคลัง → หน้า Shipping ไม่มีปุ่ม จองรถ ให้คลัง · เปิดคืนได้)|P|{"info":{"before":{"btn":4,"can":true,"right":true,"packed":4},"cell":"off","after":{"btn":0,"can":false,"right":false,"packed":4},"key":true,"restored":"on"}}
+ROLE-7 CHANNELS-PROXY (หัวหน้า Marcom เห็นเฉพาะ KOL & Affiliate · ปิดผู้แทน → ไม่มีป้ายผู้แทน / หมายเหตุ * · เปิดคืน = มีป้าย)|P|{"info":{"legends":"KOL & Affiliate","boxes":"KA","accs":0,"saTT":"TT","proxy":false,"tag":false,"note":false,"star":false,"back":true,"tagOn":true}}
+ROLE-8 URL (?tab=scope เปิดแท็บ ช่องทางและผู้แทน · เขียนเป็น ?tab=channels)|P|{"info":{"view":"access","tab":"ช่องทางและผู้แทน 8","hash":"#access?tab=channels","panel":true}}
+ROLE-SMOKE (Sales Director เปิด 3 แท็บ + ดูรายบทบาท · ออเดอร์ · Shipping · Quota · ไม่มี Console error)|P|{"info":{"pages":{"users":true,"roles":true,"channels":true,"byRole":true,"orders":true,"workQueue":true,"allocation":true},"errors":[]}}

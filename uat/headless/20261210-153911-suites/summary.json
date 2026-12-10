@@ -1,0 +1,33 @@
+{
+ "level": "suites",
+ "cr": null,
+ "build": "1.11.5",
+ "dir": "uat/headless/20261210-153911-suites",
+ "at": "2026-12-10T15:40:17",
+ "minutes": 1.6,
+ "workers": 4,
+ "passed": 21,
+ "checks": 21,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "role-1440": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 65.6,
+   "ready": 3.2,
+   "consoleErrors": 0
+  },
+  "smoke": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 34.8,
+   "ready": 3.1,
+   "consoleErrors": 0
+  }
+ }
+}

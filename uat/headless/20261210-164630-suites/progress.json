@@ -1,0 +1,11 @@
+{
+ "at": "2026-12-10T16:47:30",
+ "elapsedMin": 1.0,
+ "done": {},
+ "running": {
+  "panel-1440": 1.0,
+  "smoke": 1.0
+ },
+ "queued": 0,
+ "quietMin": 1.0
+}

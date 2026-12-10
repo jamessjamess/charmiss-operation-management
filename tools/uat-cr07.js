@@ -683,9 +683,9 @@
     const rk = global.cr7NsApprove(oK); ap.kol = !!rk.ok && orderDoc(oK)?.docType === 'TS' && held(oK, 'locked') === 3;
     step('CR7F-APPROVE (Tester → Sales Manager · KOL → Marcom Lead · locked + TS)', Object.values(ap).every(Boolean), ap);
 
-    // CR7F-TS — the TS from TRCLOUD: no. TS… · value at the price list · reviewed by the approver · drawer shows type / purpose / PR Box
+    // CR7F-TS — the TS from TRCLOUD: no. TS… · value at the lowest sale price (R3 1.7 · 1.10.26; was the price list) · reviewed by the approver · drawer shows type / purpose / PR Box
     const dT = orderDoc(oT), job = (db.cr7Queue || []).filter(j => j.orderId === oT.id && j.cmd === 'ts.create').pop();
-    const ts = { no: /^TS/.test(dT.tsNo || ''), value: dT.tsValue === 4 * global.cr7ListPrice(sku), payload: !!job && job.payload.lines.every(l => l.price === global.cr7ListPrice(sku)) && job.payload.reviewedBy === 'manager' && job.payload.nonsaleType === 'testerMT', lines0: dT.lines.every(l => l.price === 0) };
+    const ts = { no: /^TS/.test(dT.tsNo || ''), value: dT.tsValue === 4 * global.trMinPrice(sku), payload: !!job && job.payload.lines.every(l => l.price === global.trMinPrice(sku)) && job.payload.priceBasis === 'minSale' && !!job.payload.doc && job.payload.doc.type === 'TS' && job.payload.doc.lines.every(l => l.price === global.trMinPrice(sku) && /\(Tester\)$/.test(l.name)) && job.payload.reviewedBy === 'manager' && job.payload.nonsaleType === 'testerMT', lines0: dT.lines.every(l => l.price === 0) };
     global.navigate('orders'); await wait(200);
     if (typeof cr6OrderDrawer === 'function') { cr6OrderDrawer(oK.id, { noHash: true }); await wait(300); }
     ts.drawer = !!document.querySelector('#cr6Drawer [data-cr7-ns-info="kol"] [data-cr7-prbox]');

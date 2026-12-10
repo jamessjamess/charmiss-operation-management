@@ -1,0 +1,11 @@
+#inbox-1440|1440|2026-11-26T03:01:30.777Z|1.11.6
+INBOX-1 ACCOUNT (บัญชีเห็นแท็บเดียว รออนุมัติเอกสาร · ไม่มีแถบแท็บ · Badge เมนู = จำนวนแถว)|P|{"info":{"bar":false,"one":"รออนุมัติเอกสาร","now":"a2","rows":2,"badge":"2","stage3":"3,3"}}
+INBOX-2 ADMIN-TT (แท็บ รอตรวจออเดอร์ เฉพาะ TT · ไม่มีคำ A1 / A2 / Direct ในหน้า)|P|{"info":{"now":"a1","rows":8,"flows":"TT","chips":"all,tt,ns","words":[]}}
+INBOX-3 COLUMNS (ไม่มีป้าย รอตรวจออเดอร์ ใต้เลข · คอลัมน์ มูลค่า ฿ กับ ชิ้น แยกกัน · ไม่มีคอลัมน์ที่เป็น — ทุกแถว)|P|{"info":{"heads":" ออเดอร์ ลูกค้า Flow · Case กำหนดส่ง มูลค่า ฿ ชิ้น ผู้ Submit รอมาแล้ว เช็ก การทำงาน","chip":false,"dash":[],"rows":15}}
+INBOX-4 LOCK-AGE (อายุล็อกว่าง → ไม่มีบรรทัด เหลือ · ตั้ง 2 → มีบรรทัด เหลือ x วัน)|P|{"info":{"off":0,"on":15,"txt":"เหลือ 4 วัน"}}
+INBOX-5 CHECK-PRICE (ราคาไม่ตรง Price List → ⚠ · Checkbox จาง · เลือกทั้งหน้าไม่เลือกแถวนี้ · ปุ่มหลักยังกดได้)|P|{"info":{"chk":"1","why":"ราคา: 71004 ราคา 125 ≠ Price List 135","dis":true,"main":true,"sel":13,"inSel":false,"okRows":13}}
+INBOX-6 BULK (เลือก 3 แถว ✓ → อนุมัติที่เลือก (3) → ทั้ง 3 ไป Stage ถัดไป · ตัวเลขแท็บลด 3)|P|{"info":{"ids":"OR-TT-2611-0023,OR-TT-2611-0024,OR-TT-2611-0025","btn":"✓ อนุมัติที่เลือก (3)","ask":"อนุมัติ 3 รายการ · มูลค่ารวม ฿3,630","stages":"3,3,3","n0":15,"n1":12}}
+INBOX-7 SIDE (คลิกแถว → แผงข้างแสดงบรรทัด + เช็ก + สายอนุมัติ · ถัดไป › ไปแถวถัดไป · ตีกลับต้องใส่เหตุผล)|P|{"info":{"open":"OR-MT-2611-0003","lines":1,"cks":6,"chain":"Submit ผู้ดูแลระบบ ✓→ตรวจออเดอร์ Sales MT ⏳→อนุมัติเอกสาร บัญชี","hl":"r6i-on r6i-warnrow","w":480,"next":"OR-MT-2611-0023","want":"OR-MT-2611-0023","noReason":true,"back":true}}
+INBOX-8 BORROW (ออเดอร์ขอยืม Quota → แท็บ คำขอยืม Quota ของ Sales Manager TT มี 1 แถว · อนุมัติแล้วไป รอตรวจออเดอร์)|P|{"info":{"pick":true,"short":true,"asked":true,"tab":1,"rows":1,"all":1,"head":"คำขอยืม Quota (1)","stage":2,"inA1":true,"id":"OR-TT-2611-0027"}}
+INBOX-9 URL (?tab=a1 เปิด รอตรวจออเดอร์ · เขียนเป็น ?tab=review · MT ฝากขาย Case 1 ปุ่ม ตรวจแล้ว · สร้าง SO)|P|{"info":{"view":"reviewQueue","now":"a1","hash":"#reviewQueue?tab=review","mtc":1,"btn":"ตรวจแล้ว · สร้าง SO","direct":"price"}}
+INBOX-SMOKE (Sales Director เปิดทุกแท็บ · Home · ออเดอร์ · ไม่มี Console error)|P|{"info":{"pages":{"a2":true,"borrow":true,"price":true,"online":true,"cancel":true,"overview":true,"orders":true},"errors":[]}}
