@@ -1,4 +1,4 @@
-/* tools/uat-panel2.js — T0 suite of v1.11.8 (CR "แผงออเดอร์: หัวสถานะรวม · Quota เป็นป้ายในบรรทัด · ปุ่มอันตรายแยกสี / ระยะ · หน้าเต็มกดอนุมัติได้ · ตัวอย่าง Stage 3").
+/* tools/uat-panel2.js — T0 suite of v1.11.8 (+ PANEL2-11: v1.11.9 the รอฉันทำ notice → v1.11.11 the button hidden · PANEL2-12: v1.11.12 list without Quota reads + ↻ ตรวจ Quota) (CR "แผงออเดอร์: หัวสถานะรวม · Quota เป็นป้ายในบรรทัด · ปุ่มอันตรายแยกสี / ระยะ · หน้าเต็มกดอนุมัติได้ · ตัวอย่าง Stage 3").
    Loaded by tools/uat-run.js after tools/uat-panel.js; adds SupUAT.panel2(). Integrated fixture · 1440 · the 10 checks of the CR + smoke.
    The counting checks (9 · 7 · 8) run first on the untouched seed; 1–5 use an own TT order; 6 moves one seed order last. */
 (function (global) {
@@ -56,6 +56,27 @@
     for (const v of ['orders', 'reviewQueue', 'workQueue', 'overview']) { await go(v); if (/ส่งใหม่ \(TRCLOUD\)|TRCLOUD/i.test(document.body.innerText)) f8.pages.push(v); }
     step('PANEL2-8 BULK (ปุ่มเลือกหลายรายการ: ร่าง = Submit ที่เลือก · รอตรวจ = ตรวจแล้วที่เลือก · รออนุมัติเอกสาร = อนุมัติที่เลือก · แท็บอื่นซ่อน · ไม่พบ ส่งใหม่ (TRCLOUD))',
       f8.bulk.s1 === 'Submit ที่เลือก' && f8.bulk.s2 === 'ตรวจแล้วที่เลือก' && f8.bulk.s3 === 'อนุมัติที่เลือก' && f8.bulk.s4 === '(hidden)' && f8.bulk.all === '(hidden)' && !f8.dict.length && !f8.pages.length, f8);
+
+    // 11 (1.11.11) · "👤 รอฉันทำ" hidden for now: no button · a saved / linked mine=true opens the full list (no notice, every tab = the unfiltered count) and is cleared
+    await go('orders'); const f11 = {}, tabsN = () => { const o = {}; QA('[data-cr4-tab]').forEach(b => { const bb = b.querySelector('b'); o[b.dataset.cr4Tab] = bb ? +vis(bb).replace(/,/g, '') : -1; }); return o; };
+    f11.off = tabsN(); f11.btn = !!Q('[data-jn-mine]'); ofbState('orders').mine = true; render(); await wait(400);
+    f11.on = tabsN(); f11.note = !!Q('[data-r9m-note]') || QA('[data-r9m-of]').length > 0; f11.mine = !!ofbState('orders').mine; f11.btn2 = !!Q('[data-jn-mine]');
+    f11.hash = /mine=true/.test(location.hash); f11.saved = /"mine":true/.test(sessionStorage.getItem('ofb.orders') || '');
+    f11.help = typeof HP !== 'undefined' && JSON.stringify(HP.orders).includes('รอฉันทำ'); const tb = Q('.cr4-tabs'); f11.fit = tb ? tb.scrollWidth - tb.clientWidth : -1;
+    step('PANEL2-11 MINE-OFF (ปุ่ม 👤 รอฉันทำ ซ่อนไว้ก่อน: ไม่มีปุ่ม · สถานะเก่า mine=true เปิดรายการเต็ม ไม่มีแถบแจ้ง · ตัวเลขแท็บเท่าเดิม · ล้างค่าใน URL / แท็บเบราว์เซอร์ · คำอธิบายหน้าไม่พูดถึง · แท็บไม่ล้น)',
+      !f11.btn && !f11.btn2 && !f11.note && !f11.mine && !f11.hash && !f11.saved && !f11.help && f11.fit <= 1 && f11.off.all > 0 && JSON.stringify(f11.on) === JSON.stringify(f11.off), f11);
+
+    // 12 (1.11.12) · list: customer = name only · Stage 1 next = Submit, no Quota flags in the list or ⚑ count · filter "ช่องทางขาย" · จัดส่งแล้ว · panel ↻ ตรวจ Quota before Submit
+    await go('orders'); const f12 = {}; f12.phone = QA('#page tbody tr[data-ol-row]').some(tr => /\d{2,3}-\d{3}-\d{4}/.test(vis(tr)));
+    f12.filt = QA('#page select option').some(o => o.value === 'all' && o.textContent.trim() === 'ช่องทางขาย'); f12.s5 = vis(Q('[data-cr4-tab="s5"]')); f12.old = /กำลังจัดส่ง/.test(document.body.innerText);
+    await clk('[data-cr4-tab="s1"]', 400); f12.next = [...new Set(QA('#page tbody td.ol-next').map(vis))]; f12.flags = QA('#page tbody [data-cr7-flag]').map(b => b.dataset.cr7Flag);
+    await clk('[data-cr4-tab="flag"]', 400); f12.flagS1 = QA('#page tbody tr[data-ol-row]').filter(tr => cr7Stage(cr7OrderById(tr.dataset.olRow)) === 1).length;
+    const q12 = seed(1, o => !r7pIsOther(o) && r7pCalc(o, r7pRows(o), 1).some(r => r.short > 0 && !r.stock) && !(typeof r10Of === 'function' && r10Of(o)))[0];
+    if (q12) { f12.id = q12.id; r7pOpen(q12.id); await wait(450); const fb = QA('#cr6Drawer [data-r8p-foot] button'); f12.order = fb.map(b => b.dataset.r12Check ? 'check' : b.hasAttribute('data-r7p-submit') ? 'submit' : '').filter(Boolean).join(',');
+      f12.pflag = QA('#cr6Drawer [data-r8p-card] [data-cr7-flag]').map(vis); await clk('#cr6Drawer [data-r12-check]', 500); f12.chk = q12.r12chk; f12.locked = typeof r7pHeld === 'function' ? getOrderLines(q12).reduce((a, l) => a + r7pHeld(q12, l.sku, ['locked']), 0) : -1; f12.stage = cr7Stage(q12); cr6DwClose(); }
+    step('PANEL2-12 LIST-LIGHT (ลูกค้าแสดงชื่ออย่างเดียว · Stage 1 งานถัดไป = Submit ไม่มีป้าย Quota ในรายการ / แท็บ มีป้าย · ตัวกรอง ช่องทางขาย · แท็บ จัดส่งแล้ว · แผงมี ↻ ตรวจ Quota ก่อน Submit กดแล้วบอกผล ไม่ล็อก)',
+      !f12.phone && f12.filt && /^จัดส่งแล้ว/.test(f12.s5) && !f12.old && f12.next.every(x => /^Submit/.test(x)) && !f12.flags.some(k => ['short', 'waitStock', 'borrow', 'r10wait'].includes(k)) && f12.flagS1 === 0
+      && !!q12 && f12.order === 'check,submit' && f12.pflag.some(x => /ไม่พอ/.test(x)) && !!f12.chk && f12.chk.short > 0 && f12.locked === 0 && f12.stage === 1, f12);
 
     // own TT order at Stage 2 (made by the TT sales rep — its owner)
     await login('salesRep', 'sales-tt'); const own = makeTT(); persist(); const oid = own && own.id;

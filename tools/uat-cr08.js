@@ -18,9 +18,20 @@
     const tabs = [...document.querySelectorAll('.q8-tabs [data-q8="tab"]')].map(b => b.dataset.x), th = [...document.querySelectorAll('[data-q8-table] thead th')].map(tx).join('|');
     // v1.10.7 Phase 1 (Q8_FC false): no sales forecast — Quota ตั้งต้น by pool → ใช้ไป → คงเหลือ → เทียบ Stock
     const cols = Q8_FC ? ['Actual Balance', 'คาดทั้ง', 'ขายแล้ว', 'MT', 'TT', 'ECOM', 'MARCOM/KOL', 'รวม', 'ล็อก', 'ว่าง', 'ควรทำ', 'จัดการ'].every(c => th.includes(c))
-      : ['Actual Balance', 'Quota ตั้งต้น', 'MT', 'TT', 'ECOM', 'MARCOM/KOL', 'รวม', 'ใช้ไป', 'คงเหลือ', 'เทียบ Stock', 'จัดการ'].every(c => th.includes(c)) && !['คาดทั้ง', 'ขายแล้ว', 'ควรทำ', 'จอง'].some(c => th.includes(c));
+      : ['Actual Balance', 'Quota ตามกอง', 'คงเหลือ จาก ตั้งต้น', 'ตั้งต้นรวม', 'MT', 'TT', 'ECOM', 'MARCOM/KOL', 'รวม', 'ใช้ไป', 'คงเหลือ', 'เทียบ Stock', 'จัดการ'].every(c => th.includes(c)) && !['คาดทั้ง', 'ขายแล้ว', 'ควรทำ', 'จอง'].some(c => th.includes(c));
     const noCard = !/ตรวจ Quota กับ Actual WMS/.test(document.querySelector('#page').textContent) && !document.querySelector('#page .work-family-tabs');
     step('CR8-1 TABS-COLUMNS (ภาพรวม · คำขอและการโยก · รอบจัดสรร · Quota ไม่ขาย · columns · no WMS card)', tabs.join(',') === 'ov,req,cyc,ns' && cols && noCard, { tabs, cols, noCard });
+    // v1.11.19: pool cells = "คงเหลือ จาก ตั้งต้น" · no "หรือเร่ง PO" · the table box keeps the header / footer / product column on screen
+    { const box = document.querySelector('.q8-frz'), f = {};
+      f.cells = [...document.querySelectorAll('[data-q8-table] tbody tr.q8-r td.num[data-q8-c]')].filter(td => q8Cols().includes(td.dataset.q8C)).map(tx);
+      f.bad = Q8_FC ? [] : f.cells.filter(x => !/^-?[\d,]+ จาก [\d,]+$/.test(x) && x !== '—').slice(0, 5);
+      f.po = /หรือเร่ง PO/.test(document.querySelector('#page').textContent);
+      if (box) { box.scrollIntoView({ block: 'start' }); box.scrollTop = 600; box.scrollLeft = 300; await new Promise(r => setTimeout(r, 250));
+        const b = box.getBoundingClientRect(), h = box.querySelector('thead').getBoundingClientRect(), ft = box.querySelector('tfoot').getBoundingClientRect(), w = box.querySelector('tbody td.q8-w').getBoundingClientRect(), pr = box.querySelector('thead th.q8-prod').getBoundingClientRect();
+        f.head = Math.round(h.top - b.top); f.foot = Math.round(b.bottom - ft.bottom - (box.offsetHeight - box.clientHeight)); f.prod = Math.round(w.left - b.left); f.prodTh = Math.round(pr.left - b.left); f.sc = [box.scrollTop, box.scrollLeft];
+        box.scrollTop = 0; box.scrollLeft = 0; window.scrollTo(0, 0); }
+      step('CR8-1b QUOTA-LEFT-FREEZE (คงเหลือ จาก ตั้งต้น · ไม่มี หรือเร่ง PO · หัวตาราง / แถวรวม / คอลัมน์สินค้า ค้างเมื่อเลื่อน)',
+        !!box && f.cells.length > 0 && !f.bad.length && !f.po && Math.abs(f.head) <= 2 && Math.abs(f.foot) <= 3 && f.sc[0] > 0 && f.sc[1] > 0 && Math.abs(f.prod - f.prodTh) <= 2 && f.prod <= 40, f); }
 
     // CR8-2 · the ไม่พอขาย card (Phase 1: Quota เกินสต็อก) filters the table: rows = card number · the definition box follows
     const kx = Q8_FC ? 'short' : 'over', kw = Q8_FC ? /ไม่พอขาย/ : /เกินสต็อก/;
@@ -331,6 +342,31 @@
     return res;
   }
 
-  Object.assign(S, { cr08 });
+  /* v1.11.19 · suite q19-1440: Quota page — pool cells "คงเหลือ จาก ตั้งต้น" · no "หรือเร่ง PO" · header / total row / product column frozen in the table box */
+  async function q19() {
+    const res = [], step = (id, pass, info) => res.push(Object.assign({ id, pass: !!pass }, info === undefined ? {} : { info })), before = S.errors.length;
+    for (const [role, user] of [['planner'], ['root']]) {
+      await login(role, user); await ready(); await page('ov'); await wait(300);
+      const th = [...document.querySelectorAll('[data-q8-table] thead th')].map(tx).join('|'), box = document.querySelector('.q8-frz'), f = { role };
+      f.cols = ['Quota ตามกอง', 'คงเหลือ จาก ตั้งต้น', 'MT', 'TT', 'ECOM', 'ตั้งต้นรวม', 'ใช้ไป', 'คงเหลือ', 'เทียบ Stock'].filter(c => !th.includes(c));
+      const cells = [...document.querySelectorAll('[data-q8-table] tbody tr.q8-r td.num[data-q8-c]')].filter(td => q8Cols().includes(td.dataset.q8C)).map(tx);
+      f.cells = cells.length; f.sample = cells.filter(x => x !== '—').slice(0, 3); f.bad = Q8_FC ? [] : cells.filter(x => !/^-?[\d,]+ จาก [\d,]+$/.test(x) && x !== '—').slice(0, 5);
+      f.foot = [...document.querySelectorAll('[data-q8-table] tfoot td.num')].map(tx).slice(1, 3);
+      f.left = (() => { const k = q8M.rows.find(r => r.c.MT && r.c.MT.q > 0); if (!k) return null; const td = document.querySelector(`tr[data-q8-sku="${k.sku}"] td[data-q8-c="MT"]`); return { want: k.c.MT.free + ' จาก ' + k.c.MT.q, got: tx(td).replace(/,/g, '') }; })();
+      f.po = /หรือเร่ง PO|or expedite the PO/.test(document.querySelector('#page').textContent);
+      f.ck = !!document.querySelector('[data-q8-table] thead th.q8-ck');
+      if (box) { box.scrollIntoView({ block: 'start' }); box.scrollTop = 600; box.scrollLeft = 300; await wait(250);
+        const b = box.getBoundingClientRect(), h = box.querySelector('thead').getBoundingClientRect(), ft = box.querySelector('tfoot').getBoundingClientRect(), w = box.querySelector('tbody td.q8-w').getBoundingClientRect(), pr = box.querySelector('thead th.q8-prod').getBoundingClientRect();
+        f.head = Math.round(h.top - b.top); f.footGap = Math.round(b.bottom - ft.bottom - (box.offsetHeight - box.clientHeight)); f.prod = Math.round(w.left - b.left); f.prodTh = Math.round(pr.left - b.left); f.sc = [box.scrollTop, box.scrollLeft];
+        box.scrollTop = 0; box.scrollLeft = 0; window.scrollTo(0, 0); }
+      step(`Q19-${role === 'root' ? 2 : 1} QUOTA-LEFT (${role} · คงเหลือ จาก ตั้งต้น · ไม่มี หรือเร่ง PO · หัวตาราง / แถวรวม / คอลัมน์สินค้า ค้างเมื่อเลื่อน)`,
+        !!box && !f.cols.length && f.cells > 0 && !f.bad.length && f.left && f.left.got === f.left.want && f.foot.every(x => / จาก /.test(x)) && !f.po
+        && Math.abs(f.head) <= 2 && Math.abs(f.footGap) <= 3 && f.sc[0] > 0 && f.sc[1] > 0 && Math.abs(f.prod - f.prodTh) <= 2 && f.prod <= (f.ck ? 40 : 2), f);
+    }
+    const errs = S.errors.slice(before); step('Q19-3 NO-ERRORS (console)', !errs.length, { errs });
+    return res;
+  }
+
+  Object.assign(S, { cr08, q19 });
   global.SupUAT_CR08 = true;
 })(window);

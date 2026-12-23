@@ -304,7 +304,7 @@ const sqsTabOf=l=>Object.keys(SQS_TAB).find(k=>SQS_TAB[k].includes(l))||'sqStock
 const SQS_ST=['NPD','Active','Clearance','Discontinue'],SQS_RR={d:1,w:7,m:30.4375};
 const SQS={lens:'',q:'',st:'',se:'',rr:'w',more:{}};
 Object.assign(dict.th,{sqStock:'จัดการ Stock',sqG_stock:'สต็อกและฝากขาย',sqsAll:'All SKUs',sqsAllT:'จัดการ Stock',sqsCons:'สต็อกฝากขาย',sqsLate:'ของเข้าล่าช้า',
- sqsPh2Cons:'Phase 1 ยังไม่จัดการสต็อกฝากขาย — แสดงไว้ดูภาพรวม งานในหน้านี้เริ่มใน Phase 2',
+ sqsPh2Cons:'Phase 1 ยังไม่จัดการสต็อกฝากขาย — แสดงไว้ดูภาพรวม งานในหน้านี้เริ่มใน Phase 3',
  sqsAllW:'สต็อกคลัง · ฝากขาย · PO กำลังเข้า · Quota — กดแถวเพื่อดูรายละเอียดและจัดการ Quota',sqsProjTip:'Proj = สต็อกคลัง + ฝากขาย + PO กำลังเข้า − Run Rate · ข้อมูล ณ {d}',sqsRrTip:'Run Rate จากยอดขาย 4 สัปดาห์ล่าสุด',sqsLensAria:'มุมมอง',
  sqsVerb_all:'ดูสต็อกทุกที่',sqsVerb_short:'สั่งผลิต / เร่ง PO',sqsVerb_excess:'ลด / เลื่อน PO · ระบาย',sqsVerb_late:'ประสาน Supplier',sqsVerb_clow:'เติมสินค้า',sqsVerb_caged:'เรียกคืน / โอนย้าย',
  sqsN:'{n} รายการ',sqsNHot:'ด่วน {n}',sqsSku:'{n} SKU',sqsQ:'ค้นหา SKU · ชื่อสินค้า · แบรนด์ · คู่ค้า · PO',sqsStAll:'ทุกสถานะสินค้า',sqsRrLbl:'Run Rate',
@@ -316,7 +316,7 @@ Object.assign(dict.th,{sqStock:'จัดการ Stock',sqG_stock:'สต็�
  sqsWhere:'สต็อกตามที่อยู่',sqsWhLoc:'คลังสินค้า',sqsSellWh:'ขายจากคลัง',sqsProj:'คาดการณ์สต็อกคงเหลือ (รวม PO กำลังเข้า)',sqsPoOpen:'PO ที่ยังไม่เข้าคลัง',sqsNoPo:'ไม่มี PO ค้างรับ',sqsOpen:'เปิด',
  sqsStockPage:'ดูกราฟใน สต็อกรวม (Planner)',sqsAsOf:'ข้อมูล ณ {d} · Run Rate จากยอดขาย 4 สัปดาห์ล่าสุด · Proj = สต็อกคลัง + ฝากขาย + PO กำลังเข้า − Run Rate'});
 Object.assign(dict.en,{sqStock:'Stock management',sqG_stock:'Stock & consignment',sqsAll:'All SKUs',sqsAllT:'Stock management',sqsCons:'Consignment stock',sqsLate:'Late inbound',
- sqsPh2Cons:'Phase 1 does not manage consignment stock yet — shown for reference; the work here starts in Phase 2',
+ sqsPh2Cons:'Phase 1 does not manage consignment stock yet — shown for reference; the work here starts in Phase 3',
  sqsAllW:'Warehouse · consignment · inbound PO · quota — click a row for details and to manage its quota',sqsProjTip:'Proj = warehouse + consignment + inbound PO − run rate · data as of {d}',sqsRrTip:'Run rate from the last 4 weeks of sales',sqsLensAria:'Views',
  sqsVerb_all:'See stock everywhere',sqsVerb_short:'Produce / expedite PO',sqsVerb_excess:'Cut / defer PO · clear',sqsVerb_late:'Contact the supplier',sqsVerb_clow:'Refill',sqsVerb_caged:'Recall / transfer',
  sqsN:'{n} items',sqsNHot:'{n} urgent',sqsSku:'{n} SKUs',sqsQ:'Search SKU · product · brand · account · PO',sqsStAll:'All product statuses',sqsRrLbl:'Run rate',
@@ -372,7 +372,7 @@ function sqsPage(){
   <span class="sqs-seg" role="group" aria-label="${esc(t('sqsRrLbl'))}"><span>${t('sqsRrLbl')}</span>${['d','w','m'].map(u=>`<button type="button" class="${SQS.rr===u?'on':''}" data-sqs-rr="${u}" aria-pressed="${SQS.rr===u}">${t('sqsU_'+u)}</button>`).join('')}</span></div>`;
  const meta=v?`<div class="sq-meta" data-sq-page="${view}"><span class="sq-own">👤 ${tp('sqOwner',{r:esc(sqOwnTxt(v))})}</span>${workCanVisit('supSop')?`<span><button type="button" class="linkish" data-sq-log="" title="${esc(t('sqLogNote'))}">${t('sqOpenLog')} ↗</button></span>`:''}</div>`:'';
  let body;try{body=lens==='all'?sqsAllTable(X):sqsLensTable(lens,X)}catch(e){console.error(e);body=`<div class="empty">${esc(String(e&&e.message||e))}</div>`}
- const ph2=view==='sqsCons'?`<p class="sqs-ph2"><em class="ph2-tag" data-ph2>Phase 2</em>${esc(t('sqsPh2Cons'))}</p>`:'';
+ const ph2=view==='sqsCons'?`<p class="sqs-ph2"><em class="ph2-tag" data-ph2>Phase 3</em>${esc(t('sqsPh2Cons'))}</p>`:'';
  return`${ph2}${meta}<div class="sqs-lenses" role="tablist" aria-label="${esc(t('sqsLensAria'))}">${cards}</div><section class="panel sqs-panel" data-sqs="${lens}">${tools}${body}</section>`}
 
 const sqsTh=(k,c)=>`<th${c?` class="${c}"`:''}>${k}</th>`,sqsItemH=()=>sqsTh(t('sqsC_sku'),'sqs-sku')+sqsTh(t('sqsC_stS'))+sqsTh(t('sqsC_pri')),sqsDocH=()=>`${t('sqsC_doc')}<div class="sq-sub" title="${esc(t('sqsC_docTip'))}">${t('sqsC_docSub')}</div>`,sqsRrH=()=>`<span title="${esc(t('sqsRrTip'))}">${t('sqsC_rr')} ${sqsUnit()}</span>`,sqsPjH=m=>{const X=sqX&&sqX.X;return`<span title="${esc(tp('sqsProjTip',{d:X?actDate(X.as):'—'}))}">Proj ${m}</span>`};

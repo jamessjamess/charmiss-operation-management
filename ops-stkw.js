@@ -11,7 +11,7 @@
 Object.assign(dict.th,{stwAsOf:'ข้อมูล ณ {d}',stwFeed:'ข้อมูล Ops ล่าสุด {t} · WMS version {v}',stwLoaded:'โหลดข้อมูล {t}',
  stwUnits:'ในคลัง {n} ชิ้น',stwOutSub:'หมดแล้ว {n}',stwOverSub:'เกิน {n} ชิ้น',stwExpSub:'{l} ล็อต · {n} ชิ้น',
  stwR_out:'DOC < {d} วัน',stwR_over:'DOC > {d} วัน หรือไม่มียอดขาย',stwR_exp:'อายุเหลือ < {p}%',stwR_all:'สต็อกคลังทั้งหมด',
- stwD_all:'สินค้าทุก SKU กับสต็อกในคลังสินค้า ณ วันที่ข้อมูล — ยังไม่รวมสต็อกฝากขายและ PO ที่กำลังเข้า (Phase 2)',
+ stwD_all:'สินค้าทุก SKU กับสต็อกในคลังสินค้า ณ วันที่ข้อมูล — ยังไม่รวมสต็อกฝากขายและ PO ที่กำลังเข้า (Phase 3)',
  stwD_out:'SKU ที่สต็อกคลังพอขายได้น้อยกว่า {d} วัน (DOC < {d}) — ไม่นับสินค้าที่ไม่มียอดขายและสินค้าเลิกขาย',
  stwD_over:'SKU ที่สต็อกคลังพอขายได้นานกว่า {d} วัน (DOC > {d}) หรือมีของในคลังแต่ไม่มียอดขาย — ไม่นับสินค้าใหม่ (NPD)',
  stwD_exp:'SKU ที่มีล็อตในคลังซึ่งอายุสินค้าเหลือน้อยกว่า {p}% ของอายุทั้งหมด (อายุทั้งหมด = วันผลิตถึงวันหมดอายุ)',
@@ -23,17 +23,17 @@ Object.assign(dict.th,{stwAsOf:'ข้อมูล ณ {d}',stwFeed:'ข้อ�
  stwC_risk:'ความเสี่ยง',stwC_wh:'คลัง (ชิ้น)',stwC_doc:'DOC (วัน)',stwC_out:'ของหมด',stwC_gap:'ขาดจากเกณฑ์',stwC_gapSub:'ชิ้น ให้ครบ {d} วัน',stwC_ex:'เกินเกณฑ์',stwC_exSub:'ชิ้น เกิน {d} วัน',
  stwC_lots:'ล็อตใกล้หมดอายุ',stwC_lotsSub:'ล็อต · ชิ้น · หมดอายุ · อายุเหลือ',stwOutNow:'หมดแล้ว',stwNoSale:'ไม่มียอดขาย',stwInDays:'อีก {n} วัน',stwLotMore:'+ อีก {n} ล็อต',stwLotN:'{n} ล็อต',
  stwI_rrT:'Run Rate คำนวณอย่างไร',stwI_rr:'ยอดขายออก (Sell-out) เฉลี่ยต่อวัน รวมทุกช่องทาง จาก{b}ก่อนวันที่ข้อมูล{s} · สินค้าที่เพิ่งเริ่มขายเฉลี่ยตั้งแต่สัปดาห์แรกที่มียอดขาย · ปุ่ม /วัน /สัปดาห์ /เดือน เปลี่ยนแค่หน่วยที่แสดง · วิธีคำนวณของบริษัทตั้งที่หน้า ข้อมูล & ตั้งค่า Supply',
- stwI_docT:'DOC และ ของหมด',stwI_doc:'DOC (Days of Cover) = สต็อกคลัง ÷ Run Rate ต่อวัน = คลังพอขายได้อีกกี่วันถ้าขายเท่าเดิม · ของหมด = วันที่ข้อมูล + DOC · ยังไม่นับสต็อกฝากขายและ PO ที่กำลังเข้า (Phase 2) ตัวเลขจึงเป็นแบบระวังไว้ก่อน',
+ stwI_docT:'DOC และ ของหมด',stwI_doc:'DOC (Days of Cover) = สต็อกคลัง ÷ Run Rate ต่อวัน = คลังพอขายได้อีกกี่วันถ้าขายเท่าเดิม · ของหมด = วันที่ข้อมูล + DOC · ยังไม่นับสต็อกฝากขายและ PO ที่กำลังเข้า (Phase 3) ตัวเลขจึงเป็นแบบระวังไว้ก่อน',
  stwB_L4W:'ยอดขาย 4 สัปดาห์ล่าสุด',stwB_L3M:'ยอดขาย 13 สัปดาห์ (3 เดือน) ล่าสุด',stwB_L6M:'ยอดขาย 26 สัปดาห์ (6 เดือน) ล่าสุด',stwB_W:'ค่าผสม 4 สัปดาห์ 50% · 3 เดือน 30% · 6 เดือน 20%',stwB_TR:'แนวโน้มยอดขาย (Trend)',stwB_AUTO:'วิธีที่แม่นที่สุดของแต่ละ SKU (อัตโนมัติ)',stwSkip:' โดยไม่นับสัปดาห์ที่ของขาด',
  stwM_t:'ปรับนิยามความเสี่ยง สต็อกคลังสินค้า',stwM_out:'DOC น้อยกว่า',stwM_over:'DOC มากกว่า',stwM_exp:'อายุสินค้าเหลือน้อยกว่า',stwM_days:'วัน',stwM_pct:'%',stwM_def:'ค่าเริ่มต้น {v}',
  stwM_note:'ใช้กับทุกคนที่เปิดหน้านี้ทันที และบันทึกใน Log · ไม่เปลี่ยนตัวเลขในหน้า Supply อื่น',stwM_reset:'คืนค่าเริ่มต้น',stwM_save:'บันทึก',stwM_cancel:'ยกเลิก',
  stwM_bad:'ค่าไม่ถูกต้อง: Stock-out 1–365 วัน · Over Stock มากกว่า Stock-out และไม่เกิน 1,095 วัน · Near Expiry 1–99%',stwSaved:'บันทึกนิยามแล้ว',stwNoRight:'ไม่มีสิทธิ์ปรับนิยาม',
  stwDw_lots:'ล็อตในคลัง',stwDw_noLot:'ไม่มีล็อตในคลัง',stwDw_lot:'ล็อต',stwDw_qty:'ชิ้น',stwDw_mfg:'ผลิต',stwDw_exp:'หมดอายุ',stwDw_left:'อายุเหลือ',stwDw_risk:'ความเสี่ยงตามนิยาม',stwDw_none:'ไม่เข้านิยามความเสี่ยงใด',
- stwDw_ph2:'สต็อกฝากขาย · PO กำลังเข้า · Projection อยู่ใน Phase 2',stwQ:'ค้นหา SKU · ชื่อสินค้า · แบรนด์',stwNone:'ไม่มี SKU ที่เข้านิยามนี้',stwTotal:'รวม · {n} SKU'});
+ stwDw_ph2:'สต็อกฝากขาย · PO กำลังเข้า · Projection อยู่ใน Phase 3',stwQ:'ค้นหา SKU · ชื่อสินค้า · แบรนด์',stwNone:'ไม่มี SKU ที่เข้านิยามนี้',stwTotal:'รวม · {n} SKU'});
 Object.assign(dict.en,{stwAsOf:'Data as of {d}',stwFeed:'latest Ops data {t} · WMS version {v}',stwLoaded:'loaded {t}',
  stwUnits:'{n} units in the warehouse',stwOutSub:'{n} out now',stwOverSub:'{n} units over',stwExpSub:'{l} lots · {n} units',
  stwR_out:'DOC < {d} days',stwR_over:'DOC > {d} days or no sales',stwR_exp:'life left < {p}%',stwR_all:'All warehouse stock',
- stwD_all:'Every SKU with its warehouse stock on the data date — consignment stock and inbound POs are not counted yet (Phase 2)',
+ stwD_all:'Every SKU with its warehouse stock on the data date — consignment stock and inbound POs are not counted yet (Phase 3)',
  stwD_out:'SKUs whose warehouse stock lasts under {d} days (DOC < {d}) — products with no sales and discontinued products are left out',
  stwD_over:'SKUs whose warehouse stock lasts over {d} days (DOC > {d}), or with stock but no sales — new products (NPD) are left out',
  stwD_exp:'SKUs with a warehouse lot under {p}% of its shelf life left (shelf life = production date to expiry date)',
@@ -45,13 +45,13 @@ Object.assign(dict.en,{stwAsOf:'Data as of {d}',stwFeed:'latest Ops data {t} · 
  stwC_risk:'Risk',stwC_wh:'Warehouse (units)',stwC_doc:'DOC (days)',stwC_out:'Stock-out',stwC_gap:'Short of the line',stwC_gapSub:'units to cover {d} days',stwC_ex:'Over the line',stwC_exSub:'units over {d} days',
  stwC_lots:'Lots near expiry',stwC_lotsSub:'lot · units · expiry · life left',stwOutNow:'Out now',stwNoSale:'No sales',stwInDays:'in {n} days',stwLotMore:'+ {n} more lots',stwLotN:'{n} lots',
  stwI_rrT:'How the run rate is worked out',stwI_rr:'Average sell-out per day across all channels, from {b} before the data date{s} · a product that started selling recently is averaged from its first sales week · /day /week /month only change the unit shown · the company method is set on Supply data & settings',
- stwI_docT:'DOC and stock-out',stwI_doc:'DOC (days of cover) = warehouse stock ÷ run rate per day = how many days the warehouse lasts at the same sales · stock-out = data date + DOC · consignment stock and inbound POs are not counted yet (Phase 2), so the numbers err on the safe side',
+ stwI_docT:'DOC and stock-out',stwI_doc:'DOC (days of cover) = warehouse stock ÷ run rate per day = how many days the warehouse lasts at the same sales · stock-out = data date + DOC · consignment stock and inbound POs are not counted yet (Phase 3), so the numbers err on the safe side',
  stwB_L4W:'the last 4 weeks of sales',stwB_L3M:'the last 13 weeks (3 months) of sales',stwB_L6M:'the last 26 weeks (6 months) of sales',stwB_W:'a blend: 4 weeks 50% · 3 months 30% · 6 months 20%',stwB_TR:'the sales trend',stwB_AUTO:'the most accurate method per SKU (auto)',stwSkip:', leaving out out-of-stock weeks',
  stwM_t:'Risk definitions · warehouse stock',stwM_out:'DOC under',stwM_over:'DOC over',stwM_exp:'Shelf life left under',stwM_days:'days',stwM_pct:'%',stwM_def:'default {v}',
  stwM_note:'Applies to everyone at once and is written to the log · other Supply pages keep their numbers',stwM_reset:'Reset to defaults',stwM_save:'Save',stwM_cancel:'Cancel',
  stwM_bad:'Not valid: stock-out 1–365 days · over stock above stock-out and at most 1,095 days · near expiry 1–99%',stwSaved:'Definitions saved',stwNoRight:'No right to change the definitions',
  stwDw_lots:'Warehouse lots',stwDw_noLot:'No lot in the warehouse',stwDw_lot:'Lot',stwDw_qty:'Units',stwDw_mfg:'Made',stwDw_exp:'Expiry',stwDw_left:'Life left',stwDw_risk:'Risk by the definitions',stwDw_none:'Not in any risk definition',
- stwDw_ph2:'Consignment stock · inbound PO · projection are Phase 2',stwQ:'Search SKU · product · brand',stwNone:'No SKU meets this definition',stwTotal:'Total · {n} SKUs'});
+ stwDw_ph2:'Consignment stock · inbound PO · projection are Phase 3',stwQ:'Search SKU · product · brand',stwNone:'No SKU meets this definition',stwTotal:'Total · {n} SKUs'});
 
 /* ---------------------------------------------------------------- the 3 definitions (db.stockDef) */
 const STW_DEF0={out:30,over:180,exp:50};
@@ -108,7 +108,7 @@ sqsPage=function(){
  const meta=!W&&v?`<div class="sq-meta"><span class="sq-own">👤 ${tp('sqOwner',{r:esc(sqOwnTxt(v))})}</span>${workCanVisit('supSop')?`<span><button type="button" class="linkish" data-sq-log="" title="${esc(t('sqLogNote'))}">${t('sqOpenLog')} ↗</button></span>`:''}</div>`:'';
  const head=`<div class="stw-head" data-stw-head="${lens}"><span class="stw-hi">${stwIcon(lens)}</span><div class="stw-ht"><b>${esc(stwTitle(lens))}</b><span>${esc(stwDefTxt(lens))}</span></div>${W&&lens!=='all'&&stwCanEdit()?`<button type="button" class="quiet stw-edit" data-stw-edit>⚙ ${t('stwEdit')}</button>`:''}</div>`;
  let body;try{body=W?stwTable(lens,X):lens==='all'?sqsAllTable(X):sqsLensTable(lens,X)}catch(e){console.error(e);body=`<div class="empty">${esc(String(e&&e.message||e))}</div>`}
- const ph2=view==='sqsCons'?`<p class="sqs-ph2"><em class="ph2-tag" data-ph2>Phase 2</em>${esc(t('sqsPh2Cons'))}</p>`:'';
+ const ph2=view==='sqsCons'?`<p class="sqs-ph2"><em class="ph2-tag" data-ph2>Phase 3</em>${esc(t('sqsPh2Cons'))}</p>`:'';
  return`${stwAsOfHTML(X)}${ph2}${meta}<div class="sqs-lenses${W?' stw-cards':''}" role="tablist" aria-label="${esc(t('sqsLensAria'))}">${cards}</div><section class="panel sqs-panel" data-sqs="${lens}">${head}${tools}${body}</section>`};
 
 /* ---------------------------------------------------------------- the warehouse table: one row = one SKU, same columns in every card */
@@ -154,7 +154,7 @@ sqsSkuDrawer=function(sku){const X=sqCtx();if(!X)return;const x=stwModel(X).find
   <div class="sqs-dk stw-dk4">${k.map(([l,v],i)=>`<div class="${i>=2&&x.f.out?'neg':''}"><small>${esc(l)}</small><b>${v}</b></div>`).join('')}</div>${typeof sqqDrawer==='function'?sqqDrawer(sku):''}
   <h4>${t('stwDw_risk')}</h4>${risk.length?`<ul class="stw-drisk">${risk.map(l=>`<li><b>${stwIcon(l)} ${esc(stwTitle(l))}</b><div class="sq-sub">${esc(stwDefTxt(l))}</div></li>`).join('')}</ul>`:`<p class="sq-sub">${t('stwDw_none')}</p>`}
   <h4>${t('stwDw_lots')}</h4>${lots}
-  <p class="sq-sub stw-dph2"><em class="ph2-tag" data-ph2>Phase 2</em> ${t('stwDw_ph2')}</p>
+  <p class="sq-sub stw-dph2"><em class="ph2-tag" data-ph2>Phase 3</em> ${t('stwDw_ph2')}</p>
   ${links.length?`<div class="sq-links">${links.join('')}</div>`:''}</div>`;
  cr6DwOpen({key:'sqs:'+sku,title:esc(t('sqStock')),html})};
 

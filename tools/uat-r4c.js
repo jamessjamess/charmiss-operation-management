@@ -103,7 +103,7 @@
     await login('warehouse'); await go('workQueue'); const f7 = { chips: QA('[data-r4s-chips] .r4s-chip').map(b => tx(b).replace(/\s*[\d,]+$/, '')).join('|'), on: tx(Q('[data-r4s-chips] .r4s-chip.on')).replace(/\s*[\d,]+$/, ''),
       date: tx(Q('[data-r4s-date].on')), sort: (Q('[data-r4s-sort]') || {}).value, head: QA('.r4s-table thead th').map(tx).slice(1).join('|') };
     step('R4C-7 STATUS-CHIPS (ชิป ต้องส่ง · รอหยิบ · แพ็กแล้ว · จองรถแล้ว · กำลังจัดส่ง · ส่งถึงแล้ว · ⚑ มีปัญหา · ค่าเริ่มต้น ต้องส่ง · วันที่ ทั้งหมด · เรียงกำหนดส่งก่อน)',
-      f7.chips === 'ต้องส่ง|รอหยิบ|แพ็กแล้ว|จองรถแล้ว|กำลังจัดส่ง|ส่งถึงแล้ว|⚑ มีปัญหา' && f7.on === 'ต้องส่ง' && f7.date === 'ทั้งหมด' && f7.sort === 'due', f7);
+      f7.chips === 'ต้องส่ง|รอหยิบ|แพ็กแล้ว|จองรถแล้ว|จัดส่งแล้ว|ส่งถึงแล้ว|⚑ มีปัญหา' && f7.on === 'ต้องส่ง' && f7.date === 'ทั้งหมด' && f7.sort === 'due', f7);
 
     // 8 · a แพ็กแล้ว row: จองรถ → จองรถแล้ว · ใบปะหน้า column has the print button · no "สถานะจาก WMS"
     await login('root'); await go('workQueue'); const f8 = { wms: /สถานะจาก WMS/.test(document.body.innerText) }; await clk('[data-r4s-chips] [data-r4s-st="packed"]', 200);

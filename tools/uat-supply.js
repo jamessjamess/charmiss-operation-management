@@ -24,7 +24,7 @@
     admin: 'Overview,Stock,Consign,Expiry,Calendar,Replen,Quota,Sop,Review,Intake,Setup', finance: 'Calendar,Review', warehouse: 'Expiry,Calendar', planner: 'Overview,Stock,Consign,Expiry,Calendar,Replen,Quota,Sop,Review,Intake,Setup'   // CR-06 (asked 26 พ.ย.): Admin sees every page
   };
   const ANCHOR = { stockValue: 50091183, whV: 39518371, consV: 10572812, units: '514864/136418/651282', doc: 73, sellThrough: 17.8,
-    status: '7/2/9/98/4/+7', risk3M: '547597/4489', recall: '519974/11/7194', quotaFit: '92/107/116', mape: 13.5, bias: -4.2, fill: 93.1, achMTD: 94.1 };
+    status: '7/2/9/98/4/+7', risk3M: '547597/4489', recall: '519974/11/7194', quotaFit: '92/107/116', mape: 13.5, bias: -4.2, fill: 93.1, achMTD: 92.9 };   // v1.11.20: 94.1 → 92.9 · the CR example seed sets SKU 62002 Quota (MT 1,784 · TT 963 · ECOM 853 · KOL 300)
   /* CR-03 (3B): every new method — R1 run-rate end per account · R3 run rate without out-of-stock weeks · R4 statistical safety stock (+ the R3 / R4 figures) */
   const NEW_METHODS = { rrEndMode: 'account', rrMode: 'unconstrained', safetyMode: 'statistical', prPlanOn: false, fvaProposal: true, countAdjustOn: true };   // CR-04: + countAdjustOn (default on)
   const ANCHOR_NEW = Object.assign({}, ANCHOR, { doc: 70, status: '6/4/7/99/4/+7', risk3M: '726866/7265', quotaFit: '95/110/116',

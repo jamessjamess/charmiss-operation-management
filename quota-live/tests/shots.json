@@ -1,0 +1,7 @@
+[{"out": "quota-live/docs/overview-series-1440.png", "w": 1440, "h": 900, "js": "await QLT._.at('2026-12-23');S().ser.ov=['Lip Tint'];QL.paint()"},
+ {"out": "quota-live/docs/step3-1440.png", "w": 1440, "h": 900, "js": "await QLT._.at('2026-12-23');await QLT._.newSet();const k=S().set.rows.map(r=>r.sku);await type(k[0],'TT','500');await type(k[4],'7-11','');await type(k[4],'CJ','0');await type(k[5],'ECOM','9000');await type(k[7],'KOL','343');document.activeElement.blur()"},
+ {"out": "quota-live/docs/step5-1440.png", "w": 1440, "h": 900, "js": "await QLT._.next(4);await QLT._.next(5)"},
+ {"out": "quota-live/docs/stock-age-1440.png", "w": 1440, "h": 900, "js": "await QLT._.at('2026-12-23');await QL.go('st')"},
+ {"out": "quota-live/docs/stock-condition-1440.png", "w": 1440, "h": 900, "js": "act('[data-a=sview][data-v=cond]')"},
+ {"out": "quota-live/docs/sync-ok-1440.png", "w": 1440, "h": 900, "q": "?page=data", "js": "await QLT._.at('2026-12-23');await api.setPortal('zone');await QL.go('sync')"},
+ {"out": "quota-live/docs/sync-fail-1440.png", "w": 1440, "h": 900, "js": "await QLT._.at('2026-12-23');await api.setPortal('short');await QL.go('sync')"}]

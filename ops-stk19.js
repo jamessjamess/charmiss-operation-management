@@ -17,7 +17,7 @@ Object.assign(dict.th,{stkReady:'พร้อมขาย',stkReadyN:'พร้�
  stkDefView:'ดูนิยาม',stkDefLast:'แก้ล่าสุด: {by} · {d}',stkDefRO:'ดูได้อย่างเดียว · แก้ได้เฉพาะ Planner / Sales Director',stkDefStale:'แจ้งข้อมูลคลังเก่า',stkDefStaleL:'เมื่อวันที่โหลดห่างจากวันที่ข้อมูลเกิน (วัน)',stkDefShared:'นิยามใช้ร่วมทั้งระบบ (ไม่ใช่ต่อผู้ใช้)',
  stkNextPo:'PO ถัดไป',stkNoEta:'ไม่มี ETA',stkTodo:'ควรทำ',stkTodoNone:'ไม่มีงานค้าง',stkTodoExp:'เร่งขายล็อต {lot} {q} ชิ้น',stkIn:'ภายใน {n} วัน',stkLate:'เลยกำหนด {n} วัน',
  stkN_work:'งานที่ต้องทำ',stkN_quota:'Quota รอบนี้',stkN_stock:'Stock & PO',stkN_lots:'Lot',stkN_move:'Movement',stkN_s360:'SKU 360',
- stkWorkT:'งานที่ต้องทำ',stkMerged:'รวม {n} งาน',stkPh2Do:'ทำในหน้า ฝากขาย (Phase 2)',stkExpTitle:'เร่งขายล็อต {lot} · {q} ชิ้น · หมดอายุ {d}',stkStockT:'Stock & PO',
+ stkWorkT:'งานที่ต้องทำ',stkMerged:'รวม {n} งาน',stkPh2Do:'ทำในหน้า ฝากขาย (Phase 3)',stkExpTitle:'เร่งขายล็อต {lot} · {q} ชิ้น · หมดอายุ {d}',stkStockT:'Stock & PO',
  stkRecNoNeed:'ไม่ต้องสั่งเพิ่ม',stkRecNoNeedL:'ไม่ต้องสั่งเพิ่ม · PO ค้างรับ {q} พอถึง {d}',stkRecBy:'ต้องออก PO ถัดไปภายใน',
  stkRecSrc:'ที่มา: คลัง {wh} + ฝากขาย {c}{it} + PO ค้างรับ {po} − ROP {rop} = {net} · Lead Time {lt} วัน · Safety {s} วัน · MOQ {m}',stkRecIt:' + ระหว่างส่ง {n}',
  stkTrClear:'แนวโน้มชัด',stkTrWeak:'แนวโน้มไม่ชัด',stkQuotaWhat:'Quota {ch} {q} · ยอดขายคาด {e} (Quota = {p}% ของยอดขาย)'});
@@ -31,7 +31,7 @@ Object.assign(dict.en,{stkReady:'Ready to sell',stkReadyN:'ready {n}',stkReadyTi
  stkDefView:'See definitions',stkDefLast:'Last change: {by} · {d}',stkDefRO:'Read only · Planner / Sales Director can change them',stkDefStale:'Old-data warning',stkDefStaleL:'when the load date is more than … days after the data date',stkDefShared:'One set of definitions for everyone',
  stkNextPo:'Next PO',stkNoEta:'no ETA',stkTodo:'To do',stkTodoNone:'No open work',stkTodoExp:'Sell lot {lot} · {q} units',stkIn:'within {n} days',stkLate:'{n} days late',
  stkN_work:'Work',stkN_quota:'Quota',stkN_stock:'Stock & PO',stkN_lots:'Lots',stkN_move:'Movement',stkN_s360:'SKU 360',
- stkWorkT:'Work to do',stkMerged:'{n} items',stkPh2Do:'Done on the consignment page (Phase 2)',stkExpTitle:'Sell lot {lot} · {q} units · expires {d}',stkStockT:'Stock & PO',
+ stkWorkT:'Work to do',stkMerged:'{n} items',stkPh2Do:'Done on the consignment page (Phase 3)',stkExpTitle:'Sell lot {lot} · {q} units · expires {d}',stkStockT:'Stock & PO',
  stkRecNoNeed:'No order needed',stkRecNoNeedL:'No order needed · open PO {q} lasts until {d}',stkRecBy:'Next PO due by',
  stkRecSrc:'From: warehouse {wh} + consignment {c}{it} + open PO {po} − ROP {rop} = {net} · lead time {lt} days · safety {s} days · MOQ {m}',stkRecIt:' + in transit {n}',
  stkTrClear:'clear trend',stkTrWeak:'weak trend',stkQuotaWhat:'Quota {ch} {q} · expected sales {e} (quota = {p}% of sales)'});
@@ -193,7 +193,7 @@ sqsSkuDrawer=function(sku,sec){const X=sqCtx();if(!X)return;const x=stwModel(X).
   <section class="std-sec" data-std-sec="stock"><h4>${t('stkStockT')}</h4><div class="sup std-cw">${Charts.card({id:'stdProj',title:t('stdProjT'),tip:tp('stdProjTip',{d:D.out}),legend:legP,foot:esc(foot)})}</div>${stkRec(X,x)}${meth}</section>
   <section class="std-sec" data-std-sec="lots"><h4>${t('stdLotsT')}</h4>${lots}</section>
   <section class="std-sec" data-std-sec="move"><div class="sup std-cw">${Charts.card({id:'stdMove',title:t('stdMoveT'),tip:t('stdMoveTip'),legend:legM})}</div>${stdInsights(X,x,MV,pos)}</section>
-  <section class="std-sec" data-std-sec="s360"><p class="sq-sub stw-dph2"><em class="ph2-tag" data-ph2>Phase 2</em> ${t('stdPh2')}</p>${links.length?`<div class="sq-links">${links.join('')}</div>`:''}</section></div>`;
+  <section class="std-sec" data-std-sec="s360"><p class="sq-sub stw-dph2"><em class="ph2-tag" data-ph2>Phase 3</em> ${t('stdPh2')}</p>${links.length?`<div class="sq-links">${links.join('')}</div>`:''}</section></div>`;
  cr6DwOpen({key:'sqs:'+sku,title:esc(t('sqStock')),html});
  try{stdChartsReady();Charts.bind('stdProj',{title:sku+' · '+t('stdProjT'),filename:'projection-warehouse-'+sku,legendHTML:legP,build:big=>stdProjCfg(PW,D,x.rr,big,over),
    table:()=>({cols:[t('stdC_wk'),t('stdL_wh'),t('stdL_po'),t('stdL_cn'),tp('stdL_out',{d:D.out}),'Est.'],rows:PW.map(w=>[SU.date(w.dn),Math.round(w.wh),Math.round(w.po),Math.round(w.cn),Math.round(x.rr*D.out),w.est?'Est.':''])})});

@@ -1,0 +1,29 @@
+[
+ {
+  "name": "r20-overview-1440",
+  "role": "planner",
+  "view": "overview",
+  "width": 1440,
+  "height": 980,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!supReady();k++)await w(100);q8M=null;if(!db.r20seed){r20Seed();persist()}navigate('allocation');Q8.tab='ov';render();await w(400);Q8A.exp('62002');render();await w(300);"
+ },
+ {
+  "name": "r20-set-1440",
+  "role": "planner",
+  "view": "overview",
+  "width": 1440,
+  "height": 980,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!supReady();k++)await w(100);q8M=null;if(!db.r20seed){r20Seed();persist()}navigate('allocation');Q8.tab='ov';render();await w(400);const M=q8Model(),k62=M.by.get('62002'),kOv=M.rows.find(k=>k.sku!=='62002'&&k.c.MT&&k.stk>0&&r20Tot(k)<=k.stk),kS=M.rows.find(k=>k!==kOv&&k.sku!=='62002'&&k.c.MT&&r20Rem(k,'MT')>=40);const b=q8Add(['62002',kOv.sku,kS.sku]);r20SetNw(b.plan['62002'],k62,'MT',1000);r20SetNw(b.plan['62002'],k62,'TT',0);r20SetNw(b.plan[kOv.sku],kOv,'MT',kOv.stk+60-(r20Tot(kOv)-r20Rem(kOv,'MT')));r20SetNw(b.plan[kS.sku],kS,'ECOM',Math.max(0,r20Rem(kS,'ECOM')-10));persist();render();await w(400);let el=document.querySelector('#page tr.r20-srow');while(el&&!['auto','scroll'].includes(getComputedStyle(el).overflowX))el=el.parentElement;if(el)el.scrollLeft=el.scrollWidth;await w(200);"
+ },
+ {
+  "name": "r20-import-1440",
+  "role": "planner",
+  "view": "overview",
+  "width": 1440,
+  "height": 980,
+  "wait": 1.0,
+  "js": "const w=ms=>new Promise(r=>setTimeout(r,ms));storage.setItem('ops.theme','light');supApplyTheme();for(let k=0;k<50&&!supReady();k++)await w(100);q8M=null;if(!db.r20seed){r20Seed();persist()}navigate('allocation');Q8.tab='ov';render();await w(400);const M=q8Model(),k62=M.by.get('62002'),kOv=M.rows.find(k=>k.sku!=='62002'&&k.c.MT&&k.stk>0&&r20Tot(k)<=k.stk),kS=M.rows.find(k=>k!==kOv&&k.sku!=='62002'&&k.c.MT&&r20Rem(k,'MT')>=40);const kB=M.rows.find(k=>k!==kOv&&k!==kS&&k!==k62&&k.c.MT);const rows=M.rows.map(k=>r20RowOf(k,k===k62?{MT:1000}:k===kOv?{MT:kOv.stk+60-(r20Tot(kOv)-r20Rem(kOv,'MT'))}:k===kS?{TT:0}:k===kB?{MT:-5}:{}));const bl=r20Book(rows,{cycle:cr7CurMonth(),by:cr7Uid(),byName:r20Who(),at:Date.now()},false);await r20ImportBuf(await bl.arrayBuffer(),'Quota_Template_'+cr7CurMonth()+'_20261222-1030.xlsx');await w(500);"
+ }
+]
