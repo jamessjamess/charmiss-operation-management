@@ -1,4 +1,4 @@
-/* rules.js — กฎคำนวณของหน้า การจัดการ Quota (v1.11.27)
+/* rules.js — กฎคำนวณของหน้า การจัดการ Quota (v1.11.30)
    คำนวณล้วน: ไม่แตะ DOM · ไม่อ่านนาฬิกาเครื่อง · รันบน Node ได้ด้วยไฟล์เดียวกัน (module.exports)
    หน่วยวันที่ในไฟล์นี้ = เลขวัน (จำนวนวันนับจาก 1970-01-01) · จำนวน = จำนวนเต็ม (ชิ้น)
 
@@ -110,7 +110,13 @@
     return 'a';
   }
 
-  /** ctx = {bySku, pools, channels, crit, overrides, only711} → {bySku: Map(sku → {lots, bal, ch, pool}), ch: ยอดรวมต่อช่องทาง} */
+  /** กลุ่มที่ย่อเป็น 1 คอลัมน์ได้ = ช่องทางที่ไม่ล็อกของกลุ่มเดียวกันมากกว่า 1 ช่อง → [{id: กลุ่ม, name, pools: [รหัส]}] เรียงตามที่แสดง */
+  function foldsOf(pools) { const g = new Map(); for (const p of pools) if (!p.lock && p.group) { if (!g.has(p.group)) g.set(p.group, []); g.get(p.group).push(p.id); } return [...g].filter(x => x[1].length > 1).map(([id, l]) => ({ id, name: GROUP[id] || id, pools: l })); }
+  const GROUP = { MT: 'MT อื่น ๆ' };
+  /** แบ่ง total ตามน้ำหนัก ปัดเศษแล้วผลรวมเท่า total พอดี (เศษมากได้ก่อน) · น้ำหนักรวม 0 = แบ่งเท่ากัน · ติดลบได้ */
+  function share(total, w) { const s = total < 0 ? -1 : 1, t = Math.abs(total), sum = w.reduce((a, v) => a + v, 0), x = w.map(v => t * (sum ? v / sum : 1 / w.length)), o = x.map(v => Math.floor(v + 1e-9)); let left = t - o.reduce((a, v) => a + v, 0); x.map((v, i) => [v - o[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, i]) => { if (left > 0 && (!sum || w[i])) { o[i]++; left--; } }); return o.map(v => v * s || 0); }
+
+  /** ctx = {bySku, pools, channels, crit, overrides, only711, na(sku, ก้อน) = ช่องทางนี้ไม่ใช้กับ SKU นี้} → {bySku: Map(sku → {lots, bal, ch, pool, grp}), ch: ยอดรวมต่อช่องทาง} */
   function evaluate(ctx, d) {
     const only711 = ctx.only711 !== false, chs = ctx.channels.map(c => ({ c, k: critAt(ctx.crit, c.id, d) })), out = new Map(), tot = {}, manual = {};
     for (const o of ctx.overrides || []) manual[o.ch + '|' + o.sku] = o;
@@ -118,8 +124,9 @@
     for (const [sku, lots] of ctx.bySku) {
       const r = { sku, lots, bal: lots.reduce((s, l) => s + l.q, 0), ch: {}, pool: {} };
       for (const { c, k } of chs) {
+        const na = !!(ctx.na && c.pool && ctx.na(sku, c.pool));
         if (!k || k.a.type === 'wait') { r.ch[c.id] = { avail: null }; continue; }
-        const mask = cond => lots.map(l => can(c, l) && pass(cond, l, d)), A = mask(k.a), x = { A, a: sumMask(lots, A) };
+        const mask = cond => lots.map(l => !na && can(c, l) && pass(cond, l, d)), A = mask(k.a), x = { A, a: sumMask(lots, A) };
         if (k.b) { x.B = mask(k.b); x.b = sumMask(lots, x.B); x.rec = better(lots.map((l, i) => [l.e, A[i] ? l.q : 0, x.B[i] ? l.q : 0]), x.a, x.b); }
         r.ch[c.id] = x;
       }
@@ -153,6 +160,8 @@
       const soon = r.lots.reduce((s, l, i) => s + (ok[i] && !subs.some(x => x.ok[i] && pass(x.cond, l, d + SOON)) ? l.q : 0), 0);
       r.pool[p.id] = { avail: subs.length ? sumMask(r.lots, ok) : null, ok, soon };
     }
+    // กลุ่ม = Lot ที่ผ่านอย่างน้อย 1 ช่องทางในกลุ่ม นับ Lot ละครั้ง · ช่องทางที่รอเกณฑ์ไม่นับ
+    const folds = foldsOf(ctx.pools); for (const r of out.values()) { r.grp = {}; for (const g of folds) { const P = g.pools.map(p => r.pool[p]).filter(x => x.avail != null); r.grp[g.id] = { avail: P.length ? r.lots.reduce((s, l, i) => s + (P.some(x => x.ok[i]) ? l.q : 0), 0) : null }; } }
     return { day: d, bySku: out, ch: tot };
   }
 
@@ -174,10 +183,12 @@
   }
 
   /** r = แถวจาก evaluate (หรือ null ถ้าไม่มี Lot) · pools เรียงลำดับแล้ว · rem = {ก้อน: ปัจจุบัน} · nw = {ก้อน: ใหม่} เฉพาะช่องที่แก้
+      แบ่ง Lot ตาม ก้อน.order เสมอ ไม่ว่าส่งมาเรียงแบบไหน (ลำดับที่แสดงบนจอเป็นคนละเรื่อง)
+      ก้อน.wait = ช่องทางยังไม่ตั้งเกณฑ์อายุ: ใส่ Quota ได้ ยังไม่กันของให้ และไม่นับเป็นขาด (อยู่ใน wait แยกต่างหาก)
       ช่องที่ไม่อยู่ใน nw = เท่าปัจจุบัน (ติดลบได้ แต่ตอนแบ่ง Lot คิดเป็น 0) · val = เลขจริงของช่อง · want = เลขที่ใช้แบ่ง Lot · cut = ก้อน 🔒 ที่ถูกลด */
   function checkSku(r, pools, rem, nw) {
-    nw = nw || {};
-    const lots = r ? r.lots : [], ok = {}, avail = {}, want = {}, val = {}, bad = [], changed = [], cut = [];
+    nw = nw || {}; pools = pools.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+    const lots = r ? r.lots : [], bal = r ? r.bal : 0, ok = {}, avail = {}, want = {}, val = {}, bad = [], changed = [], cut = [];
     for (const p of pools) {
       const x = r && r.pool[p.id], left = rem[p.id] || 0, u = p.id in nw ? useVal(nw[p.id]) : left;
       ok[p.id] = x ? x.ok : []; avail[p.id] = x ? x.avail || 0 : 0;
@@ -185,14 +196,15 @@
       else if (u !== left) { if (u < 0) bad.push({ pool: p.id, why: 'neg' }); else { changed.push(p.id); if (p.lock && u < left) cut.push(p.id); } }
       val[p.id] = Number.isNaN(u) || (u < 0 && u !== left) ? 0 : u; want[p.id] = Math.max(0, val[p.id]);
     }
-    const a = alloc(lots, pools, ok, want), short = [];
-    for (const p of pools) { const n = want[p.id] - a.given[p.id]; if (n > 0) short.push({ pool: p.id, n, why: want[p.id] > avail[p.id] ? 'age' : 'lot' }); }
-    return { st: bad.length ? 'bad' : !changed.length ? 'same' : short.length ? 'short' : 'ok', bad, changed, cut, short, val, want, given: a.given, picks: a.picks, avail, tot: pools.reduce((s, p) => s + val[p.id], 0) };
+    const a = alloc(lots, pools, ok, want), short = [], wait = [];
+    for (const p of pools) { const n = want[p.id] - a.given[p.id]; if (n > 0 && (p.wait || (r && r.pool[p.id].avail == null))) wait.push({ pool: p.id, n }); else if (n > 0) short.push({ pool: p.id, n, why: want[p.id] > bal ? 'stock' : want[p.id] > avail[p.id] ? 'age' : 'lot' }); }
+    return { st: bad.length ? 'bad' : !changed.length ? 'same' : short.length ? 'short' : 'ok', bad, changed, cut, short, wait, val, want, given: a.given, picks: a.picks, avail, tot: pools.reduce((s, p) => s + val[p.id], 0) };
   }
 
   const fmt = n => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
-  const WHY = { age: 'อายุไม่ผ่าน', lot: 'Lot ถูกใช้ไปแล้ว' };
-  const shortText = (s, nm) => '⚠ ' + nm(s.pool) + ' ขาด ' + fmt(s.n) + (WHY[s.why] ? ' · ' + WHY[s.why] : '');
+  /** สาเหตุที่ขาด ดูตามลำดับนี้: ช่องทางยังไม่ตั้งเกณฑ์ → ขอมากกว่า Balance ของ SKU → อายุไม่ผ่าน → ช่องทางลำดับก่อนใช้ Lot ไปแล้ว */
+  const WHY = { wait: 'รอเกณฑ์', stock: 'ของไม่พอ', age: 'อายุไม่ผ่าน', lot: 'Lot ถูกใช้ไปแล้ว' };
+  const shortText = (s, nm) => s.why === 'wait' ? '⚠ ' + nm(s.pool) + ' รอเกณฑ์' : '⚠ ' + nm(s.pool) + ' ขาด ' + fmt(s.n) + (WHY[s.why] ? ' · ' + WHY[s.why] : '');
   /** ข้อความผลตรวจ 1 บรรทัด (ใช้ทั้งหน้าจอ · Excel · ผลนำเข้า) */
   function checkText(c, nm) {
     if (c.st === 'bad') return c.bad.map(b => '❌ ' + nm(b.pool) + (b.why === 'neg' ? ' ติดลบ' : ' ไม่ใช่ตัวเลข')).join(' · ');
@@ -205,28 +217,39 @@
   /* ---------- B2 · ยอดใช้ไปจากเอกสาร TRCLOUD ---------- */
   const CANCEL = /ยกเลิก|cancel|void/i, INVOICED = /ออก\s*(iv|ใบกำกับ|ใบแจ้งหนี้)|invoiced/i, WAITSHIP = /รอส่ง|รอจัดส่ง|pending|to ship/i;
   const normCh = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
-  const docType = (type, doc) => { const m = /(SO|IV|TS|CN)/i.exec(String(type || '')) || /^\W*(SO|IV|TS|CN)/i.exec(String(doc || '')); return m ? m[1].toUpperCase() : ''; };
+  const docType = (type, doc) => { const m = /(SO|IV|TS|CN|ST)/i.exec(String(type || '')) || /^\W*(SO|IV|TS|CN|ST)/i.exec(String(doc || '')); return m ? m[1].toUpperCase() : ''; };
 
-  /** lines = [{doc, line, date, type, ch, sku, qty, status, ref}] · map = {ช่องทาง TRCLOUD: ก้อน | '-'}
-      SO ที่ออก IV แล้วนับที่ IV ครั้งเดียว (ดูจาก IV ที่อ้าง SO หรือสถานะ SO) · ยกเลิกไม่นับ · CN คืนยอด · จับคู่ช่องทางไม่ได้ = พักไว้
-      ผล = ยอดสะสมทุกวันที่ (ไม่แยกเดือน) · each(date, ก้อน, sku, จำนวน) = ขอดูทีละบรรทัด */
-  function usageAgg(lines, map, alias, each) {
-    const used = {}, pend = {}, parked = [], inv = {}, stat = { lines: 0, cancel: 0, so: 0, none: 0 };
-    const act = lines.filter(l => { stat.lines++; if (CANCEL.test(l.status || '')) { stat.cancel++; return false; } return true; });
-    for (const l of act) if (l.ref && (l.type === 'IV' || l.type === 'TS')) { const k = l.ref + '|' + l.sku; inv[k] = (inv[k] || 0) + Math.abs(l.qty); }
-    for (const l of act) {
+  /** lines = [{doc, line, date, type, ch, sku, qty, status, ref, pc?, pn?}] · map = {ช่องทาง TRCLOUD: ช่องทาง Quota | '-'}
+      opt.who(line) = ช่องทางจากชื่อคู่ค้า ใช้เมื่อช่องทางใน TRCLOUD ไม่ละเอียดพอ · opt.sale(ช่องทาง, วันที่เอกสาร) = แบบขาย ณ วันนั้น
+      ฝากขาย (consign): SO / ST หักเต็มจำนวน ณ วันที่ส่ง (SO กับ ST ที่อ้างกัน = ของชุดเดียว นับครั้งเดียว) · IV และ CN = ยอดขายจริงตอนวางบิล ไม่หักและไม่คืน · TS ของแถมหักตามเดิม
+      อื่น ๆ: SO ที่ออก IV แล้วนับที่ IV ครั้งเดียว (ดูจาก IV ที่อ้าง SO หรือสถานะ SO) · CN คืนยอด · ST ไม่นับ
+      ยกเลิกไม่นับ · บอกช่องทางไม่ได้ = พักไว้ ไม่เดา
+      ผล = ยอดสะสมทุกวันที่ (ไม่แยกเดือน) · each(date, ก้อน, sku, จำนวน) = ขอดูทีละบรรทัด · only(sku) = ก้อนของ SKU เฉพาะช่องทาง (ขายผ่านช่องทางไหนก็หักก้อนนี้ก้อนเดียว) */
+  function usageAgg(lines, map, alias, each, only, opt) {
+    const used = {}, pend = {}, parked = [], inv = {}, so = {}, stat = { lines: 0, cancel: 0, so: 0, none: 0, st: 0, con: 0 }, sale = (opt && opt.sale) || (() => null), who = (opt && opt.who) || (() => ''), act = [], add = (o, k, q) => { o[k] = (o[k] || 0) + q; };
+    const sent = {}; for (const l of lines) if (l.type === 'SO' || l.type === 'ST') sent[l.doc] = l.date;   // ใบวางบิลใช้แบบขาย ณ วันที่ส่งของ จึงไม่หักซ้ำหรือหายตอนเปลี่ยนแบบขาย
+    for (const l of lines) {
+      stat.lines++; if (CANCEL.test(l.status || '')) { stat.cancel++; continue; } const sku = resolveSku(l.sku, alias).sku, pool = (only && only(sku)) || map[normCh(l.ch)] || who(l) || '', con = !!pool && pool !== '-' && sale(pool, ((l.type === 'IV' || l.type === 'CN') && sent[l.ref]) || l.date) === 'consign', q = Math.abs(l.qty);
+      act.push([l, sku, pool, con]); if (l.ref && !con && (l.type === 'IV' || l.type === 'TS')) add(inv, l.ref + '|' + l.sku, q); if (l.type === 'SO') { add(so, l.doc + '|' + l.sku, q); if (l.ref) add(so, l.ref + '|' + l.sku, q); }
+    }
+    for (const [l, sku, pool, con] of act) {
       let q = Math.abs(l.qty), wait = WAITSHIP.test(l.status || '');
-      if (l.type === 'SO') {
-        if (INVOICED.test(l.status || '')) q = 0;
-        else { const k = l.doc + '|' + l.sku, x = Math.min(q, inv[k] || 0); q -= x; if (x) inv[k] -= x; }
-        if (!q) { stat.so++; continue; }
-        wait = true;
+      if (con) {
+        if (l.type === 'IV' || l.type === 'CN') { stat.con++; continue; }
+        if (l.type === 'ST') for (const k of [l.ref + '|' + l.sku, l.doc + '|' + l.sku]) { const x = Math.min(q, so[k] || 0); q -= x; if (x) so[k] -= x; } if (!q) { stat.so++; continue; }
+      } else {
+        if (l.type === 'ST' && (pool || !(normCh(l.ch) || l.pn || l.pc))) { stat.st++; continue; }
+        if (l.type === 'SO') {
+          if (INVOICED.test(l.status || '')) q = 0;
+          else { const k = l.doc + '|' + l.sku, x = Math.min(q, inv[k] || 0); q -= x; if (x) inv[k] -= x; }
+          if (!q) { stat.so++; continue; }
+          wait = true;
+        }
+        if (l.type === 'CN') { q = -q; wait = false; }
       }
-      if (l.type === 'CN') { q = -q; wait = false; }
-      const pool = map[normCh(l.ch)];
       if (pool === '-') { stat.none++; continue; }
       if (!pool) { parked.push(Object.assign({}, l, { net: q })); continue; }
-      const sku = resolveSku(l.sku, alias).sku, put = o => { const b = o[pool] || (o[pool] = {}); b[sku] = (b[sku] || 0) + q; };
+      const put = o => add(o[pool] || (o[pool] = {}), sku, q);
       put(used); if (wait) put(pend); if (each) each(l.date, pool, sku, q);
     }
     return { used, pend, parked, stat };
@@ -264,6 +287,17 @@
   /** 16152-B · 16152-C → แถวของ 16152 */
   const baseSku = item => String(item).replace(/-[BC]$/i, '');
 
+  /* ---------- Barcode · เป็นข้อความเสมอ ---------- */
+  /** ค่าจากไฟล์ → ตัวเลขเต็มหลัก · Excel เก็บเป็นตัวเลขได้ · ข้อความ 8.85E+12 เลขท้ายหายไปแล้ว ใช้ไม่ได้ = '' */
+  const toBar = v => { if (typeof v === 'number') return Number.isFinite(v) && v > 0 ? BigInt(Math.round(v)).toString() : ''; const s = String(v == null ? '' : v).replace(/[\s\-]/g, '').replace(/\.0+$/, ''); return /e\+?\d+$/i.test(s) && /^\d/.test(s) ? '' : s; };
+  /** ชื่อที่ขึ้นต้นด้วยเลข 13 หลัก → เลขนั้น */
+  const barIn = name => (/^\s*(\d{13})(?!\d)/.exec(String(name || '')) || [])[1] || '';
+  /** ตัด Barcode ของตัวเองออกจากหน้าชื่อ */
+  const cutBar = (name, bc) => { const s = String(name || '').trim(); return bc && s.startsWith(bc) ? s.slice(bc.length).replace(/^[\s\-–:·|/]+/, '') || s : s; };
+  const tight = s => String(s == null ? '' : s).toLowerCase().replace(/[\s\-]/g, '');
+  /** ค้นหา SKU / ชื่อ / Series / Barcode · เทียบแบบตัดช่องว่างและขีดด้วย · q ว่าง = ผ่าน */
+  const find = (r, q) => { const t = String(q || '').trim().toLowerCase(), k = tight(t); return !t || (r.sku + ' ' + r.name + ' ' + (r.series || '')).toLowerCase().includes(t) || (!!k && (tight(r.bc).includes(k) || tight(r.sku).includes(k) || tight(r.name).includes(k))); };
+
   /* ---------- Sync จาก Portal · เวลาเป็นมิลลิวินาที รอบเป็นเวลาไทย ---------- */
   /** at = เวลารอบ · grace = ให้เวลาหลังถึงรอบกี่นาทีก่อนนับว่าขาดรอบ · early = ข้อมูลที่ตัดก่อนถึงรอบไม่เกินกี่นาที ยังนับเป็นรอบนั้น · poll / pollMax = เช็ก Batch ใหม่ทุกกี่นาที นานสุดกี่นาที
       retry = ต่อไม่ได้ ลองใหม่หลังกี่นาที · again = Sync ตอนนี้ กดซ้ำได้ทุกกี่นาที · jump / bad = % ที่ถือว่าผิดปกติ / แถวเสียมากไป · keep = เก็บกี่รอบ */
@@ -295,5 +329,5 @@
 
   const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
-  return { DAY, YEAR, MONTH, SOON, UNIT, dn, iso, addMonth, condDays, pass, condText, critText, critSame, condError, critAt, resolveSku, buildLots, better, evaluate, blank, toNum, useVal, alloc, checkSku, checkText, checkSig, shortText, WHY, fmt, normCh, docType, usageAgg, quotaAt, quotaSet, fromMonths, MON, COND, AGE, COND_TH, AGE_TH, ageKey, zoneCond, condOf, baseSku, SYNC, rounds, lastRound, nextRound, missed, VIEWS, syncCheck };
+  return { DAY, YEAR, MONTH, SOON, UNIT, GROUP, foldsOf, share, dn, iso, addMonth, condDays, pass, condText, critText, critSame, condError, critAt, resolveSku, buildLots, better, evaluate, blank, toNum, useVal, alloc, checkSku, checkText, checkSig, shortText, WHY, fmt, normCh, docType, usageAgg, quotaAt, quotaSet, fromMonths, MON, COND, AGE, COND_TH, AGE_TH, ageKey, zoneCond, condOf, baseSku, toBar, barIn, cutBar, find, SYNC, rounds, lastRound, nextRound, missed, VIEWS, syncCheck };
 });

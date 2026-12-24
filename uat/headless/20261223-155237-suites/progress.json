@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-23T15:53:07",
+ "elapsedMin": 0.5,
+ "done": {
+  "stk19-1440": "PASS"
+ },
+ "running": {
+  "smoke": 0.5
+ },
+ "queued": 0,
+ "quietMin": 0.2
+}

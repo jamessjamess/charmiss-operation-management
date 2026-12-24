@@ -7,8 +7,9 @@
      Tagged pages still open as before — the tag only says when the page goes live. */
 // v1.10.5 (5 Dec): "การจัดการข้อมูล ควรอยู่ใน Phase 1 ยกเว้น การนำเข้าข้อมูล" — the Data management group joins Phase 1 (with the tabs of its
 // grouped pages: สินค้า = catalog + sqReview · ลูกค้า = customers + partners + ecommerce); นำเข้าข้อมูล (supIntake + ccImport) stays Phase 2.
-const PH1_VIEWS=['allocation','quotaData'];
-const PH2_VIEWS=['orders','orderEntry','poTicket','workQueue','reviewQueue','sqStock',   // sqStock leaves this list in ops-r10a.js → Phase 3
+/* v1.11.28 (CR 23 Dec): Phase 1 = what the Quota needs to work · tabs inside a Phase 1 page carry their own tag */
+const PH1_VIEWS=['allocation','salesPlan','reviewQueue','quotaData','qProd','qMap','access'];
+const PH2_VIEWS=['orders','orderEntry','poTicket','workQueue','sqStock',   // sqStock leaves this list in ops-r10a.js → Phase 3
  'catalog','sqReview','sqData','customers','partners','ecommerce','supSetup','erp'];
 const PT={
  th:{orders:'รายการคำสั่งซื้อ',orderEntry:'สร้างคำสั่งซื้อ',poTicket:'ใบสั่งซื้อจากลูกค้า (PO Ticket)',workQueue:'การจัดส่งสินค้า',reviewQueue:'รายการรอตรวจสอบและอนุมัติ',
@@ -43,7 +44,8 @@ const phTag=p=>`<em class="ph2-tag${p===1?' ph1':''}" data-ph2 data-phase="${p}"
 const ph2Nav=supNavGroups;supNavGroups=function(){const h=ph2Nav();if(!session)return h;const tpl=document.createElement('template');tpl.innerHTML=h;
  const ph=b=>phaseOf(b.dataset.view),mark=b=>{if(ph(b)>1)b.classList.add('ph2');b.title=(b.title||b.textContent.trim())+' · Phase '+ph(b)};
  tpl.content.querySelectorAll('.navgroup').forEach(g=>{const bs=[...g.querySelectorAll('nav button[data-view]')],head=g.querySelector('.navhead');if(!bs.length)return;
-  if(head&&bs.every(b=>ph(b)===ph(bs[0]))){const gn=head.querySelector('.cr6-gname')||head.firstElementChild;if(gn&&!gn.querySelector('[data-ph2]'))gn.insertAdjacentHTML('beforeend',phTag(ph(bs[0])));g.classList.add('ph2-group');bs.forEach(mark);return}
+  if(head&&g.dataset.group!=='o2c'&&bs.every(b=>ph(b)===ph(bs[0]))){   // OMS: a tag on every entry, always
+   const gn=head.querySelector('.cr6-gname')||head.firstElementChild;if(gn&&!gn.querySelector('[data-ph2]'))gn.insertAdjacentHTML('beforeend',phTag(ph(bs[0])));g.classList.add('ph2-group');bs.forEach(mark);return}
   bs.forEach(b=>{if(b.querySelector('[data-ph2]'))return;const tag=phTag(ph(b));mark(b);
    if(b.querySelector('.sq-badge')){b.classList.add('ph2-2l');b.insertAdjacentHTML('beforeend',tag)}
    else b.insertAdjacentHTML('afterbegin',tag)})});

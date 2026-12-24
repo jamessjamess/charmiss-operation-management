@@ -1,0 +1,41 @@
+{
+ "level": "suites",
+ "cr": null,
+ "build": "1.11.23",
+ "dir": "uat/headless/20261223-145202-suites",
+ "at": "2026-12-23T14:53:19",
+ "minutes": 1.3,
+ "workers": 3,
+ "passed": 33,
+ "checks": 40,
+ "allPass": false,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "r119-1440": {
+   "status": "FAIL",
+   "pass": 12,
+   "of": 19,
+   "sec": 76.4,
+   "ready": 4.5,
+   "consoleErrors": 0
+  },
+  "stk19-1440": {
+   "status": "PASS",
+   "pass": 9,
+   "of": 9,
+   "sec": 16.7,
+   "ready": 4.6,
+   "consoleErrors": 0
+  },
+  "smoke": {
+   "status": "PASS",
+   "pass": 12,
+   "of": 12,
+   "sec": 23.1,
+   "ready": 4.6,
+   "consoleErrors": 0
+  }
+ }
+}

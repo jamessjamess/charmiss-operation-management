@@ -46,7 +46,7 @@ const hubNavBefore=supNavGroups;supNavGroups=function(){const h=hubNavBefore();i
 /* the page: group title + tab bar */
 function hubBadge(v){try{if(v==='sqReview')return sqRows('sqReview').filter(SQ_OPEN).length;if(v==='ecommerce')return(db.ecomQueue||[]).filter(q=>!q.internalOrder&&(typeof canUseEcomChannel!=='function'||canUseEcomChannel(q.channel))).length}catch(e){}return 0}
 function hubTabsHTML(v){const tabs=hubTabsOf(v);if(tabs.length<2)return'';
- return`<div class="hub-tabs orderTabs" role="tablist" aria-label="${esc(t(hubDef(v)[1]))}">${tabs.map(x=>{const c=hubBadge(x);return`<button type="button" role="tab" data-hub-tab="${x}" class="${x===v?'selected':''}" aria-selected="${x===v}">${esc(t('hubT_'+x))}${c?` <b>${n(c)}</b>`:''}${HUB_PH2.includes(x)?'<em class="ph2-tag" data-ph2>Phase 3</em>':''}</button>`}).join('')}</div>`}
+ return`<div class="hub-tabs orderTabs" role="tablist" aria-label="${esc(t(hubDef(v)[1]))}">${tabs.map(x=>{const c=hubBadge(x);return`<button type="button" role="tab" data-hub-tab="${x}" class="${x===v?'selected':''}" aria-selected="${x===v}">${esc(t('hubT_'+x))}${c?` <b>${n(c)}</b>`:''}${HUB_PH2.includes(x)?phTag(3):phaseOf(tabs[0])===1&&phaseOf(x)>1?phTag(phaseOf(x)):''}</button>`}).join('')}</div>`}
 function hubDecorate(){const d=hubDef(view);if(!d||!session||hubTabsOf(view).length<2)return;const title=t(d[1]);
  const h1=document.querySelector('.content .pagehead h1, .sup .pagehead h1, main h1');if(h1&&!h1.dataset.hub){const tn=[...h1.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=title;else h1.insertAdjacentText('afterbegin',title);h1.dataset.hub='1'}
  document.querySelectorAll('.c5-crumb b, main header > .muted b').forEach(cb=>{cb.textContent=title});

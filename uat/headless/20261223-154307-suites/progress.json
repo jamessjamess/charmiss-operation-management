@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-23T15:43:38",
+ "elapsedMin": 0.5,
+ "done": {
+  "q19-1440": "FAIL",
+  "stk19-1440": "PASS",
+  "smoke": "PASS"
+ },
+ "running": {
+  "q21b-1440": 0.5
+ },
+ "queued": 0,
+ "quietMin": 0.1
+}

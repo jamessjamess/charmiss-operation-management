@@ -3157,4 +3157,9 @@ dialog#modal[data-kind="r20imp"]{width:calc(100vw - 24px);max-width:calc(100vw -
 :root[data-theme="dark"] .q8-frz .r20-ov tr.q8-gh td.r20-sku,:root[data-theme="dark"] .q8-frz .r20-ov tr.q8-gh td.r20-nm{background:#1f2536}
 /* v1.11.23 · phase tags: จัดการ Quota = Phase 1 stands out, Phase 2 / 3 stay quiet (ops-title.js) */
 aside .ph2-tag.ph1{background:#2f9e6e;border-color:#2f9e6e;color:#fff}
+/* v1.11.28 · Phase tags: menu (dark) = green · light blue · outline only — in a page = light blue · outline only */
+aside .ph2-tag[data-phase="2"]{background:rgba(96,165,250,.15);border-color:rgba(96,165,250,.4);color:#a9cbfb}
+aside .ph2-tag[data-phase="3"]{background:none;border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.5)}
+main .ph2-tag[data-phase="2"]{background:#eef4fd;border-color:#c5d9f5;color:#3b6fb5}
+main .ph2-tag[data-phase="3"]{background:none;border-color:#dbe1ea;color:#8593a6}
 

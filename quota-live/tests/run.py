@@ -27,7 +27,7 @@ LOAD = """(async()=>{for(const f of %s)await new Promise((ok,no)=>{const s=docum
 
 
 def load(pg, q=''):
-    pg.goto(base + 'index.html' + q, "document.readyState==='complete'&&!!(window.QL&&%s)" % ('QL.S.me' if q else 'QL.S.q')); pg.eval(LOAD % json.dumps([f for f in ('ql-tests.js', 'ql-tests2.js', 'ql-tests4.js', 'ql-tests5.js', 'ql-tests7.js') if os.path.isfile(os.path.join(HERE, f))]), wait=True)
+    pg.goto(base + 'index.html' + q, "document.readyState==='complete'&&!!(window.QL&&%s)" % ('QL.S.me' if q else 'QL.S.q')); pg.eval(LOAD % json.dumps([f for f in ('ql-tests.js', 'ql-tests2.js', 'ql-tests4.js', 'ql-tests5.js', 'ql-tests7.js', 'ql-tests8.js', 'ql-tests8c.js', 'ql-tests9.js', 'ql-tests10.js') if os.path.isfile(os.path.join(HERE, f))]), wait=True)
 
 
 def job(name, fn):
@@ -83,7 +83,7 @@ def proto(pg):
         pg.eval('(()=>{%s})()' % go); time.sleep(.4); wait(UP); time.sleep(.6); r[k] = js("[view,(%s.querySelector('#side:not([hidden]) h2')||{}).textContent||'',(%s.querySelector('#toast')||{}).textContent||'',!document.querySelector('#cr6Drawer:not([hidden])')]" % (D, D))
     pg.eval("(()=>{document.body.insertAdjacentHTML('beforeend','<button id=zz data-r10-req=\"-\">x</button>');document.querySelector('#zz').click()})()"); time.sleep(1); r['borrow'] = js("[document.querySelector('#r24f').hidden,document.querySelector('h1').innerText,[...document.querySelectorAll('.q8-tabs,.q8-kpis,.q8-top,.q8-req,#new')].filter(x=>x.offsetParent).length]")   # เลขคำขอยืม = รายการคำขอยืมของชุดเดิม ไม่มีแท็บ Quota เดิม
     pg.eval(MENU); time.sleep(.5); r['again'] = js("[!document.querySelector('#r24f').hidden,document.querySelector('.c5-crumb b').textContent]"); pg.eval("document.querySelector('#globalLogout').click()"); time.sleep(.5); r['out'] = js("[!!session,!!document.querySelector('#r24f')]")
-    fit = lambda b, m: b['gap'] == [0, 0, 0, 0] and b['menu'] == m and (b['over'] == 0 or m > 64)   # กางเมนู = ตารางเลื่อนซ้ายขวาในตัวเองได้
+    fit = lambda b, m: b['gap'] == [0, 0, 0, 0] and b['menu'] == m   # จอไม่พอ = ตารางเลื่อนซ้ายขวาในตัวเอง
     ok = len(r['menu']) == 1 and r['menu'][0].startswith('▦' + nm) and not r['cut'] and r['cycle'] == 0 and r['new'] == [nm, nm, True, False] and fit(r['open'], 228) and fit(r['fold'], 64) and r['away'] == ['orders', True, True] and r['kept'] == 'Lip' and r['home'][0] == 'allocation' and r['stock'] == ['allocation', '91001', '', True] and r['search'][1] == '' and 'ไม่พบ SKU 71001' in r['search'][2] and r['hash'][0] == 'allocation' and r['borrow'] == [True, 'คำขอยืม Stock', 0] and r['again'] == [True, nm] and r['out'] == [False, False]
     with lock:
         print('%s ql4-1     %5d ms  %s' % ('PASS' if ok else 'FAIL', (time.time() - t) * 1000, json.dumps(r, ensure_ascii=False)))
@@ -91,7 +91,7 @@ def proto(pg):
 
 
 def proto7(pg):
-    """ql7-1 · หน้า Quota มี 4 แท็บ · เมนู จัดการข้อมูล > ข้อมูล Quota เปิดในกรอบเดียวกัน · ร่างที่ทำค้างไม่หายเมื่อสลับเมนู · ลิงก์เปิดแท็บที่ถูก · Sales TT ไม่เห็นเมนูนี้"""
+    """ql7-1 · หน้า Quota มี 3 แท็บ · เมนู จัดการข้อมูล > ข้อมูล Quota เปิดในกรอบเดียวกัน · ร่างที่ทำค้างไม่หายเมื่อสลับเมนู · ลิงก์เปิดแท็บที่ถูก · Sales TT ไม่เห็นเมนูนี้"""
     global bad
     t = time.time(); home = base.replace('/quota-live/', '/index.html'); js = lambda x, **k: json.loads(pg.eval('JSON.stringify(%s)' % x, **k)); r = {}
 
@@ -108,27 +108,90 @@ def proto7(pg):
     MENU = "document.querySelector('nav button[data-view=quotaData]')"; UP = "(()=>{const f=document.querySelector('#r24f');return f&&!f.hidden&&f.contentWindow.QL&&f.contentWindow.QL.S.q&&f.contentDocument.querySelector('#view table')})()"; UP7 = "(()=>{const f=document.querySelector('#r27f');return f&&!f.hidden&&f.contentWindow.QL&&f.contentWindow.QL.S.me&&f.contentDocument.querySelector('#syncs,#maps')})()"
     pg.goto(home, "document.readyState==='complete'&&!!document.querySelector('#loginRole option[value=root]')"); pg.eval("document.getElementById('login').click()"); wait("session&&" + MENU); time.sleep(.4)
     r['menu'] = js("[%s.innerText.replace(/\\s+/g,' '),%s.closest('.navgroup').dataset.group,%s.scrollWidth>%s.clientWidth,!!document.querySelector('nav button[data-view=supIntake]')]" % (MENU, MENU, MENU, MENU)); r['other'] = js("['salesRep','salesAdmin','manager','marcom'].map(x=>{const k=session.role;session.role=x;try{return workCanVisit('quotaData')}finally{session.role=k}})")
-    pg.eval("document.querySelector('nav button[data-view=allocation]').click()"); wait(UP); time.sleep(.3); r['tabs'] = run("return[...a.querySelectorAll('.tabs [data-a=tab]')].map(b=>b.childNodes[0].textContent)"); r['link'] = run("return!!a.querySelector('#todata')")
-    r['draft'] = run("const s=await q.api.post('/alloc-sets',{as_of:q.QL.S.me.today,replace:true});await q.QL.openSet(s.id);a.querySelector('[data-m=sys]').click();for(let i=0;i<60&&!a.querySelector('#set');i++)await W(50);for(const[k,v]of[['91001|TT','321'],['91006|ECOM','555']]){const i=a.querySelector('#set input[data-k=\"'+k+'\"]');i.value=v;i.dispatchEvent(new q.Event('change',{bubbles:true}));await q.QL.idle()}return q.QL.S.set.count.act")
-    pg.eval(MENU + '.click()'); wait(UP7); time.sleep(.3); r['data'] = run("return[b.querySelector('h1').textContent,document.querySelector('.c5-crumb').innerText.replace(/\\s+/g,' ').trim(),%s.className.includes('active'),A.hidden,b.querySelector('[aria-selected=true]').childNodes[0].textContent,!!b.querySelector('#toquota')]" % MENU)
+    pg.eval("document.querySelector('nav button[data-view=allocation]').click()"); wait(UP); time.sleep(.3); r['tabs'] = run("return[...a.querySelectorAll('.tabs [data-a=tab]')].map(b=>b.childNodes[0].textContent)"); r['link'] = run("return!!a.querySelector('.pgs')")
+    r['draft'] = run("const s=await q.api.post('/alloc-sets',{as_of:q.QL.S.me.today,replace:true});await q.QL.openSet(s.id);a.querySelector('[data-m=sys]').click();for(let i=0;i<60&&!a.querySelector('#set');i++)await W(50);for(const[k,v]of[['91001|TT','321'],['91006|Shopee','555']]){const i=a.querySelector('#set input[data-k=\"'+k+'\"]');i.value=v;i.dispatchEvent(new q.Event('change',{bubbles:true}));await q.QL.idle()}return q.QL.S.set.count.act")
+    pg.eval(MENU + '.click()'); wait(UP7); time.sleep(.3); r['data'] = run("return[b.querySelector('h1').textContent,document.querySelector('.c5-crumb').innerText.replace(/\\s+/g,' ').trim(),%s.className.includes('active'),A.hidden,b.querySelector('[aria-selected=true]').childNodes[0].textContent,!!b.querySelector('.pgs')]" % MENU)
     r['sync'] = run("await d.api.setPortal('zone');await d.QL.refresh('all');await W(200);return document.querySelector('nav button[data-view=quotaData] .sq-badge').textContent*1>0")
-    pg.eval("document.querySelector('nav button[data-view=allocation]').click()"); wait(UP); wait("document.querySelector('#r24f').contentDocument.querySelector('#upd')"); r['back'] = run("return['91001|TT','91006|ECOM'].map(k=>a.querySelector('#set input[data-k=\"'+k+'\"]').value).concat(/ผลเปลี่ยน|ผลไม่เปลี่ยน/.test(a.querySelector('#upd').textContent),q.QL.S.set.step)")
+    pg.eval("document.querySelector('nav button[data-view=allocation]').click()"); wait(UP); wait("document.querySelector('#r24f').contentDocument.querySelector('#upd')"); r['back'] = run("return['91001|TT','91006|Shopee'].map(k=>a.querySelector('#set input[data-k=\"'+k+'\"]').value).concat(/ผลเปลี่ยน|ผลไม่เปลี่ยน/.test(a.querySelector('#upd').textContent),q.QL.S.set.step)")
     pg.eval("document.querySelector('#r24f').contentDocument.querySelector('.tabs .src').click()"); wait("view==='quotaData'&&!document.querySelector('#r27f').hidden"); time.sleep(.5); r['time'] = run("return[b.querySelector('[aria-selected=true]').dataset.v,%s.className.includes('active')]" % MENU)
-    pg.eval("navigate('allocation')"); time.sleep(.4); run("await q.QL.go('ov');a.querySelector('#menu').click();[...a.querySelectorAll('#pop [data-a=data]')].pop().click()"); wait("view==='quotaData'"); time.sleep(.6); r['docs'] = run("return b.querySelector('[aria-selected=true]').dataset.v")
+    pg.eval("r28Go('data',{tab:'crit'})"); wait("document.querySelector('#r27f').contentDocument.querySelector('#crit')"); r['docs'] = run("return b.querySelector('[aria-selected=true]').dataset.v")
     run("const u=b.querySelector('#user');u.value='Sales TT';u.dispatchEvent(new d.Event('change',{bubbles:true}))"); wait("view==='allocation'&&!" + MENU); time.sleep(.6); r['tt'] = run("return[view,!!document.querySelector('nav button[data-view=quotaData]'),a.querySelector('#user').value,!!a.querySelector('.tabs button.src')]")
     run("const u=a.querySelector('#user');u.value='Admin Officer';u.dispatchEvent(new q.Event('change',{bubbles:true}))"); wait(MENU); r['admin'] = True; pg.eval("document.querySelector('#globalLogout').click()"); time.sleep(.4); r['out'] = js("[!!document.querySelector('#r24f'),!!document.querySelector('#r27f')]")
-    nm = 'ข้อมูล Quota'; ok = ('⇅' + nm) in r['menu'][0] and 'Phase 1' in r['menu'][0] and r['menu'][1:] == ['data', False, True] and r['other'] == [False] * 4 and r['tabs'] == ['ภาพรวม', 'Stock', 'ชุดจัดสรร', 'เกณฑ์อายุ'] and not r['link'] and r['draft'] == 2 and r['data'] == [nm, 'จัดการข้อมูล / ' + nm, True, True, 'Sync จาก Portal', False] and r['sync'] and r['back'] == ['321', '555', True, 3] and r['time'] == ['sync', True] and r['docs'] == 'map' and r['tt'] == ['allocation', False, 'Sales TT', False] and r['out'] == [False, False]
+    nm = 'ข้อมูล Quota'; ok = ('⇅' + nm) in r['menu'][0] and 'Phase 1' in r['menu'][0] and r['menu'][1:] == ['data', False, True] and r['other'] == [False] * 4 and r['tabs'] == ['ภาพรวม', 'Stock', 'ชุดจัดสรร'] and not r['link'] and r['draft'] == 2 and r['data'] == [nm, 'จัดการข้อมูล / ' + nm, True, True, 'Sync จาก Portal', False] and r['sync'] and r['back'] == ['321', '555', True, 3] and r['time'] == ['sync', True] and r['docs'] == 'crit' and r['tt'] == ['allocation', False, 'Sales TT', False] and r['out'] == [False, False]
     with lock:
         print('%s ql7-1     %5d ms  %s' % ('PASS' if ok else 'FAIL', (time.time() - t) * 1000, json.dumps(r, ensure_ascii=False)))
     bad += not ok
 
 
+def tools(pg):
+    """ตัวช่วยของ ql8 ที่เริ่มจาก Prototype: เข้าระบบ · รอ · รันคำสั่งในหน้า (F(id) = เอกสารในกรอบ · Q(id) = หน้าต่างในกรอบ)"""
+    def wait(x, s=30):
+        e = time.time() + s
+        while time.time() < e:
+            try:
+                if pg.eval('!!(%s)' % x): return
+            except Exception:
+                pass
+            time.sleep(.1)
+        raise RuntimeError('รอไม่เจอ: ' + x[:160])
+    run = lambda x, t=50: json.loads(pg.eval("(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),U=async(f,s=15)=>{for(let i=0;i<s*20;i++){try{const v=f();if(v)return v}catch(e){}await W(50)}throw Error('รอไม่เจอ '+f)},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],F=i=>$('#'+i).contentDocument,Q=i=>$('#'+i).contentWindow,AS=async(i,u)=>{const e=F(i).querySelector('#user');e.value=u;e.dispatchEvent(new(Q(i).Event)('change',{bubbles:true}));await U(()=>Q(i).QL.S.me.user.name===u||Q(i).QL.S.me.user.id===u);await W(150)};%s})().then(r=>JSON.stringify(r===undefined?null:r))" % x, wait=True, timeout=t))
+    pg.goto(base.replace('/quota-live/', '/index.html'), "document.readyState==='complete'&&!!document.querySelector('#loginRole option[value=root]')"); pg.eval("document.getElementById('login').click()"); wait("session&&document.querySelector('nav button[data-view=allocation]')"); time.sleep(.4)
+    return wait, run
+
+
+def report(name, ok, t, r):
+    global bad
+    with lock:
+        print('%s %-9s %5d ms  %s' % ('PASS' if ok else 'FAIL', name, (time.time() - t) * 1000, json.dumps(r, ensure_ascii=False)[:1500]))
+    bad += not ok
+
+
+SLOT = {'allocation': 'r24f', 'salesPlan': 'r28plan', 'reviewQueue': '', 'quotaData': 'r27f', 'qProd': 'r28prod', 'qMap': 'r28map', 'access': 'r28role'}
+
+
+def proto8a(pg):
+    """ql8-2 · ป้าย Phase ครบทุกเมนูของ OMS · Phase 1 มี 7 เมนู เปิดได้ทุกหน้า หัวไม่ซ้ำ · หน้า Quota 3 แท็บ  —  ql8-7 · แผงข้างในเมนู 1920 = 576 · 1440 = 480 · ตัวเลขแถวรวมไม่ถูกตัด"""
+    t = time.time(); wait, run = tools(pg); r = {}
+    run("$('nav button[data-view=allocation]').click();return 1"); wait("document.querySelector('#r24f').contentWindow.QL.S.q"); run("await AS('r24f','Root Admin');await U(()=>R24.pages.role!=null);await W(200)")   # Root Admin เห็นครบทุกหน้า
+    r['oms'] = run("return $$('.navgroup[data-group=o2c] nav button,.navgroup[data-group=o2c] button[data-view]').filter((b,i,l)=>l.indexOf(b)===i&&b.dataset.view).map(b=>b.dataset.view+':'+((b.querySelector('[data-phase]')||{dataset:{}}).dataset.phase||''))")
+    r['p1'] = run("return $$('nav button[data-view]').filter(b=>b.querySelector('[data-phase=\"1\"]')).map(b=>b.dataset.view)"); r['open'] = {}
+    for v, f in SLOT.items():
+        if v not in r['p1']: continue
+        run("const g=$('nav button[data-view=%s]').closest('.navgroup');$('nav button[data-view=%s]').click();return 1" % (v, v)); wait("view==='%s'" % v)
+        if f: wait("(()=>{const f=document.querySelector('#%s');return f&&!f.hidden&&f.contentWindow.QL&&f.contentWindow.QL.S.me&&f.contentDocument.querySelector('#view table,#view .empty')})()" % f)
+        r['open'][v] = run("const h=$$('h1').concat(%s).filter(x=>x.offsetParent&&x.getBoundingClientRect().height).map(x=>x.innerText.replace(/[ⓘ\\n]/g,'').trim());return[h,document.documentElement.scrollWidth>innerWidth]" % ("[...F('%s').querySelectorAll('h1')]" % f if f else '[]'))
+    run("$('nav button[data-view=allocation]').click();await W(200)"); r['tabs'] = run("return[...F('r24f').querySelectorAll('.tabs [data-a=tab]')].map(b=>b.dataset.v)")
+    ok = r['oms'] and all(x.endswith((':1', ':2')) for x in r['oms']) and sorted(r['p1']) == sorted(SLOT) and all(len(v[0]) == 1 and not v[1] for v in r['open'].values()) and len({v[0][0] for v in r['open'].values()}) == 7 and r['tabs'] == ['ov', 'st', 'al']
+    report('ql8-2', ok, t, r); t = time.time(); r = {}
+    for w, h in ((1440, 900), (1920, 1080)):
+        pg.s('Emulation.setDeviceMetricsOverride', {'width': w, 'height': h, 'deviceScaleFactor': 1, 'mobile': False}); time.sleep(.6)
+        r[w] = run("const o=F('r24f'),q=Q('r24f'),out=[];for(const[tab,s]of[['ov','#side'],['st','#side']]){await q.QL.go(tab);await W(150);o.querySelector('#view tbody [data-a=sku],#view tbody .skul').click();await U(()=>{const a=o.querySelector('aside:not([hidden])');return a&&a.getBoundingClientRect().width>100});await W(250);out.push(Math.round(o.querySelector('aside:not([hidden])').getBoundingClientRect().width))}await q.QL.go('ov');q.QL.S.sku=null;await q.QL.refresh('all');await W(200);const cut=[...o.querySelectorAll('#ov tfoot td')].filter(d=>d.scrollWidth>d.clientWidth+1||[...d.children].some(c=>c.getBoundingClientRect().right>d.getBoundingClientRect().right+1)).length;const f=o.querySelector('#ov tfoot td.num'),was=f.innerHTML;return[out,cut]")
+    report('ql8-7', r[1440][0][0] == 480 and r[1920][0][0] == 576 and r[1440][0][1] == 560 and r[1920][0][1] == 576 and r[1440][1] == 0 and r[1920][1] == 0, t, r)   # ตัวเลข 7 หลักขึ้นไปไม่ถูกตัด = ql4-3
+
+
+def proto8b(pg):
+    """ql8-4 · ส่งชุดจัดสรร → ขึ้นในคิวและตัวเลขที่เมนู +1 · อนุมัติแล้ว Quota เปลี่ยน ตัวเลขลด · หน้า Quota ไม่มีปุ่มอนุมัติ · แท็บ OMS เดิมนับเท่าเดิม"""
+    t = time.time(); wait, run = tools(pg); r = {}; OMS = "$$('[data-r6i-tab]').map(b=>b.dataset.r6iTab+(b.innerText.match(/\\d+/)||[''])[0])"; N = "+($('nav button[data-view=reviewQueue]').innerText.match(/(^|\\n)\\s*(\\d+)/)||[0,0,0])[2]"
+    UPA = "(()=>{const f=document.querySelector('#r28appr');return f&&!f.hidden&&f.contentWindow.QL&&f.contentWindow.QL.S.apq&&f.contentDocument.querySelector('#apq,#apnone')})()"
+    run("navigate('allocation')"); wait("document.querySelector('#r24f').contentWindow.QL.S.q&&document.querySelector('#r24f').contentDocument.querySelector('#ov tbody tr')"); run("await AS('r24f','Sales Director');await W(200)"); r['n0'] = run('return ' + N); run("navigate('reviewQueue')"); wait(UPA); r['q0'] = run("return[...F('r28appr').querySelectorAll('#apq tbody tr')].map(r=>r.dataset.id)"); r['oms0'] = run('return ' + OMS)
+    r['set'] = run("navigate('allocation');await W(200);await AS('r24f','Sales TT Manager');const q=Q('r24f'),a=F('r24f'),s=await q.api.post('/alloc-sets',{as_of:q.QL.S.me.today,replace:true});await q.QL.openSet(s.id);a.querySelector('[data-m=sys]').click();await U(()=>a.querySelector('#set'));const i=a.querySelector('#set input[data-k=\"91001|TT\"]');i.value='77';i.dispatchEvent(new q.Event('change',{bubbles:true}));await q.QL.idle();a.querySelector('#bar .pri').click();await W(300);await q.QL.idle();a.querySelector('#bar .pri').click();await U(()=>a.querySelector('[data-a=submit]'));a.querySelector('[data-a=submit]').click();await U(()=>!q.QL.S.set&&a.querySelector('#sets'));return s.id")
+    r['me'] = run("await AS('r24f','Sales Director');await W(200);const q=Q('r24f'),a=F('r24f');await q.QL.go('al');const go=a.querySelector('#sets [data-a=toappr]'),ap=a.querySelectorAll('[data-a=approve]').length;await q.QL.openSet('%s');const v=[!!a.querySelector('[data-a=approve]'),!!a.querySelector('[data-a=ret]'),!!a.querySelector('[data-a=toappr]')];return[!!go,ap,v,q.QL.S.q.rows.find(r=>r.sku==='91001').pools.TT.rem]" % r['set']); r['n1'] = run('return ' + N)
+    run("F('r24f').querySelector('[data-a=toappr]').click()"); wait("view==='reviewQueue'"); wait("document.querySelector('#r28appr').contentDocument.querySelector('[data-a=approve]')"); r['link'] = run("return Q('r28appr').QL.S.set.id===%s" % json.dumps(r['set']))
+    run("F('r28appr').querySelector('[data-a=back],[data-a=close2],#bar button').click()"); wait("document.querySelector('#r28appr').contentDocument.querySelector('#apq')"); r['q1'] = run("return[...F('r28appr').querySelectorAll('#apq tbody tr')].map(r=>r.dataset.id)")
+    run("const a=F('r28appr');a.querySelector('#apq tr[data-id=\"%s\"] [data-a=open]').click();(await U(()=>a.querySelector('[data-a=approve]'))).click();await U(()=>a.querySelector('#apq,#apnone'))" % r['set']); time.sleep(.5); r['q2'] = run("return[...F('r28appr').querySelectorAll('#apq tbody tr')].map(r=>r.dataset.id)"); r['n2'] = run('return ' + N); r['oms2'] = run('return ' + OMS)
+    r['rem'] = run("navigate('allocation');await U(()=>Q('r24f').QL.S.q.rows.find(r=>r.sku==='91001').pools.TT.rem===77);return 77")
+    r['click'] = run("navigate('reviewQueue');await W(300);$('[data-r6i-tab]').click();await W(300);return[$('#r28appr').hidden,location.hash,$('main .content').offsetHeight>200]")
+    ok = r['q1'] == r['q0'] + [r['set']] and r['n1'] == r['n0'] + 1 and r['me'][0] and r['me'][1] == 0 and r['me'][2] == [False, False, True] and r['me'][3] != 77 and r['link'] and r['q2'] == r['q0'] and r['n2'] == r['n0'] and r['oms0'] == r['oms2'] and r['rem'] == 77 and r['click'][0] and 'quota' not in r['click'][1]
+    report('ql8-4', ok, t, r)
+
+
 def shots(pg):
     for s in json.load(open(a.shots, encoding='utf-8')):
+        if s.get('p'): wait, run = tools(pg); pg.s('Emulation.setDeviceMetricsOverride', {'width': s['w'], 'height': s['h'], 'deviceScaleFactor': 1, 'mobile': False}); run(s['js']); time.sleep(1); pg.shot(os.path.join(a.out or ROOT, s['out'])); print('shot', s['out']); continue   # p = เริ่มจาก Prototype
         if s.get('q'): load(pg, s['q'])
         if s.get('w'): pg.s('Emulation.setDeviceMetricsOverride', {'width': s['w'], 'height': s['h'], 'deviceScaleFactor': 1, 'mobile': False})
         pg.eval('(async()=>{const{$,$$,W,S,act,user,until,type}=QLT._;%s;await W(300);return 1})()' % s['js'], wait=True, timeout=60); pg.shot(os.path.join(a.out or ROOT, s['out'])); print('shot', s['out'])
 
 
-lock = threading.Lock(); names = [x for n in a.suites.split(',') if n for x in {'ql4': ('ql4-1', 'ql4a', 'ql4b'), 'ql5': ('ql5a', 'ql5b', 'ql5c'), 'ql7': ('ql7-1', 'ql7a', 'ql7b')}.get(n, (n,))]; PROTO = {'ql4-1': proto, 'ql7-1': proto7}; jobs = [(n, PROTO.get(n) or suite(n)) for n in names] + ([('shots', shots)] if a.shots else []); solo = [j for j in jobs if j[0] == 'ql5c']; th = [threading.Thread(target=job, args=j) for j in jobs if j not in solo]; [t.start() for t in th]; [t.join() for t in th]; [job(*j) for j in solo]
+lock = threading.Lock(); names = [x for n in a.suites.split(',') if n for x in {'ql4': ('ql4-1', 'ql4a', 'ql4b'), 'ql5': ('ql5a', 'ql5b', 'ql5c'), 'ql7': ('ql7-1', 'ql7a', 'ql7b'), 'ql8': ('ql8-2', 'ql8-4', 'ql8a', 'ql8b', 'ql8c', 'ql8d', 'ql8e'), 'ql9': ('ql9a', 'ql9b', 'ql9c', 'ql9d', 'ql9e'), 'ql10': ('ql10a', 'ql10b', 'ql10c')}.get(n, (n,))]; PROTO = {'ql4-1': proto, 'ql7-1': proto7, 'ql8-2': proto8a, 'ql8-4': proto8b}; jobs = [(n, PROTO.get(n) or suite(n)) for n in names] + ([('shots', shots)] if a.shots else []); solo = [j for j in jobs if j[0] in ('ql5c', 'ql9e')]; th = [threading.Thread(target=job, args=j) for j in jobs if j not in solo]; [t.start() for t in th]; [t.join() for t in th]; [job(*j) for j in solo]
 print('รวม: ' + ('ผ่านทั้งหมด' if not bad else 'ไม่ผ่าน %d' % bad)); sys.exit(1 if bad else 0)

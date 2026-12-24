@@ -1,0 +1,25 @@
+{
+ "level": "suites",
+ "cr": null,
+ "build": "1.11.20",
+ "dir": "uat/headless/20261222-151117-suites",
+ "at": "2026-12-22T15:11:23",
+ "minutes": 0.2,
+ "workers": 1,
+ "passed": 1522,
+ "checks": 1522,
+ "allPass": true,
+ "stalled": false,
+ "consoleErrors": 0,
+ "changed": [],
+ "suites": {
+  "dbg-xl1": {
+   "status": "PASS",
+   "pass": 1522,
+   "of": 1522,
+   "sec": 6.0,
+   "ready": 3.8,
+   "consoleErrors": 0
+  }
+ }
+}
