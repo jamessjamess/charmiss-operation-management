@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quota</title>
-<script src="name.js?v=1.11.30"></script>
+<script src="name.js?v=1.11.36"></script>
 <script>document.title = QL_NAMES[new URLSearchParams(location.search).get('page') || ''] || QL_NAME;</script>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=1.11.30">
+<link rel="stylesheet" href="style.css?v=1.11.36">
 </head>
 <body>
 <header id="top"></header>
@@ -18,16 +18,24 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* เกณฑ์จริงอยู่ใน local/ ซึ่งไม่ขึ้น Repo · โหลดเฉพาะตอนเปิดในเครื่อง โหมดข้อมูลจำลอง */
-if (document.documentElement.dataset.mode === 'mock' && (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) document.write('<script src="local/defaults.js?v=1.11.30"><\/script>');
+if (document.documentElement.dataset.mode === 'mock' && (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) document.write('<script src="local/defaults.js?v=1.11.36"><\/script>');
 </script>
-<script src="rules.js?v=1.11.30"></script>
-<script src="xlsx.js?v=1.11.30"></script>
-<script src="portal-mock.js?v=1.11.30"></script>
-<script src="api.js?v=1.11.30"></script>
-<script src="app.js?v=1.11.30"></script>
-<script src="stock.js?v=1.11.30"></script>
-<script src="data.js?v=1.11.30"></script>
-<script src="plan.js?v=1.11.30"></script>
+<script src="rules.js?v=1.11.36"></script>
+<script src="xlsx.js?v=1.11.36"></script>
+<script src="portal-mock.js?v=1.11.36"></script>
+<script src="api.js?v=1.11.36"></script>
+<script src="app.js?v=1.11.36"></script>
+<script src="sets.js?v=1.11.36"></script>
+<script src="month.js?v=1.11.36"></script>
+<script src="crit.js?v=1.11.36"></script>
+<script src="stock.js?v=1.11.36"></script>
+<script src="data.js?v=1.11.36"></script>
+<script src="panel.js?v=1.11.36"></script>
+<script src="prod.js?v=1.11.36"></script>
+<script src="partner.js?v=1.11.36"></script>
+<script src="users.js?v=1.11.36"></script>
+<script src="plan.js?v=1.11.36"></script>
+<script src="look.js?v=1.11.36"></script>
 <script>QL.start();</script>
 </body>
 </html>

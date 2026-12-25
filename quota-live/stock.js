@@ -1,4 +1,4 @@
-/* stock.js — แท็บ Stock (v1.11.30) · Available ทุก Zone จากข้อมูลชุดเดียว ดูได้ 2 มุมมอง: SKU × อายุ · SKU × สภาพ · ดูอย่างเดียว */
+/* stock.js — แท็บ Stock (v1.11.36) · Available ทุก Zone จากข้อมูลชุดเดียว ดูได้ 2 มุมมอง: SKU × อายุ · SKU × สภาพ · ดูอย่างเดียว */
 (function () {
   'use strict';
   const { R, X, $, $$, esc, n, big, dmy, dm, when, short, none, stamp, run, toast, pop, serBtn, inSer, openSku, ACT, PAGE, FIND, bcLine, tipOf, sideName, infoBtn, downBtn, how, fitW } = QL.ui, S = QL.S;
@@ -41,7 +41,7 @@
   async function open(k) { T.sku = k === T.sku ? null : k; T.lot = null; $$('#st tr.sel').forEach(t => t.classList.remove('sel')); const t = T.sku && $(`#st tr[data-sku="${CSS.escape(T.sku)}"]`); if (t) { t.classList.add('sel'); t.scrollIntoView({ block: 'nearest' }); } await side(); }
   async function down() {
     const V = VIEW[T.v], l = rows(); if (!l.length) return toast('ไม่มี SKU ให้ดาวน์โหลด', true); const name = `Stock_${T.v === 'age' ? 'Age' : 'Condition'}_${stamp()}.xlsx`, f = [T.pick && V.pick + ' ' + V.bt[T.pick][0], T.only && 'เฉพาะที่นับเข้า Quota', T.find && 'ค้นหา ' + T.find, T.not && 'ยกเว้น ' + T.not].filter(Boolean).join(' · ');
-    X.download(await X.table(`${PAGE} · Stock ${V.name} · Available (ชิ้น) ณ ${when(T.d.batch.asOf)}${f ? ' · ' + f : ''} · โดย ${S.me.user.role}`, ['SKU', 'ชื่อสินค้า', 'Barcode', 'Series', ...V.keys.map(k => V.th[k][0]), 'รวม'], l.map(r => [String(r.sku), r.name, { v: r.bc || '', s: 2 }, r.series, ...V.keys.map(k => r.c[k] || 0), r.tot]), [12, 36, 16, 16, ...V.keys.map(() => 14), 13]), name); toast('ดาวน์โหลดแล้ว ' + n(l.length) + ' SKU'); return { name, n: l.length };
+    X.download(await X.table(`${PAGE} · Stock ${V.name} · Available (ชิ้น) ณ ${when(T.d.batch.asOf)}${f ? ' · ' + f : ''} · โดย ${S.me.by}`, ['SKU', 'ชื่อสินค้า', 'Barcode', 'Series', ...V.keys.map(k => V.th[k][0]), 'รวม'], l.map(r => [String(r.sku), r.name, { v: r.bc || '', s: 2 }, r.series, ...V.keys.map(k => r.c[k] || 0), r.tot]), [12, 36, 16, 16, ...V.keys.map(() => 14), 13]), name); toast('ดาวน์โหลดแล้ว ' + n(l.length) + ' SKU'); return { name, n: l.length };
   }
   /** กด Enter หรือยิงเครื่องสแกน · เจอ 1 SKU = เปิดแผงข้าง · หลาย SKU = แสดงทุกแถว · ไม่เจอในตัวกรองที่เลือก = หาในทุกแถว */
   async function scan(v) { T.find = v; if (v.trim() && !rows().length) { const k = [T.pick, T.only, T.not, S.ser.st]; Object.assign(T, { pick: '', only: false, not: '' }); S.ser.st = []; if (!rows().length) { [T.pick, T.only, T.not] = k; S.ser.st = k[3]; } } const l = v.trim() ? rows() : []; T.sku = null; again(); if (l.length === 1) await open(l[0].sku); else await side(); const i = $('#stf'); if (i) { i.focus(); i.select(); } }

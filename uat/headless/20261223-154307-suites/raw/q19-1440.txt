@@ -1,2 +1,0 @@
-#q19-1440|1440|2026-11-26T03:00:39.430Z|1.11.24
-CRASH|F|{"info":"TypeError: Cannot read properties of null (reading 'getBoundingClientRect')\n    at Object.q19 (http://127.0.0.1:55453/tools/uat-cr08.js?v=1795662035668:359:199)\n    at async <anonymous>:1:54\n    at async Object.run (http://127.0.0.1:55453/tools/uat-run.js?t=1795662035552:17:17)"}

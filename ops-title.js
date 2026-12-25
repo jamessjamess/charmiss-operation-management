@@ -8,23 +8,23 @@
 // v1.10.5 (5 Dec): "การจัดการข้อมูล ควรอยู่ใน Phase 1 ยกเว้น การนำเข้าข้อมูล" — the Data management group joins Phase 1 (with the tabs of its
 // grouped pages: สินค้า = catalog + sqReview · ลูกค้า = customers + partners + ecommerce); นำเข้าข้อมูล (supIntake + ccImport) stays Phase 2.
 /* v1.11.28 (CR 23 Dec): Phase 1 = what the Quota needs to work · tabs inside a Phase 1 page carry their own tag */
-const PH1_VIEWS=['allocation','salesPlan','reviewQueue','quotaData','qProd','qMap','access'];
-const PH2_VIEWS=['orders','orderEntry','poTicket','workQueue','sqStock',   // sqStock leaves this list in ops-r10a.js → Phase 3
- 'catalog','sqReview','sqData','customers','partners','ecommerce','supSetup','erp'];
+const PH1_VIEWS=['allocation','salesPlan','quotaData','qProd','qMap','access'];
+const PH2_VIEWS=['orders','orderEntry','poTicket','workQueue','reviewQueue','sqStock',   // sqStock leaves this list in ops-r10a.js → Phase 3
+ 'catalog','sqData','customers','partners','ecommerce','supSetup','erp'];
 const PT={
  th:{orders:'รายการคำสั่งซื้อ',orderEntry:'สร้างคำสั่งซื้อ',poTicket:'ใบสั่งซื้อจากลูกค้า (PO Ticket)',workQueue:'การจัดส่งสินค้า',reviewQueue:'รายการรอตรวจสอบและอนุมัติ',
   sqStock:'จัดการ Stock',sqsCons:'จัดการ Stock',supStock:'จัดการ Stock',sqsLate:'ใบสั่งซื้อ Supplier และใบลดหนี้ (CN)',allocation:'การจัดการ Quota',
   sqCount:'ผลต่างจากการตรวจนับสต็อก',supAnalysis:'การวิเคราะห์เพื่อการวางแผน',supConsign:'สต็อกฝากขาย',supExpiry:'สินค้าเสี่ยงหมดอายุ',supReplen:'การวางแผนการสั่งผลิต',
   supQuota:'Quota เทียบยอดขายจริง',stockoverview:'การเบิกสินค้า',supCalendar:'ใบสั่งซื้อ Supplier และใบลดหนี้ (CN)',supSop:'รอบ S&OP และบันทึกการดำเนินงาน',
-  reports:'รายงานยอดขายและคำสั่งซื้อ',supReview:'การทบทวน Supply ประจำเดือน',catalog:'ข้อมูลสินค้า',sqReview:'ข้อมูลสินค้า',sqData:'ข้อมูลหลักที่ไม่ครบถ้วน',
-  customers:'ข้อมูลลูกค้าและช่องทางขาย',partners:'ข้อมูลลูกค้าและช่องทางขาย',ecommerce:'ข้อมูลลูกค้าและช่องทางขาย',supIntake:'การนำเข้าข้อมูล',ccImport:'การนำเข้าข้อมูล',
+  reports:'รายงานยอดขายและคำสั่งซื้อ',supReview:'การทบทวน Supply ประจำเดือน',catalog:'ข้อมูลสินค้า',sqReview:'ทบทวนสถานะสินค้า',sqData:'ข้อมูลหลักที่ไม่ครบถ้วน',
+  customers:'ข้อมูลลูกค้าและช่องทางขาย',partners:'ข้อมูลลูกค้าและช่องทางขาย',ecommerce:'ร้านค้าออนไลน์',supIntake:'การนำเข้าข้อมูล',ccImport:'การนำเข้าข้อมูล',
   supSetup:'ข้อมูลและพารามิเตอร์ด้าน Supply',erp:'การเชื่อมต่อระบบ',access:'บัญชีผู้ใช้และสิทธิ์การใช้งาน',audit:'ประวัติการใช้งานระบบ'},
  en:{orders:'Sales Orders',orderEntry:'New Sales Order',poTicket:'Customer Purchase Orders (PO Ticket)',workQueue:'Shipping and Delivery',reviewQueue:'Review and Approval Queue',
   sqStock:'Stock Management',sqsCons:'Stock Management',supStock:'Stock Management',sqsLate:'Supplier Purchase Orders and Credit Notes',allocation:'Quota Management',
   sqCount:'Stock Count Variances',supAnalysis:'Planning Analysis',supConsign:'Consignment Stock',supExpiry:'Expiry Risk',supReplen:'Production Replenishment Planning',
   supQuota:'Quota vs Actual Sales',stockoverview:'Stock Issues',supCalendar:'Supplier Purchase Orders and Credit Notes',supSop:'S&OP Cycle and Action Log',
-  reports:'Sales and Order Reports',supReview:'Monthly Supply Review',catalog:'Product Master Data',sqReview:'Product Master Data',sqData:'Incomplete Master Data',
-  customers:'Customers and Sales Channels',partners:'Customers and Sales Channels',ecommerce:'Customers and Sales Channels',supIntake:'Data Import',ccImport:'Data Import',
+  reports:'Sales and Order Reports',supReview:'Monthly Supply Review',catalog:'Product Master Data',sqReview:'Product Status Review',sqData:'Incomplete Master Data',
+  customers:'Customers and Sales Channels',partners:'Customers and Sales Channels',ecommerce:'Online Stores',supIntake:'Data Import',ccImport:'Data Import',
   supSetup:'Supply Data and Parameters',erp:'System Integrations',access:'Users and Permissions',audit:'Audit Log'}};
 function ptTitle(v){return(PT[lang]||PT.th)[v]||null}
 const ptHubTitle=hubTitleOf;hubTitleOf=function(v){return ptTitle(v)||ptHubTitle(v)};
