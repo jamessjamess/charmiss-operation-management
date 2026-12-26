@@ -50,5 +50,5 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
 const r28Long=v=>v==='allocation'||v==='reviewQueue'||String(hubMenuOf(v)||t(v)).replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g,'').length>11;
 document.head.insertAdjacentHTML('beforeend','<style>.r6i-tabs .r28-hot{background:#b42335!important;color:#fff!important}.r6i-tabs .ph2-tag,.r5u-tabs .ph2-tag{float:none;display:inline-block;vertical-align:1px;margin:0 0 0 6px}</style>');
 /* the old links of the queue: #reviewQueue?tab=quota · ?tab=plan (with &set=) → the page where the work is now */
-{const B=render;render=function(){const h=session&&!R24.old&&!r28Can('appr')&&/^#reviewQueue\?tab=(quota|plan)(?:&set=([\w-]{1,40}))?$/.exec(location.hash);if(!h)return B.apply(this,arguments);const p=h[1]==='plan';view=p?'salesPlan':'allocation';R24.tab=p?'':'al';R24.set=h[2]||'';
+{const B=render;render=function(){const h=session&&!R24.old&&!r28Can('appr')&&/^#reviewQueue\?tab=(quota|plan)(?:&set=([\w-]{1,40}))?$/.exec(location.hash);if(!h)return B.apply(this,arguments);const p=h[1]==='plan';view=p?'salesPlan':'allocation';R24.tab=p?h[2]?'':'pls':'al';R24.set=h[2]||'';
  try{history.replaceState(null,'',location.pathname+location.search+'#'+view)}catch(e){}try{return B.apply(this,arguments)}finally{R24.tab='';R24.set=''}}}

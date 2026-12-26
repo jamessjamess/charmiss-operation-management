@@ -1,180 +1,37 @@
 [
- {
-  "out": "quota-live/docs/overview-ecom-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "await QLT._.at('2026-12-24');act('#ov .fold[data-v=\"ECOM\"]');await W(300);const w=$('#ov'),h=$$('#ov th').find(x=>/^TT/.test(x.textContent.trim()));w.scrollLeft+=h.getBoundingClientRect().left-w.querySelector('tbody tr').children[4].getBoundingClientRect().left;document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/step3-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "await QLT._.at('2026-12-24');await QLT._.newSet();await type('91005','TT','400');await type('91012','Shopee','200');await type('91001','Watsons','900');await type('91001','CJ','600');document.activeElement.blur();$('#set').scrollLeft=0"
- },
- {
-  "out": "quota-live/docs/step4-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "$('#bar .pri').click();await until(()=>S().set&&S().set.step===4&&$('#set'));await W(300);document.activeElement.blur();$('#set').scrollLeft=0"
- },
- {
-  "out": "quota-live/docs/month-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "await QLT._.at('2026-12-24');const r=await api.post('/alloc-sets',{kind:'month',month:'2027-01',replace:true});await QL.openSet(r.id);await until(()=>$('#mon'));await W(300);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/plan-1440.png",
-  "w": 1440,
-  "h": 900,
-  "q": "?page=plan",
-  "js": "await api.setToday('2026-12-24');await user('Admin Officer');await QL.go('plan');const y=$('#ply');if(y.value!=='2027'){y.value='2027';y.dispatchEvent(new Event('change',{bubbles:true}));await W(300)}"
- },
- {
-  "out": "quota-live/docs/plan-edit-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "act('#plmain');await until(()=>$('[data-a=plmeth]')||$('#dlg').open);if($('#dlg').open){act('plfresh');await until(()=>$('[data-a=plmeth]'))};act('[data-a=plmeth][data-v=sys]');await until(()=>$('#ps'));const s=$('#edshop');s.value='Watsons';s.dispatchEvent(new Event('change',{bubbles:true}));await W(400);const i=$('#ps input[data-k=\"91001|3\"]');i.value='520';i.dispatchEvent(new Event('change',{bubbles:true}));await W(300);const j=$('#ps input[data-k=\"91002|4\"]');j.value='260';j.dispatchEvent(new Event('change',{bubbles:true}));await W(300);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/plan-review-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "act('#plnext');await until(()=>$('[data-a=plsend]'));await W(200);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/plan-swap-1440.png",
-  "w": 1440,
-  "h": 900,
-  "q": "?page=plan",
-  "js": "await QLT._.at('2026-12-24');await QL.go('plan');act('#plmain');await until(()=>$('[data-a=plmeth]')||$('#dlg').open);if($('#dlg').open){act('plfresh');await until(()=>$('[data-a=plmeth]'))};if($('#ply')&&$('#ply').value!=='2027'){$('#ply').value='2027';$('#ply').dispatchEvent(new Event('change',{bubbles:true}));await W(200)}act('[data-a=plmeth][data-v=sys]');await until(()=>$('#ps'));const sh=async v=>{const e=$('#edshop');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}));await W(350)},ty=async(k,d)=>{const i=$('#ps input[data-k=\"'+k+'\"]');i.value=String(+String(i.value).replace(/,/g,'')+d);i.dispatchEvent(new Event('change',{bubbles:true}));await W(300)};await sh('Watsons');await ty('91001|0',-100);await sh('Eveandboy');await ty('91001|0',100);await ty('91002|0',50);act('#ps tr[data-key=\"91001\"] .nmb');await W(500);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/crit-1440.png",
-  "w": 1440,
-  "h": 900,
-  "q": "?page=data",
-  "js": "await QLT._.at('2026-12-24');await QL.go('crit');await until(()=>$('#crit tbody tr'));await W(300);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/tier-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "await user('Root Admin');await QL.go('tier');await until(()=>$('#tiert'));await W(300);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/prod-1440.png",
-  "w": 1440,
-  "h": 900,
-  "q": "?page=prod",
-  "js": "await api.setToday('2026-12-24');await user('Admin Officer');await QL.go('prod');await until(()=>$('#prod tr.r img.im'));await W(500);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/prod-edit-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "$('#prod tr[data-sku=\"91002\"]').click();await until(()=>$('#pedit'));act('#pedit');await until(()=>$('#side [data-f=nick]'));const ty=(f,v)=>{const i=$('#side [data-f='+f+']');i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))};ty('nick','Cushion 01 Natural');ty('pv','479');ty('pf','2027-02-01');await W(300);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/prod-import-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "act('#side [data-a=pcancel]');await until(()=>$('#pdropb'));act('#pdropb');await W(200);act('#side [data-a=pclose]');const H=['SKU','ชื่อสินค้า','Product Nick Name','Barcode','รหัส 7-11','Series','Sub Series','ราคาปลีก','เริ่มใช้ราคา'],f=await QLT._.book({Product_Master:[H,['91001','','Lip Tint 01 Rose','','','','','219','2027-02-01'],['91003','','','','','Body Mist','Body Mist 50ml','',''],['91006','','','','8000006','','','390',''],['91012','','','','','Setting Powder','Setting Powder 8g','',''],['91017','','','','','','','สามร้อย',''],['91018','','','8.85E+12','','','','','']]});await QL.prodFile(f);await W(300);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/partner-1440.png",
-  "w": 1440,
-  "h": 900,
-  "q": "?page=map",
-  "js": "await api.setToday('2026-12-24');await user('Admin Officer');await QL.go('part');await until(()=>$('#parts tbody tr'));await W(300);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/partner-wait-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "act('[data-a=cchip][data-v=wait]');await until(()=>$('#parts tr.cl button'));await W(200);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/partner-group-1440.png",
-  "w": 1440,
-  "h": 900,
-  "js": "await QL.go('grp');await until(()=>$('#grps tbody tr'));[...document.querySelectorAll('#grps tr.r')].find(t=>/Eveandboy/.test(t.textContent)).click();await until(()=>$('#uedit'));await W(300);document.activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/overview-1440.png",
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const d=F('r24f'),q=s=>d.querySelector(s);if(/ย่อ/.test(q('#ov .fold[data-v=ECOM]').textContent)){q('#ov .fold[data-v=ECOM]').click();await W(300)}await W(400);d.activeElement.blur();$('nav')&&($('nav').scrollTop=0)"
- },
- {
-  "out": "quota-live/docs/overview-filter-1440.png",
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const d=F('r24f'),q=s=>d.querySelector(s);if(/ย่อ/.test(q('#ov .fold[data-v=ECOM]').textContent)){q('#ov .fold[data-v=ECOM]').click();await W(300)}q('#chf').click();await W(100);q('#pop [data-a=chlk]').click();await W(100);q('#pop input[value=Watsons]').click();await W(400);d.activeElement.blur();$('nav')&&($('nav').scrollTop=0)"
- },
- {
-  "out": "quota-live/docs/overview-crit-1440.png",
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const d=F('r24f'),q=s=>d.querySelector(s);if(/ย่อ/.test(q('#ov .fold[data-v=ECOM]').textContent)){q('#ov .fold[data-v=ECOM]').click();await W(300)}q('#ov .ci').click();await U(()=>q('#pop.cr dl'));await W(400);d.activeElement.blur();$('nav')&&($('nav').scrollTop=0)"
- },
- {
-  "out": "quota-live/docs/users-1440.png",
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "js": "navigate('access');await U(()=>F('r28role').querySelector('#users tr.r'));F('r28role').querySelector('#users tr[data-id=E9007]').click();await W(400);F('r28role').activeElement.blur()"
- },
- {
-  "out": "quota-live/docs/audit-1440.png",
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "js": "r28Go('role',{tab:'log'});await U(()=>F('r28role').querySelector('#logs tr.r'));await W(300)"
- },
- {
-  "out": "quota-live/docs/role-edit-1440.png",
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "js": "r28Go('role',{tab:'role'});await U(()=>F('r28role').querySelector('#rlist tr.r'));const d=F('r28role'),c=v=>[...d.querySelectorAll('#side [data-c]')].find(x=>x.value===v);d.querySelector('#rlist tr[data-id=\"Sales MT Manager\"]').click();await W(200);d.querySelector('[data-a=used]').click();await W(150);c('Big C').click();await W(80);c('approve').click();await W(300);d.activeElement.blur()"
- },
- {
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "out": "quota-live/docs/sets-1440.png",
-  "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),q=x.api,sv=id=>q.get('/alloc-sets/'+id),D=d=>q.setToday(d),post=async(id,a,b)=>q.post('/alloc-sets/'+id+'/'+a,{confirmStale:true,...b,rev:(await sv(id)).rev}),mk=async(u,cells,m)=>{q.setUser(u);const id=(await q.post('/alloc-sets',{kind:'mid',replace:true,...m})).id;if(cells)await q.put('/alloc-sets/'+id,{rev:(await sv(id)).rev,cells});return id};\nawait D('2026-12-24');await q.reset();await D('2026-12-21');const a=await mk('E9006',null,{kind:'month',month:'2027-01'});await post(a,'submit');await D('2026-12-22');const b=await mk('E9006',[{sku:'91001',pool:'7-11',val:5000},{sku:'91001',pool:'TT',val:2500}]);await post(b,'submit');await D('2026-12-23');const c=await mk('E9017',[{sku:'91001',pool:'Shopee',val:1900},{sku:'91001',pool:'Lazada',val:2000},{sku:'91003',pool:'Lazada',val:900}]);await post(c,'submit');await D('2026-12-24');await mk('E9011',[{sku:'91002',pool:'Konvy',val:33}]);const e=await mk('E9001',[{sku:'91005',pool:'TT',val:10}]);await post(e,'submit');q.setUser('E9003');await post(e,'return',{returned:[{sku:'91005',reason:'ลดเหลือ 5 ก่อน'}]});const g=await mk('E9013',[{sku:'91012',pool:'TT',val:40}]).catch(()=>'');if(g){await post(g,'submit').catch(()=>0);await post(g,'cancel',{reason:'รอแผนใหม่ก่อน'}).catch(()=>0)}\nawait AS('r24f','Sales Director');x.QL.S.ls=null;await x.QL.go('al');await U(()=>F('r24f').querySelector('#sets tbody tr'));await W(400);F('r24f').activeElement.blur()"
- },
- {
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "out": "quota-live/docs/sets-admin-1440.png",
-  "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),q=x.api,sv=id=>q.get('/alloc-sets/'+id),D=d=>q.setToday(d),post=async(id,a,b)=>q.post('/alloc-sets/'+id+'/'+a,{confirmStale:true,...b,rev:(await sv(id)).rev}),mk=async(u,cells,m)=>{q.setUser(u);const id=(await q.post('/alloc-sets',{kind:'mid',replace:true,...m})).id;if(cells)await q.put('/alloc-sets/'+id,{rev:(await sv(id)).rev,cells});return id};\nawait D('2026-12-24');await q.reset();await D('2026-12-21');const a=await mk('E9006',null,{kind:'month',month:'2027-01'});await post(a,'submit');await D('2026-12-22');const b=await mk('E9006',[{sku:'91001',pool:'7-11',val:5000},{sku:'91001',pool:'TT',val:2500}]);await post(b,'submit');await D('2026-12-23');const c=await mk('E9017',[{sku:'91001',pool:'Shopee',val:1900},{sku:'91001',pool:'Lazada',val:2000},{sku:'91003',pool:'Lazada',val:900}]);await post(c,'submit');await D('2026-12-24');await mk('E9011',[{sku:'91002',pool:'Konvy',val:33}]);const e=await mk('E9001',[{sku:'91005',pool:'TT',val:10}]);await post(e,'submit');q.setUser('E9003');await post(e,'return',{returned:[{sku:'91005',reason:'ลดเหลือ 5 ก่อน'}]});const g=await mk('E9013',[{sku:'91012',pool:'TT',val:40}]).catch(()=>'');if(g){await post(g,'submit').catch(()=>0);await post(g,'cancel',{reason:'รอแผนใหม่ก่อน'}).catch(()=>0)}\nawait AS('r24f','Root Admin');x.QL.S.ls=null;await x.QL.go('al');await U(()=>F('r24f').querySelector('#lschips'));F('r24f').querySelector('#lschips [data-v=all]').click();await W(500);F('r24f').activeElement.blur()"
- },
- {
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "out": "quota-live/docs/plan-mt-1440.png",
-  "js": "navigate('salesPlan');await U(()=>F('r28plan').querySelector('#pl,#plmain'));const x=Q('r28plan'),d=F('r28plan');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r28plan','Admin Officer');await U(()=>d.querySelector('#ply'));const y=d.querySelector('#ply');if(y.value!=='2027'){y.value='2027';y.dispatchEvent(new x.Event('change',{bubbles:true}));await W(400)}d.querySelector('#chf').click();await U(()=>d.querySelector('#pop [data-a=chg]'));[...d.querySelectorAll('#pop [data-a=chg]')].find(e=>e.value==='MT').click();await W(500)"
- },
- {
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "out": "quota-live/docs/plan-panel-1440.png",
-  "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),d=F('r24f');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r24f','Admin Officer');d.querySelector('#main').click();await U(()=>d.querySelector('[data-a=wkind],[data-a=fresh]'));const f=d.querySelector('[data-a=fresh]');if(f){f.click();await U(()=>d.querySelector('[data-a=wkind]'))}d.querySelector('[data-a=wkind][data-v=month]').click();await W(200);d.querySelector('#vpbtn').click();await U(()=>d.querySelector('#vp'));await W(400);d.activeElement.blur()"
- },
- {
-  "w": 1440,
-  "h": 900,
-  "p": 1,
-  "out": "quota-live/docs/plan-full-1440.png",
-  "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),d=F('r24f');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r24f','Admin Officer');d.querySelector('#main').click();await U(()=>d.querySelector('[data-a=wkind],[data-a=fresh]'));const f=d.querySelector('[data-a=fresh]');if(f){f.click();await U(()=>d.querySelector('[data-a=wkind]'))}d.querySelector('[data-a=wkind][data-v=month]').click();await W(200);d.querySelector('#vpbtn').click();await U(()=>d.querySelector('#vp'));d.querySelector('#vpfull').click();await W(400);d.activeElement.blur()"
- }
+{"out": "quota-live/docs/overview-ecom-1440.png", "w": 1440, "h": 900, "js": "await QLT._.at('2026-12-24');act('#ov .fold[data-v=\"ECOM\"]');await W(300);const w=$('#ov'),h=$$('#ov th').find(x=>/^TT/.test(x.textContent.trim()));w.scrollLeft+=h.getBoundingClientRect().left-w.querySelector('tbody tr').children[4].getBoundingClientRect().left;document.activeElement.blur()"},
+{"out": "quota-live/docs/step3-1440.png", "w": 1440, "h": 900, "js": "await QLT._.at('2026-12-24');await QLT._.newSet();await type('91005','TT','400');await type('91012','Shopee','200');await type('91001','Watsons','900');await type('91001','CJ','600');document.activeElement.blur();$('#set').scrollLeft=0"},
+{"out": "quota-live/docs/step4-1440.png", "w": 1440, "h": 900, "js": "$('#bar .pri').click();await until(()=>S().set&&S().set.step===4&&$('#set'));await W(300);document.activeElement.blur();$('#set').scrollLeft=0"},
+{"out": "quota-live/docs/month-1440.png", "w": 1440, "h": 900, "js": "await QLT._.at('2026-12-24');const r=await api.post('/alloc-sets',{kind:'month',month:'2027-01',replace:true});await QL.openSet(r.id);await until(()=>$('#mon'));await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/review-1440.png", "w": 1440, "h": 900, "js": "const id=S().set.id,v=await api.get('/alloc-sets/'+id);await api.post('/alloc-sets/'+id+'/submit',{rev:v.rev,confirmStale:true});await user('Sales Director');await QL.openSet(id);await until(()=>$('#inf'));await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/review-table-1440.png", "w": 1440, "h": 900, "js": "act('#rvto');await until(()=>$('#rvx'));await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/review-reject-1440.png", "w": 1440, "h": 900, "js": "for(const k of ['91002','91004'])act('#rvx tr[data-sku=\"'+k+'\"] [data-a=bk]');await W(100);act('ret');await until(()=>$('#rjwhy'));act('rvq');await W(200);document.activeElement.blur()"},
+{"out": "quota-live/docs/plan-1440.png", "w": 1440, "h": 900, "q": "?page=plan", "js": "await api.setToday('2026-12-24');await user('Admin Officer');await QL.go('plan');const y=$('#ply');if(y.value!=='2027'){y.value='2027';y.dispatchEvent(new Event('change',{bubbles:true}));await W(300)}"},
+{"out": "quota-live/docs/plan-edit-1440.png", "w": 1440, "h": 900, "js": "act('#plmain');await until(()=>$('[data-a=plmeth]')||$('#dlg').open);if($('#dlg').open){act('plfresh');await until(()=>$('[data-a=plmeth]'))};act('[data-a=plmeth][data-v=sys]');await until(()=>$('#ps'));const s=$('#edshop');s.value='Watsons';s.dispatchEvent(new Event('change',{bubbles:true}));await W(400);const i=$('#ps input[data-k=\"91001|3\"]');i.value='520';i.dispatchEvent(new Event('change',{bubbles:true}));await W(300);const j=$('#ps input[data-k=\"91002|4\"]');j.value='260';j.dispatchEvent(new Event('change',{bubbles:true}));await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/plan-review-1440.png", "w": 1440, "h": 900, "js": "act('#plnext');await until(()=>$('[data-a=plsend]'));await W(200);document.activeElement.blur()"},
+{"out": "quota-live/docs/plan-swap-1440.png", "w": 1440, "h": 900, "q": "?page=plan", "js": "await QLT._.at('2026-12-24');await QL.go('plan');act('#plmain');await until(()=>$('[data-a=plmeth]')||$('#dlg').open);if($('#dlg').open){act('plfresh');await until(()=>$('[data-a=plmeth]'))};if($('#ply')&&$('#ply').value!=='2027'){$('#ply').value='2027';$('#ply').dispatchEvent(new Event('change',{bubbles:true}));await W(200)}act('[data-a=plmeth][data-v=sys]');await until(()=>$('#ps'));const sh=async v=>{const e=$('#edshop');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}));await W(350)},ty=async(k,d)=>{const i=$('#ps input[data-k=\"'+k+'\"]');i.value=String(+String(i.value).replace(/,/g,'')+d);i.dispatchEvent(new Event('change',{bubbles:true}));await W(300)};await sh('Watsons');await ty('91001|0',-100);await sh('Eveandboy');await ty('91001|0',100);await ty('91002|0',50);act('#ps tr[data-key=\"91001\"] .nmb');await W(500);document.activeElement.blur()"},
+{"out": "quota-live/docs/crit-1440.png", "w": 1440, "h": 900, "q": "?page=data", "js": "await QLT._.at('2026-12-24');await user('Root Admin');await QL.go('crit');await until(()=>$('#crit tbody tr.r'));await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/crit-edit-1440.png", "w": 1440, "h": 900, "js": "act('#crit tr[data-pool=CJ] [data-a=cedit]');await until(()=>QL.S.cf&&QL.S.cf.pv);act('#conds .cr0[data-i=\"0\"] [data-a=con]');await W(500);document.activeElement.blur()"},
+{"out": "quota-live/docs/prod-1440.png", "w": 1440, "h": 900, "q": "?page=prod", "js": "await api.setToday('2026-12-24');await user('Admin Officer');await QL.go('prod');await until(()=>$('#prod tr.r img.im'));await W(500);document.activeElement.blur()"},
+{"out": "quota-live/docs/prod-edit-1440.png", "w": 1440, "h": 900, "js": "$('#prod tr[data-sku=\"91002\"]').click();await until(()=>$('#pedit'));act('#pedit');await until(()=>$('#side [data-f=nick]'));const ty=(f,v)=>{const i=$('#side [data-f='+f+']');i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))};ty('nick','Cushion 01 Natural');ty('pv','479');ty('pf','2027-02-01');await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/prod-import-1440.png", "w": 1440, "h": 900, "js": "act('#side [data-a=pcancel]');await until(()=>$('#pdropb'));act('#pdropb');await W(200);act('#side [data-a=pclose]');const H=['SKU','ชื่อสินค้า','Product Nick Name','Barcode','รหัส 7-11','Series','Sub Series','ราคาปลีก','เริ่มใช้ราคา'],f=await QLT._.book({Product_Master:[H,['91001','','Lip Tint 01 Rose','','','','','219','2027-02-01'],['91003','','','','','Body Mist','Body Mist 50ml','',''],['91006','','','','8000006','','','390',''],['91012','','','','','Setting Powder','Setting Powder 8g','',''],['91017','','','','','','','สามร้อย',''],['91018','','','8.85E+12','','','','','']]});await QL.prodFile(f);await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/cust-1440.png", "w": 1440, "h": 900, "q": "?page=map", "js": "await api.setToday('2026-12-24');await user('Admin Officer');localStorage.removeItem('ql-cust-open');await QL.go('part');await until(()=>$('#cust tbody tr'));$$('#cust tr.g').find(r=>/Eveandboy/.test(r.textContent)).querySelector('.ex').click();await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/cust-edit-1440.png", "w": 1440, "h": 900, "js": "$('#cust tr.p[data-id=\"9899\"]').click();await until(()=>$('#uedit'));act('#uedit');await until(()=>$('#usave'));await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/cust-type-1440.png", "w": 1440, "h": 900, "js": "act('[data-a=ucancel]');await W(80);act('#ctyb');await until(()=>$('.ser'));await W(300);document.activeElement.blur()"},
+{"out": "quota-live/docs/overview-1440.png", "w": 1440, "h": 900, "p": 1, "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const d=F('r24f'),q=s=>d.querySelector(s);if(/ย่อ/.test(q('#ov .fold[data-v=ECOM]').textContent)){q('#ov .fold[data-v=ECOM]').click();await W(300)}await W(400);d.activeElement.blur();$('nav')&&($('nav').scrollTop=0)", "ph": 1},
+{"out": "quota-live/docs/overview-full-1440.png", "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),d=F('r24f');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r24f','Admin Officer');await U(()=>d.querySelector('#ov tbody tr'));await W(300);d.querySelector('#fs').click();await W(500)", "w": 1440, "h": 900, "p": 1, "ph": 1},
+{"out": "quota-live/docs/phase1-1440.png", "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),d=F('r24f');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r24f','Admin Officer');await U(()=>d.querySelector('#ov tbody tr'));await W(300);$('nav button[data-view=quotaData]').click();await U(()=>F('r27f')&&F('r27f').querySelector('#crit tbody tr'));await W(400)", "w": 1440, "h": 900, "p": 1, "ph": 1},
+{"out": "quota-live/docs/plan-list-1440.png", "js": "navigate('salesPlan');await U(()=>F('r28plan').querySelector('#pl,#plmain'));const x=Q('r28plan'),d=F('r28plan'),q=s=>d.querySelector(s);await x.api.setToday('2026-12-24');await x.api.reset();await AS('r28plan','Admin Officer');await U(()=>q('#pl tbody tr'));await W(200);const ps=(i,a,b)=>x.api.get('/plan-sets/'+i).then(v=>x.api.post('/plan-sets/'+i+'/'+a,{...b,rev:v.rev,confirm:true})),mk=async(y,c)=>{const r=await x.api.post('/plan-sets',{year:y,method:'sys',replace:true}),v=await x.api.get('/plan-sets/'+r.id);await x.api.put('/plan-sets/'+r.id,{rev:v.rev,cells:c});return r.id};const a=await mk(2027,[{shop:'Watsons',key:'91002',m:4,val:450},{shop:'Watsons',key:'91005',m:4,val:300}]);await ps(a,'submit');const b=await mk(2027,[{shop:'CJ',key:'91006',m:6,val:520}]);await ps(b,'submit');await ps(b,'cancel',{reason:'รวมไว้ในรายการถัดไป'});await mk(2028,[{shop:'Lotus',key:'91001',m:0,val:200},{shop:'Lotus',key:'91003',m:1,val:180},{shop:'Konvy',key:'91001',m:2,val:90}]);q('[data-a=tab][data-v=pls]').click();await U(()=>q('#lsbar'));await W(200);const c=q('[data-a=plsst][data-v=all]');c&&c.click();await W(400);d.activeElement.blur()", "w": 1440, "h": 900, "p": 1, "ph": 1},
+{"out": "quota-live/docs/plan-empty-1440.png", "js": "navigate('salesPlan');await U(()=>F('r28plan').querySelector('#pl,#plmain'));const x=Q('r28plan'),d=F('r28plan'),q=s=>d.querySelector(s);await x.api.setToday('2026-12-24');await x.api.reset();await AS('r28plan','Admin Officer');await U(()=>q('#pl tbody tr'));await W(200);const y=q('#ply');y.value='2028';y.dispatchEvent(new x.Event('change',{bubbles:true}));await W(600);d.activeElement.blur()", "w": 1440, "h": 900, "p": 1, "ph": 1},
+{"out": "quota-live/docs/zone-cond-1440.png", "js": "await U(()=>$('nav button[data-view=quotaData]'));navigate('quotaData');await U(()=>F('r27f').querySelector('.tabs'));const x=Q('r27f'),d=F('r27f');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r27f','Admin Officer');for(const n of['รอตรวจ QC','ของฝากขาย'])await x.api.post('/settings/conditions',{name:n});await x.QL.go('zone');await U(()=>d.querySelector('#zones'));const s=d.querySelector('#zones tr[data-z=\"C90\"] .zc');s.value='+';s.dispatchEvent(new x.Event('change',{bubbles:true}));await U(()=>d.querySelector('#dlg').open)", "w": 1440, "h": 900, "p": 1, "ph": 1},
+{"out": "quota-live/docs/overview-filter-1440.png", "w": 1440, "h": 900, "p": 1, "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const d=F('r24f'),q=s=>d.querySelector(s);if(/ย่อ/.test(q('#ov .fold[data-v=ECOM]').textContent)){q('#ov .fold[data-v=ECOM]').click();await W(300)}q('#chf').click();await W(100);q('#pop [data-a=chlk]').click();await W(100);q('#pop input[value=Watsons]').click();await W(400);d.activeElement.blur();$('nav')&&($('nav').scrollTop=0)", "ph": 1},
+{"out": "quota-live/docs/overview-crit-1440.png", "w": 1440, "h": 900, "p": 1, "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const d=F('r24f'),q=s=>d.querySelector(s);if(/ย่อ/.test(q('#ov .fold[data-v=ECOM]').textContent)){q('#ov .fold[data-v=ECOM]').click();await W(300)}q('#ov .ci').click();await U(()=>q('#pop.cr dl'));await W(400);d.activeElement.blur();$('nav')&&($('nav').scrollTop=0)", "ph": 1},
+{"out": "quota-live/docs/users-1440.png", "w": 1440, "h": 900, "p": 1, "js": "navigate('access');await U(()=>F('r28role').querySelector('#users tr.r'));F('r28role').querySelector('#users tr[data-id=E9007]').click();await W(400);F('r28role').activeElement.blur()", "ph": 1},
+{"out": "quota-live/docs/audit-1440.png", "w": 1440, "h": 900, "p": 1, "js": "r28Go('role',{tab:'log'});await U(()=>F('r28role').querySelector('#logs tr.r'));await W(300)", "ph": 1},
+{"w": 1440, "h": 900, "p": 1, "out": "quota-live/docs/sets-1440.png", "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),q=x.api,sv=id=>q.get('/alloc-sets/'+id),D=d=>q.setToday(d),post=async(id,a,b)=>q.post('/alloc-sets/'+id+'/'+a,{confirmStale:true,...b,rev:(await sv(id)).rev}),mk=async(u,cells,m)=>{q.setUser(u);const id=(await q.post('/alloc-sets',{kind:'mid',replace:true,...m})).id;if(cells)await q.put('/alloc-sets/'+id,{rev:(await sv(id)).rev,cells});return id};\nawait D('2026-12-24');await q.reset();await D('2026-12-21');const a=await mk('E9006',null,{kind:'month',month:'2027-01'});await post(a,'submit');await D('2026-12-22');const b=await mk('E9006',[{sku:'91001',pool:'7-11',val:5000},{sku:'91001',pool:'TT',val:2500}]);await post(b,'submit');await D('2026-12-23');const c=await mk('E9017',[{sku:'91001',pool:'Shopee',val:1900},{sku:'91001',pool:'Lazada',val:2000},{sku:'91003',pool:'Lazada',val:900}]);await post(c,'submit');await D('2026-12-24');await mk('E9011',[{sku:'91002',pool:'Konvy',val:33}]);const e=await mk('E9001',[{sku:'91005',pool:'TT',val:10}]);await post(e,'submit');q.setUser('E9003');await post(e,'return',{returned:[{sku:'91005',reason:'ลดเหลือ 5 ก่อน'}]});const g=await mk('E9013',[{sku:'91012',pool:'TT',val:40}]).catch(()=>'');if(g){await post(g,'submit').catch(()=>0);await post(g,'cancel',{reason:'รอแผนใหม่ก่อน'}).catch(()=>0)}\nawait AS('r24f','Sales Director');x.QL.S.ls=null;await x.QL.go('al');await U(()=>F('r24f').querySelector('#sets tbody tr'));await W(400);F('r24f').activeElement.blur()", "ph": 1},
+{"w": 1440, "h": 900, "p": 1, "out": "quota-live/docs/sets-admin-1440.png", "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),q=x.api,sv=id=>q.get('/alloc-sets/'+id),D=d=>q.setToday(d),post=async(id,a,b)=>q.post('/alloc-sets/'+id+'/'+a,{confirmStale:true,...b,rev:(await sv(id)).rev}),mk=async(u,cells,m)=>{q.setUser(u);const id=(await q.post('/alloc-sets',{kind:'mid',replace:true,...m})).id;if(cells)await q.put('/alloc-sets/'+id,{rev:(await sv(id)).rev,cells});return id};\nawait D('2026-12-24');await q.reset();await D('2026-12-21');const a=await mk('E9006',null,{kind:'month',month:'2027-01'});await post(a,'submit');await D('2026-12-22');const b=await mk('E9006',[{sku:'91001',pool:'7-11',val:5000},{sku:'91001',pool:'TT',val:2500}]);await post(b,'submit');await D('2026-12-23');const c=await mk('E9017',[{sku:'91001',pool:'Shopee',val:1900},{sku:'91001',pool:'Lazada',val:2000},{sku:'91003',pool:'Lazada',val:900}]);await post(c,'submit');await D('2026-12-24');await mk('E9011',[{sku:'91002',pool:'Konvy',val:33}]);const e=await mk('E9001',[{sku:'91005',pool:'TT',val:10}]);await post(e,'submit');q.setUser('E9003');await post(e,'return',{returned:[{sku:'91005',reason:'ลดเหลือ 5 ก่อน'}]});const g=await mk('E9013',[{sku:'91012',pool:'TT',val:40}]).catch(()=>'');if(g){await post(g,'submit').catch(()=>0);await post(g,'cancel',{reason:'รอแผนใหม่ก่อน'}).catch(()=>0)}\nawait AS('r24f','Root Admin');x.QL.S.ls=null;await x.QL.go('al');await U(()=>F('r24f').querySelector('#lschips'));F('r24f').querySelector('#lschips [data-v=all]').click();await W(500);F('r24f').activeElement.blur()", "ph": 1},
+{"w": 1440, "h": 900, "p": 1, "out": "quota-live/docs/plan-mt-1440.png", "js": "navigate('salesPlan');await U(()=>F('r28plan').querySelector('#pl,#plmain'));const x=Q('r28plan'),d=F('r28plan');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r28plan','Admin Officer');await U(()=>d.querySelector('#ply'));const y=d.querySelector('#ply');if(y.value!=='2027'){y.value='2027';y.dispatchEvent(new x.Event('change',{bubbles:true}));await W(400)}d.querySelector('#chf').click();await U(()=>d.querySelector('#pop [data-a=chg]'));[...d.querySelectorAll('#pop [data-a=chg]')].find(e=>e.value==='MT').click();await W(500)", "ph": 1},
+{"w": 1440, "h": 900, "p": 1, "out": "quota-live/docs/plan-panel-1440.png", "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),d=F('r24f');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r24f','Admin Officer');d.querySelector('#main').click();await U(()=>d.querySelector('[data-a=wkind],[data-a=fresh]'));const f=d.querySelector('[data-a=fresh]');if(f){f.click();await U(()=>d.querySelector('[data-a=wkind]'))}d.querySelector('[data-a=wkind][data-v=month]').click();await W(200);d.querySelector('#vpbtn').click();await U(()=>d.querySelector('#vp'));await W(400);d.activeElement.blur()", "ph": 1},
+{"w": 1440, "h": 900, "p": 1, "out": "quota-live/docs/plan-full-1440.png", "js": "navigate('allocation');await U(()=>F('r24f').querySelector('#ov tbody tr'));const x=Q('r24f'),d=F('r24f');await x.api.setToday('2026-12-24');await x.api.reset();await AS('r24f','Admin Officer');d.querySelector('#main').click();await U(()=>d.querySelector('[data-a=wkind],[data-a=fresh]'));const f=d.querySelector('[data-a=fresh]');if(f){f.click();await U(()=>d.querySelector('[data-a=wkind]'))}d.querySelector('[data-a=wkind][data-v=month]').click();await W(200);d.querySelector('#vpbtn').click();await U(()=>d.querySelector('#vp'));d.querySelector('#vpfull').click();await W(400);d.activeElement.blur()", "ph": 1},
+{"out": "quota-live/docs/role-edit-1440.png", "w": 1440, "h": 900, "p": 1, "js": "r28Go('role',{tab:'role'});await U(()=>F('r28role').querySelector('#rlist tr.r'));const d=F('r28role'),c=v=>[...d.querySelectorAll('#side [data-c]')].find(x=>x.value===v);d.querySelector('#rlist tr[data-id=\"Sales MT Manager\"]').click();await W(200);d.querySelector('[data-a=used]').click();await W(150);c('Big C').click();await W(80);c('approve').click();await W(300);d.activeElement.blur()", "ph": 1}
 ]

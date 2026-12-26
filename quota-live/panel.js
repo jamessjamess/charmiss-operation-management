@@ -1,5 +1,5 @@
-/* panel.js v1.11.36 — ส่วนของแผงข้างและหน้าต่างที่หน้าข้อมูลหลักใช้ร่วมกัน (prod.js ข้อมูลสินค้า · partner.js ลูกค้าและช่องทาง · users.js บัญชีผู้ใช้และสิทธิ์)
-   ดู → แก้ไข → บันทึก · ทิ้งที่แก้ไหม · มีคนบันทึกไปก่อน (409 changed) · ถามชื่อ · เลือกไฟล์ · ประวัติแก้ไข */
+/* panel.js v1.11.41 — ส่วนของแผงข้างและหน้าต่างที่หน้าข้อมูลหลักใช้ร่วมกัน (prod.js ข้อมูลสินค้า · partner.js ลูกค้าและช่องทาง · users.js บัญชีผู้ใช้และสิทธิ์)
+   ดู → แก้ไข → บันทึก · ทิ้งที่แก้ไหม · มีคนบันทึกไปก่อน (409 changed) · ถามชื่อ · เลือกไฟล์ · ประวัติแก้ไข · หน้าต่าง 2 ชั้น (จัดการ Series · จัดการ Type) */
 (function () {
   'use strict';
   const { R, $, $$, esc, n, when, run, dlg, closeDlg, toast, ACT, EMBED } = QL.ui;
@@ -33,6 +33,19 @@
     skips: (l, line) => l.length ? `<details id="pskipl" ${l.length < 6 ? 'open' : ''}><summary>ข้าม ${n(l.length)} ช่อง</summary><div class="sm scroll">${l.slice(0, 200).map(x => `<div>${x.row ? 'แถว ' + n(x.row) + ' · ' : ''}${line(x)}</div>`).join('')}</div></details>` : '',
     sheets: (l, v, a) => l.length > 1 ? `<p><label>ชีต <select data-a="${a}">${l.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label></p>` : ''
   };
+  /* ---------- หน้าต่าง 2 ชั้น: ซ้าย = ชั้นบนพร้อมจำนวนที่ใช้ · ขวา = ชั้นล่างของตัวที่เลือก · สร้าง เปลี่ยนชื่อ ลบ (ลบไม่ได้เมื่อมีคนใช้ · ชื่อห้ามซ้ำ)
+     o = {api: '/series', key: ชื่อรายการในคำตอบ, name: 'Series', sub: 'Sub Series', unit: 'SKU', foot, got(รายการ), renamed(เดิม, ใหม่)} ---------- */
+  let T = null, ti = '';
+  const tLoad = async () => { T.l = (await api.get(T.api))[T.key]; if (T.got) T.got(T.l); }, tCur = () => T.l.find(x => x.id === ti), tSub = id => tCur().subs.find(x => x.id === id), tBack = async ok => { if (ok) { await tLoad(); await QL.refresh('all'); } tDraw(); }, tDel = async p => { const r = await run(() => api.del(p)); return tBack(!!r); };
+  P.tree = o => { T = o; ti = ''; return run(async () => { await tLoad(); tDraw(); }); };
+  function tDraw() {
+    const s = T.l.find(x => x.id === ti) || T.l[0], u = T.unit ? ' ' + T.unit : ''; ti = s ? s.id : ''; const use = k => k ? `disabled title="ยังมี ${n(k)} ${T.unit || 'ราย'} ใช้อยู่"` : '';
+    dlg('จัดการ ' + T.name, `<div class="ser"><div><div class="l">${T.l.map(x => `<button data-a="psi" data-v="${x.id}" aria-pressed="${x.id === ti}"><span>${esc(x.name)}</span><span class="muted">${n(x.n)}${u}</span></button>`).join('')}</div><button data-a="psn" class="w100">+ สร้าง ${T.name}</button></div><div>${s ? `<div class="row"><h3>${esc(s.name)}</h3><span class="sp"></span><button data-a="pso">เปลี่ยนชื่อ</button><button data-a="psd" ${use(s.n)}>ลบ</button></div><table class="plain"><thead><tr><th>${T.sub}</th><th class="num" style="width:80px">${T.unit || 'ใช้อยู่'}</th><th style="width:150px"></th></tr></thead><tbody>${s.subs.map(x => `<tr data-id="${x.id}"><td>${esc(x.name)}</td><td class="num">${n(x.n)}</td><td class="num"><button class="link" data-a="pbo" data-v="${x.id}">เปลี่ยนชื่อ</button> &nbsp; <button class="link" data-a="pbd" data-v="${x.id}" ${use(x.n)}>ลบ</button></td></tr>`).join('') || `<tr><td colspan="3" class="muted">ยังไม่มี ${T.sub}</td></tr>`}</tbody></table><button data-a="pbn">+ สร้าง ${T.sub}</button>` : `<p class="muted">ยังไม่มี ${T.name}</p>`}</div></div>`, `<span class="muted sm" style="margin-right:auto">${T.foot}</span><button class="pri" data-a="close">เสร็จ</button>`, 'mid');
+  }
+  Object.assign(ACT, {
+    psi: (e, d) => { ti = d.v; tDraw(); }, psn: () => P.askName('สร้าง ' + T.name, '', async v => { ti = (await api.post(T.api, { name: v })).id; }, tBack), pso: () => { const s = tCur(); P.askName('เปลี่ยนชื่อ ' + T.name, s.name, async v => { await api.put(`${T.api}/${s.id}`, { name: v }); if (T.renamed) T.renamed(s.name, v); }, tBack); }, psd: () => tDel(`${T.api}/${ti}`),
+    pbn: () => { const s = tCur(); P.askName(`สร้าง ${T.sub} ใน ${esc(s.name)}`, '', v => api.post(`${T.api}/${s.id}/subs`, { name: v }), tBack); }, pbo: (e, d) => { const s = tCur(); P.askName('เปลี่ยนชื่อ ' + T.sub, tSub(d.v).name, v => api.put(`${T.api}/${s.id}/subs/${d.v}`, { name: v }), tBack); }, pbd: (e, d) => tDel(`${T.api}/${ti}/subs/${d.v}`)
+  });
   async function nameOk() { const v = R.cleanName($('#nm').value), a = ask, no = m => { const e = $('#ne'); e.className = 'neg sm'; e.textContent = m; }; if (!v) return no('ใส่ชื่อก่อน'); try { await a.fn(v); } catch (e) { if (!(e instanceof api.ApiError)) console.error(e); return no(e.message); } closeDlg(); if (a.back) await a.back(true); }
   Object.assign(ACT, { pdrop: () => { const f = go; go = null; closeDlg(); if (f) f(); }, pnok: nameOk, pnback: () => { closeDlg(); if (ask.back) ask.back(false); } });
   document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'nm') { ev.preventDefault(); nameOk(); } });

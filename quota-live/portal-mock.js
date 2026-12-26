@@ -1,4 +1,4 @@
-/* portal-mock.js — Portal จำลองของโหมด mock (v1.11.36) · โหมด live ไม่ใช้ไฟล์นี้
+/* portal-mock.js — Portal จำลองของโหมด mock (v1.11.41) · โหมด live ไม่ใช้ไฟล์นี้
    ส่ง Batch หน้าตาเหมือน View 5 ตัวที่ Dev ต้องทำใน Portal: Stock · Location · ยอดใช้ไป · Product (รายการสินค้าใน TRCLOUD) · Partner (คู่ค้าใน TRCLOUD)
    view = {batch_id, data_as_of (มิลลิวินาที), count: จำนวนแถวที่ Portal แจ้ง, cols:[ชื่อคอลัมน์], rows:[…]} */
 (function (root) {

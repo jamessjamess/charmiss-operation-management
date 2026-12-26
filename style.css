@@ -947,12 +947,21 @@ header.c5-head{padding:8px 24px;min-height:56px;gap:12px;flex-wrap:nowrap}
 .c5-grp{font-size:12px;letter-spacing:.6px}
 .c5-tools{position:relative;flex-wrap:nowrap;flex:0 0 auto}
 .c5-mock{white-space:nowrap;cursor:help}
+/* v1.11.41 · Phase [1] [2] [3] (ops-phase.js) */
+.c5-phase{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);white-space:nowrap}
+.c5-phase > span{width:auto}
+.c5-phase > div{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.c5-phase button{width:34px;min-width:34px;height:30px;min-height:30px;padding:0;border:0;border-left:1px solid var(--line);border-radius:0;background:var(--panel);color:var(--text);font-size:13px;font-weight:600}
+.c5-phase button:first-child{border-left:0}
+.c5-phase button[aria-pressed="true"]{background:#2c6fd1;color:#fff}
+.c5-phase button:focus-visible{outline:2px solid #2c6fd1;outline-offset:-3px}
+@media (max-width:719px){.c5-phase > span{display:none}}
 .c5-user{border:0;padding:0;width:40px;height:40px;border-radius:50%;cursor:pointer;font-weight:700;display:grid;place-items:center}
 .c5-umenu{position:absolute;right:0;top:calc(100% + 8px);z-index:950;width:300px;max-width:calc(100vw - 16px);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px rgba(15,23,42,.18);padding:14px;display:flex;flex-direction:column;gap:10px;text-align:left}
 .c5-umenu[hidden]{display:none}
 .c5-uhead b{display:block;color:var(--text)}
 .c5-uhead small{color:var(--muted);font-size:12px}
-.c5-ubadges{display:none;gap:6px;flex-wrap:wrap}
+.c5-ubadges{display:flex;gap:6px;flex-wrap:wrap}
 .c5-urow{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--text)}
 .c5-urow select{max-width:170px;width:170px}
 .c5-uacts{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
@@ -1024,8 +1033,6 @@ dialog#modal .tablewrap{max-width:100%}
   .c5-burger{display:inline-flex;align-items:center;justify-content:center}
   .c5-crumb .c5-grp,.c5-crumb .c5-sep{display:none}
   .c5-crumb b{font-size:16px}
-  .c5-tools .c5-mock,.c5-tools > .pill.ok{display:none}
-  .c5-ubadges{display:flex}
   .content{padding:14px 14px 24px}
   .pagehead{margin-bottom:10px}
   .pagehead h1,.c5-h1row h1{font-size:22px}

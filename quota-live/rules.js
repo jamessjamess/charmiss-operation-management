@@ -1,10 +1,10 @@
-/* rules.js — กฎคำนวณของหน้า การจัดการ Quota (v1.11.36)
+/* rules.js — กฎคำนวณของหน้า การจัดการ Quota (v1.11.41)
    คำนวณล้วน: ไม่แตะ DOM · ไม่อ่านนาฬิกาเครื่อง · รันบน Node ได้ด้วยไฟล์เดียวกัน (module.exports)
    หน่วยวันที่ในไฟล์นี้ = เลขวัน (จำนวนวันนับจาก 1970-01-01) · จำนวน = จำนวนเต็ม (ชิ้น)
 
    Lot        {sku, m, e, q, f7}      m = MFG · e = EXP · f7 = รหัส 7-11 (นับให้ 7-11 เท่านั้น)
    เงื่อนไข     {type:'days', mode:'left'|'made', value, unit:'day'|'month'|'year'} · {type:'pct', value} · {type:'none'} · {type:'wait'}
-   เกณฑ์       {id, ch, ver, from:'YYYY-MM-DD', a, b|null, use:'a'|'b' เงื่อนไขที่ใช้กับทุก SKU, cancelled?} */
+   เกณฑ์       {id, ch, ver, from:'YYYY-MM-DD', conds:[เงื่อนไข + on], cancelled?} · ข้อบนสุดที่เปิดอยู่ใช้กับทุก SKU · ไม่มีข้อไหนเปิด = รอเกณฑ์ (v1.11.39) */
 (function (root, make) {
   const R = make();
   if (typeof module === 'object' && module.exports) module.exports = R; else root.QRules = R;
@@ -41,13 +41,15 @@
     const v = num(c.value) + ' ' + (UNIT[c.unit] || UNIT.day)[1] + (c.unit === 'month' || (c.unit === 'year' && c.value % 1) ? ' (' + condDays(c) + ' วัน)' : '');
     return (c.mode === 'made' ? 'ผลิตมาไม่เกิน ' : 'เหลือ > ') + v;
   }
-  /** 2 เงื่อนไข: ข้อที่ใช้อยู่ขึ้นก่อน · ชื่อข้อบนจอ = เงื่อนไข 1 / เงื่อนไข 2 (ในระบบเก็บ a / b) */
-  const condNo = k => 'เงื่อนไข ' + (k === 'b' ? 2 : 1), useOf = k => k && k.b && k.use === 'b' ? 'b' : 'a';
-  const critText = k => { if (!k) return 'รอเกณฑ์'; if (!k.b) return condText(k.a); const u = useOf(k), o = u === 'a' ? 'b' : 'a'; return condNo(u) + ': ' + condText(k[u]) + ' (ใช้อยู่) · ' + condNo(o) + ': ' + condText(k[o]); };
+  /** เงื่อนไขของเกณฑ์ 1 ฉบับ เรียงตามลำดับ · ข้อมูลก่อน v1.11.39 เก็บ a · b · use: ข้อที่ใช้อยู่เป็นลำดับ 1 อีกข้อเป็นลำดับ 2 เปิดทั้งคู่ */
+  const CMAX = 5, condsOf = k => !k ? [] : k.conds || (k.b && k.use === 'b' ? [k.b, k.a] : [k.a, k.b]).filter(c => c && c.type !== 'wait').map(c => ({ ...c, on: true }));
+  /** ลำดับของข้อที่ใช้ = ข้อแรกที่เปิดอยู่ (-1 = รอเกณฑ์) · สถานะของแต่ละข้อ */
+  const usedNo = l => l.findIndex(c => c.on), CST = { use: 'ใช้อยู่', spare: 'สำรอง', off: 'ปิด' }, condSt = (l, i) => !l[i].on ? 'off' : i === usedNo(l) ? 'use' : 'spare', usedOf = k => condsOf(k).find(c => c.on) || null;
+  const critText = k => { const l = condsOf(k), u = usedNo(l); if (l.length < 2 && u === 0) return condText(l[0]); return (u < 0 ? 'รอเกณฑ์' : '') + (l.length ? (u < 0 ? ' · ' : '') + l.map((c, i) => (i + 1) + '. ' + condText(c) + ' (' + CST[condSt(l, i)] + ')').join(' · ') : ''); };
 
   /** 2 เงื่อนไขให้ผลเท่ากันไหม (240 วัน = 8 เดือน) */
   const condSame = (a, b) => !a || !b ? !a && !b : a.type === b.type && (a.type === 'days' ? (a.mode === 'made') === (b.mode === 'made') && condDays(a) === condDays(b) : a.type === 'pct' ? +a.value === +b.value : true);
-  const critSame = (x, y) => !!x && !!y && condSame(x.a, y.a) && condSame(x.b, y.b) && (!x.b || useOf(x) === useOf(y));
+  const critSame = (x, y) => { const a = condsOf(x), b = condsOf(y); return !!x && !!y && a.length === b.length && a.every((c, i) => !c.on === !b[i].on && condSame(c, b[i])); };
 
   /** ข้อความผิดพลาดของเงื่อนไข หรือ '' ถ้าใช้ได้ */
   function condError(c) {
@@ -57,6 +59,14 @@
     if (c.type === 'pct' && c.value >= 100) return '% ของอายุต้องน้อยกว่า 100';
     if (c.type === 'days' && !(c.unit in UNIT)) return 'หน่วยต้องเป็น วัน เดือน หรือปี';
     if (c.type === 'days' && condDays(c) > 3650) return 'จำนวนวันต้องไม่เกิน 10 ปี';
+    return '';
+  }
+
+  /** ข้อความผิดพลาดของทั้งฉบับ บอกว่าข้อไหน · ตรวจทุกข้อรวมข้อที่ปิด · '' = บันทึกได้ */
+  function condsError(l) {
+    if (!Array.isArray(l)) return 'ยังไม่ได้ใส่เกณฑ์อายุสินค้า'; if (l.length > CMAX) return 'เพิ่มได้ไม่เกิน ' + CMAX + ' เงื่อนไข';
+    for (let i = 0; i < l.length; i++) { const e = l[i] && l[i].type === 'wait' ? 'เลือกแบบของเงื่อนไข' : condError(l[i]); if (e) return 'ข้อ ' + (i + 1) + ': ' + e; }
+    for (let i = 1; i < l.length; i++) { const j = l.findIndex(c => condSame(c, l[i])); if (j < i) return 'ข้อ ' + (j + 1) + ' กับข้อ ' + (i + 1) + ' เหมือนกัน (' + condText(l[j]) + (condText(l[j]) === condText(l[i]) ? '' : ' = ' + condText(l[i])) + ')'; }
     return '';
   }
 
@@ -119,26 +129,21 @@
   function share(total, w) { const s = total < 0 ? -1 : 1, t = Math.abs(total), sum = w.reduce((a, v) => a + v, 0), x = w.map(v => t * (sum ? v / sum : 1 / w.length)), o = x.map(v => Math.floor(v + 1e-9)); let left = t - o.reduce((a, v) => a + v, 0); x.map((v, i) => [v - o[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, i]) => { if (left > 0 && (!sum || w[i])) { o[i]++; left--; } }); return o.map(v => v * s || 0); }
 
   /** ctx = {bySku, pools, channels, crit, only711, na(sku, ก้อน) = ช่องทางนี้ไม่ใช้กับ SKU นี้} → {bySku: Map(sku → {lots, bal, ch, pool, grp}), ch: ยอดรวมต่อช่องทาง}
-      2 เงื่อนไข: ทุก SKU ใช้ข้อเดียวกันตามที่ตั้งไว้ (crit.use) ไม่สลับเองเมื่อ Stock เปลี่ยน · ch.a / ch.b = ส่งได้รวมของแต่ละข้อ · ch.rec = ข้อที่ส่งได้รวมมากกว่า */
+      หลายเงื่อนไข: ทุก SKU ใช้ข้อบนสุดที่เปิดอยู่ ไม่สลับเองตาม SKU หรือตาม Stock */
+  const maskOf = (ctx, c, sku, lots, cond, d) => { const o7 = ctx.only711 !== false, na = !!(ctx.na && c.pool && ctx.na(sku, c.pool)); return lots.map(l => !na && !(l.f7 && o7 && !c.own711) && pass(cond, l, d)); };
+  /** ส่งได้รวมทุก SKU ของช่องทาง c ถ้าใช้เงื่อนไข cond = เลข ส่งได้ ในภาพรวมเมื่อข้อนั้นเป็นข้อที่ใช้ */
+  const condSum = (ctx, c, cond, d) => { let s = 0; for (const [sku, lots] of ctx.bySku) s += sumMask(lots, maskOf(ctx, c, sku, lots, cond, d)); return s; };
   function evaluate(ctx, d) {
-    const only711 = ctx.only711 !== false, chs = ctx.channels.map(c => ({ c, k: critAt(ctx.crit, c.id, d) })), out = new Map(), tot = {}, can = (c, l) => !(l.f7 && only711 && !c.own711), on = k => !!k && k.a.type !== 'wait';
+    const only711 = ctx.only711 !== false, chs = ctx.channels.map(c => { const k = critAt(ctx.crit, c.id, d); return { c, k, u: usedOf(k) }; }), out = new Map(), tot = {}, can = (c, l) => !(l.f7 && only711 && !c.own711);
     for (const [sku, lots] of ctx.bySku) {
       const r = { sku, lots, bal: lots.reduce((s, l) => s + l.q, 0), ch: {}, pool: {} };
-      for (const { c, k } of chs) {
-        if (!on(k)) { r.ch[c.id] = { avail: null }; continue; }
-        const na = !!(ctx.na && c.pool && ctx.na(sku, c.pool)), mask = cond => lots.map(l => !na && can(c, l) && pass(cond, l, d)), use = useOf(k), x = r.ch[c.id] = { ok: mask(k[use]), use, cond: k[use] };
-        x.avail = sumMask(lots, x.ok); if (k.b) { const o = mask(k[use === 'a' ? 'b' : 'a']); x.a = use === 'a' ? x.avail : sumMask(lots, o); x.b = use === 'b' ? x.avail : sumMask(lots, o); x.o = o; }
-      }
+      for (const { c, u } of chs) { if (!u) { r.ch[c.id] = { avail: null }; continue; } const x = r.ch[c.id] = { ok: maskOf(ctx, c, sku, lots, u, d), cond: u }; x.avail = sumMask(lots, x.ok); }
       out.set(sku, r);
     }
-    for (const { c, k } of chs) {
-      const t = tot[c.id] = { crit: k, avail: null, skus: 0 }; if (!on(k)) continue; t.avail = 0; t.use = useOf(k); if (k.b) t.a = t.b = 0; const pts = [];
-      for (const r of out.values()) { const x = r.ch[c.id]; t.avail += x.avail; if (x.avail) t.skus++; if (!k.b) continue; t.a += x.a; t.b += x.b; const A = t.use === 'a' ? x.ok : x.o, B = t.use === 'a' ? x.o : x.ok; r.lots.forEach((l, i) => { if (A[i] || B[i]) pts.push([l.e, A[i] ? l.q : 0, B[i] ? l.q : 0]); }); }
-      if (k.b) t.rec = better(pts, t.a, t.b);
-    }
+    for (const { c, k, u } of chs) { const t = tot[c.id] = { crit: k, avail: null, skus: 0 }; if (!u) continue; t.avail = 0; for (const r of out.values()) { const v = r.ch[c.id].avail; t.avail += v; if (v) t.skus++; } }
     // ก้อน = Lot ที่ผ่านอย่างน้อย 1 ช่องทางย่อย (ไม่บวกซ้ำ) · soon = จำนวนที่จะตกเกณฑ์ใน 30 วัน · take = Lot ที่ใช้ตอนแบ่งของ (ยังไม่ตั้งเกณฑ์ = ทุก Lot ที่ยังไม่หมดอายุ)
     for (const p of ctx.pools) {
-      const cs = chs.filter(x => x.c.pool === p.id), subs = cs.filter(x => on(x.k)).map(x => x.c.id), own = cs.some(x => x.c.own711);
+      const cs = chs.filter(x => x.c.pool === p.id), subs = cs.filter(x => x.u).map(x => x.c.id), own = cs.some(x => x.c.own711);
       for (const r of out.values()) {
         const L = subs.map(id => r.ch[id]), ok = r.lots.map((l, i) => L.some(x => x.ok[i])), soon = r.lots.reduce((s, l, i) => s + (ok[i] && !L.some(x => x.ok[i] && pass(x.cond, l, d + SOON)) ? l.q : 0), 0);
         r.pool[p.id] = { avail: L.length ? sumMask(r.lots, ok) : null, ok, soon, take: L.length ? ok : r.lots.map(l => l.e > d && can({ own711: own }, l) && !(ctx.na && ctx.na(r.sku, p.id))) };
@@ -298,13 +303,17 @@
   const COND = ['ok', 'b', 'c', 'tester', 'dead', 'back', 'none'], AGE = ['a730', 'a365', 'a180', 'a90', 'a30', 'a0', 'na'];
   /** [ชื่อ, คำอธิบายใต้หัวคอลัมน์] */
   const COND_TH = { ok: ['สภาพปกติ', 'Grade A'], b: ['Grade B', 'SKU ลงท้าย -B'], c: ['Grade C', 'SKU ลงท้าย -C'], tester: ['Tester', 'TESTER'], dead: ['สินค้าเสีย', 'Zone DA'], back: ['รอส่งกลับ Supplier', 'Zone CL'], none: ['ยังไม่ระบุสภาพ', 'Zone ยังไม่ตั้งค่า'] };
+  /** สภาพที่ตั้งให้ Zone ได้โดยไม่ต้องเพิ่ม (แก้ชื่อและลบไม่ได้) · CONDMAX = เพิ่มเองได้กี่อัน · CONDLEN = ชื่อยาวได้กี่ตัว */
+  const ZONE_COND = ['ok', 'tester', 'dead', 'back'], CONDMAX = 20, CONDLEN = 30;
+  /** รายการสภาพทั้งหมด = ของระบบ + ที่เพิ่มเอง own[{id, name}] ต่อท้ายก่อน "ยังไม่ระบุสภาพ" → {keys, th} */
+  const condList = own => { const l = own || []; return { keys: [...COND.slice(0, -1), ...l.map(x => x.id), 'none'], th: { ...COND_TH, ...Object.fromEntries(l.map(x => [x.id, [x.name, 'เพิ่มเอง']])) } }; };
   const AGE_TH = { a730: ['≥ 730 วัน', '≥ 2 ปี'], a365: ['365–729 วัน', '1–2 ปี'], a180: ['180–364 วัน', '6–12 เดือน'], a90: ['90–179 วัน', '3–6 เดือน'], a30: ['30–89 วัน', '1–3 เดือน'], a0: ['≤ 29 วัน', 'ใกล้ / หมดอายุ'], na: ['ไม่ระบุ', 'ไม่มีวันหมดอายุ'] };
   /** อายุที่เหลือ (EXP − วันของชุดข้อมูล) → ช่วง · หมดอายุแล้ว = ≤ 29 วัน · ไม่มี EXP = ไม่ระบุ */
   const ageKey = left => left == null ? 'na' : left >= 730 ? 'a730' : left >= 365 ? 'a365' : left >= 180 ? 'a180' : left >= 90 ? 'a90' : left >= 30 ? 'a30' : 'a0';
   /** สภาพเริ่มต้นของ Zone จากชื่อ (ใช้เมื่อคนยังไม่ตั้ง และ Portal ไม่ส่งมา) · '' = ยังไม่ระบุ */
   const zoneCond = z => /^CL/i.test(z) ? 'back' : /^DA/i.test(z) ? 'dead' : /^TT/i.test(z) ? 'tester' : /^(A|C|DM|P|WH)/i.test(z) ? 'ok' : '';
-  /** สภาพของของ 1 แถว จาก SKU + สภาพของ Zone · เข้าข้อแรกที่ตรง */
-  const condOf = (item, zc) => zc === 'dead' || zc === 'back' ? zc : zc === 'tester' || /TESTER$/i.test(item) ? 'tester' : zc === 'ok' ? (/-B$/i.test(item) ? 'b' : /-C$/i.test(item) ? 'c' : 'ok') : 'none';
+  /** สภาพของของ 1 แถว จาก SKU + สภาพของ Zone · เข้าข้อแรกที่ตรง · สินค้าเสีย รอส่งกลับ และสภาพที่เพิ่มเอง = ทั้ง Zone ไม่ดูท้าย SKU */
+  const condOf = (item, zc) => zc && zc !== 'ok' && zc !== 'tester' ? zc : zc === 'tester' || /TESTER$/i.test(item) ? 'tester' : zc === 'ok' ? (/-B$/i.test(item) ? 'b' : /-C$/i.test(item) ? 'c' : 'ok') : 'none';
   /** 16152-B · 16152-C → แถวของ 16152 */
   const baseSku = item => String(item).replace(/-[BC]$/i, '');
 
@@ -403,13 +412,16 @@
 
   /* ---------- ผู้ใช้และสิทธิ์ (v1.11.33) ---------- */
   /** สิทธิ์ 12 ข้อ จัดเป็น 4 กลุ่ม [กลุ่ม, [[รหัส, ชื่อ, คำอธิบาย]]] · RIGHT[รหัส] = {t, d, g} */
-  const RIGHTG = [['Quota', [['set', 'สร้างชุดจัดสรร', 'จัดสรร Quota ตาม Sales In และปรับจากปัจจุบัน'], ['lock', 'แก้ช่องทาง 🔒', 'ลด Quota ของ 7-11 และ CJ'], ['approve', 'อนุมัติ', 'อนุมัติ Quota และ Sales Planning · อนุมัติของตัวเองไม่ได้']]], ['Sales Planning', [['plan', 'แก้แผนขาย', 'แก้ Sales In และเป้า Sales Out']]], ['จัดการข้อมูล', [['crit', 'เกณฑ์อายุสินค้า', 'แก้เกณฑ์อายุสินค้าตามสัญญา'], ['alias', 'ข้อมูลสินค้า', 'Series ราคา รูป'], ['map', 'ลูกค้าและช่องทาง', 'จัดกลุ่มลูกค้า แบบขาย Type'], ['stock', 'Sync Stock', 'Sync และนำเข้าไฟล์สำรอง'], ['usage', 'Sync ยอดใช้ไป', 'Sync และนำเข้าไฟล์สำรอง'], ['zones', 'Zone และสภาพ', 'เลือก Zone ที่นับเข้า Quota']]], ['ระบบ', [['note', 'รับแจ้งเมื่อ Quota ถูกแก้', 'ของช่องทางที่ดูแล'], ['admin', 'ผู้ใช้และสิทธิ์', 'จัดการหน้านี้']]]], RIGHT = Object.fromEntries(RIGHTG.flatMap(([g, l]) => l.map(([k, t, d]) => [k, { t, d, g }])));
+  const RIGHTG = [['Quota', [['set', 'จัดสรร Quota', 'ตาม Sales In และปรับจากปัจจุบัน'], ['lock', 'แก้ช่องทาง 🔒', 'ลด Quota ของ 7-11 และ CJ'], ['approve', 'อนุมัติ', 'อนุมัติ Quota และ Sales Planning · อนุมัติของตัวเองไม่ได้']]], ['Sales Planning', [['plan', 'แก้แผนขาย', 'แก้ Sales In และเป้า Sales Out']]], ['จัดการข้อมูล', [['crit', 'เกณฑ์อายุสินค้า', 'แก้เกณฑ์อายุสินค้าตามสัญญา'], ['alias', 'ข้อมูลสินค้า', 'Series ราคา รูป'], ['map', 'ลูกค้าและช่องทาง', 'จัดกลุ่มลูกค้า แบบขาย Type'], ['stock', 'Sync Stock', 'Sync และนำเข้าไฟล์สำรอง'], ['usage', 'Sync ยอดใช้ไป', 'Sync และนำเข้าไฟล์สำรอง'], ['zones', 'Zone และสภาพ', 'เลือก Zone ที่นับเข้า Quota']]], ['ระบบ', [['note', 'รับแจ้งเมื่อ Quota ถูกแก้', 'ของช่องทางที่ดูแล'], ['admin', 'ผู้ใช้และสิทธิ์', 'จัดการหน้านี้']]]], RIGHT = Object.fromEntries(RIGHTG.flatMap(([g, l]) => l.map(([k, t, d]) => [k, { t, d, g }])));
   /** ชื่อหรืออีเมลที่ดูเป็นบัญชีกลาง (ใช้หลายคน) = เตือนก่อนบันทึก */
   const SHARED = 'admin|administrator|account|accounting|accounts|info|contact|sales|sale|office|support|service|hr|it|finance|marketing|marcom|warehouse|stock|order|orders|purchase|noreply|no-reply|team|user|test|center|central'.split('|'), sharedAcc = (name, mail) => { const m = String(mail || '').split('@')[0].toLowerCase().replace(/[\d._-]+$/, ''), t = cleanName(name).toLowerCase(); return (!!mail && SHARED.includes(m) && !/^user\d+$/.test(String(mail).split('@')[0].toLowerCase())) || /แอดมิน|บัญชีกลาง|ส่วนกลาง|กลาง$|^(ฝ่าย|แผนก|ทีม|บัญชี)/.test(t) || t.split(/[\s@._-]+/).some(w => SHARED.includes(w)); };
   /** ช่วงมอบหมายแทน 'YYYY-MM-DD' นับรวมวันแรกและวันสุดท้าย ไม่เกิน 90 วัน · was = วันเริ่มเดิม (แก้ช่วงที่เริ่มไปแล้วได้) → '' = ใช้ได้ */
   const TERM = 90, isoOk = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !Number.isNaN(dn(v)), termBad = (a, b, today, was) => !isoOk(a) || !isoOk(b) ? 'ใส่วันเริ่มและวันสิ้นสุด' : b < a ? 'วันสิ้นสุดต้องไม่ก่อนวันเริ่ม' : a < today && a !== was ? 'เริ่มก่อนวันนี้ไม่ได้' : b < today ? 'วันสิ้นสุดผ่านไปแล้ว' : dn(b) - dn(a) + 1 > TERM ? 'มอบหมายแทนได้ไม่เกิน ' + TERM + ' วัน (เลือกไว้ ' + (dn(b) - dn(a) + 1) + ' วัน)' : '';
 
+  /** ชื่อขั้นของการจัดสรร ใช้ทั้งแถบขั้นตอนและตารางรายการจัดสรร */
+  const STEPS = { month: ['แบบ', 'ตรวจที่ระบบเกลี่ย', 'ส่งอนุมัติ'], mid: ['แบบ', 'เลือกวิธี', 'ใส่ Quota ใหม่', 'ตรวจผล', 'ส่งอนุมัติ'] };
+
   const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
-  return { DAY, YEAR, MONTH, SOON, UNIT, GROUP, CANCEL, isDay, foldsOf, share, dn, iso, addMonth, condDays, pass, condText, critText, critSame, condError, critAt, resolveSku, buildLots, better, evaluate, spread, allot, TIERS, tierDef, tierOf, tiersOf, condNo, useOf, blank, toNum, useVal, checkSku, checkText, checkSig, shortText, WHY, fmt, normCh, docType, usageAgg, quotaAt, quotaSet, fromMonths, MON, COND, AGE, COND_TH, AGE_TH, ageKey, zoneCond, condOf, baseSku, toBar, barIn, cutBar, find, SYNC, rounds, lastRound, nextRound, missed, VIEWS, syncCheck, cleanName, nameKey, barOk, toPrice, priceBad, priceAt, priceNext, IMG, imgType, imgBad, nk, starts, orgName, orgKey, branchOf, namer, trGroup, groupPartners, commonWord, RIGHTG, RIGHT, sharedAcc, TERM, termBad };
+  return { STEPS, DAY, YEAR, MONTH, SOON, UNIT, GROUP, CANCEL, isDay, foldsOf, share, dn, iso, addMonth, condDays, pass, condText, critText, critSame, condError, condsError, condSame, condsOf, usedNo, usedOf, condSt, CST, CMAX, condSum, critAt, resolveSku, buildLots, better, evaluate, spread, allot, TIERS, tierDef, tierOf, tiersOf, blank, toNum, useVal, checkSku, checkText, checkSig, shortText, WHY, fmt, normCh, docType, usageAgg, quotaAt, quotaSet, fromMonths, MON, COND, AGE, COND_TH, AGE_TH, ZONE_COND, CONDMAX, CONDLEN, condList, ageKey, zoneCond, condOf, baseSku, toBar, barIn, cutBar, find, SYNC, rounds, lastRound, nextRound, missed, VIEWS, syncCheck, cleanName, nameKey, barOk, toPrice, priceBad, priceAt, priceNext, IMG, imgType, imgBad, nk, starts, orgName, orgKey, branchOf, namer, trGroup, groupPartners, commonWord, RIGHTG, RIGHT, sharedAcc, TERM, termBad };
 });
